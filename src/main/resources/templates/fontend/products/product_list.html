@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Chủ</title>
+    <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex flex-col lg:flex-row gap-6 items-start">
+                
+                <!-- CỘT TRÁI: BỘ LỌC (LAYERED NAVIGATION) -->
+                <aside id="filter-sidebar"
+                    class="hidden lg:block w-full lg:w-72 flex-none bg-white border border-slate-200 shadow-sm p-5 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h2 class="font-bold text-slate-900 text-base uppercase tracking-wide flex items-center gap-2">
+                            <span>⚙️ Bộ Lọc Thiết Bị</span>
+                        </h2>
+                        <a th:href="@{/san-pham}" class="text-xs text-brand-red hover:underline font-medium">Xóa lọc</a>
+                    </div>
+
+                    <form id="filterForm" th:action="@{/san-pham}" method="get" class="space-y-6">
+                        <!-- Giữ lại từ khóa tìm kiếm nếu có -->
+                        <input type="hidden" name="keyword" th:value="${param.keyword}"
+                            th:if="${param.keyword != null}">
+
+                        <!-- Nhóm lọc 1: Danh mục sản phẩm -->
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-3">Danh Mục Sản Phẩm</h3>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>
+                                    <label
+                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
+                                        <span class="flex items-center gap-2">
+                                            <input type="checkbox" name="category" value="loa-line-array"
+                                                class="rounded text-brand-red focus:ring-brand-red">
+                                            <span>Loa Thùng & Line Array</span>
+                                        </span>
+                                        <span class="text-xs text-slate-400">(45)</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
+                                        <span class="flex items-center gap-2">
+                                            <input type="checkbox" name="category" value="cu-loa-roi"
+                                                class="rounded text-brand-red focus:ring-brand-red">
+                                            <span>Củ Loa Bass & Treble</span>
+                                        </span>
+                                        <span class="text-xs text-slate-400">(60)</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
+                                        <span class="flex items-center gap-2">
+                                            <input type="checkbox" name="category" value="cuc-day-cong-suat"
+                                                class="rounded text-brand-red focus:ring-brand-red">
+                                            <span>Cục Đẩy Công Suất</span>
+                                        </span>
+                                        <span class="text-xs text-slate-400">(30)</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
+                                        <span class="flex items-center gap-2">
+                                            <input type="checkbox" name="category" value="vang-so-mixer"
+                                                class="rounded text-brand-red focus:ring-brand-red">
+                                            <span>Vang Số & Mixer</span>
+                                        </span>
+                                        <span class="text-xs text-slate-400">(25)</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
+                                        <span class="flex items-center gap-2">
+                                            <input type="checkbox" name="category" value="micro-khong-day"
+                                                class="rounded text-brand-red focus:ring-brand-red">
+                                            <span>Micro Không Dây</span>
+                                        </span>
+                                        <span class="text-xs text-slate-400">(20)</span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Nhóm lọc 2: Thương hiệu -->
+                        <div class="border-t border-slate-100 pt-5">
+                            <h3 class="font-bold text-slate-900 text-sm mb-3">Thương Hiệu</h3>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <label
+                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
+                                    <input type="checkbox" name="brand" value="FANE" class="rounded text-brand-red">
+                                    <span class="font-medium">Fane Audio</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
+                                    <input type="checkbox" name="brand" value="CELESTION"
+                                        class="rounded text-brand-red">
+                                    <span class="font-medium">Celestion</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
+                                    <input type="checkbox" name="brand" value="FAITALPRO"
+                                        class="rounded text-brand-red">
+                                    <span class="font-medium">FaitalPRO</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
+                                    <input type="checkbox" name="brand" value="PAUDIO" class="rounded text-brand-red">
+                                    <span class="font-medium">P.Audio</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
+                                    <input type="checkbox" name="brand" value="JBL" class="rounded text-brand-red">
+                                    <span class="font-medium">JBL Pro</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
+                                    <input type="checkbox" name="brand" value="MIDAS" class="rounded text-brand-red">
+                                    <span class="font-medium">Midas</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Nhóm lọc 3: Thuộc tính EAV (Kích thước Bass) -->
+                        <div class="border-t border-slate-100 pt-5">
+                            <h3 class="font-bold text-slate-900 text-sm mb-3">Kích Thước Củ Bass</h3>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="bass_size" value="12" class="peer sr-only">
+                                    <span
+                                        class="block px-3 py-1.5 border border-slate-200 rounded peer-checked:bg-brand-dark peer-checked:text-white peer-checked:border-brand-dark hover:border-slate-400 transition">
+                                        12" (3 Tấc)
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="bass_size" value="15" class="peer sr-only">
+                                    <span
+                                        class="block px-3 py-1.5 border border-slate-200 rounded peer-checked:bg-brand-dark peer-checked:text-white peer-checked:border-brand-dark hover:border-slate-400 transition">
+                                        15" (4 Tấc)
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="bass_size" value="18" class="peer sr-only">
+                                    <span
+                                        class="block px-3 py-1.5 border border-slate-200 rounded peer-checked:bg-brand-dark peer-checked:text-white peer-checked:border-brand-dark hover:border-slate-400 transition">
+                                        18" (5 Tấc)
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Nhóm lọc 4: Loại nam châm (EAV) -->
+                        <div class="border-t border-slate-100 pt-5">
+                            <h3 class="font-bold text-slate-900 text-sm mb-3">Loại Từ (Nam Châm)</h3>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" name="magnet" value="NEO" class="rounded text-brand-red">
+                                        <span>Từ Neodymium (Siêu nhẹ)</span>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" name="magnet" value="FERRITE"
+                                            class="rounded text-brand-red">
+                                        <span>Từ Ferrite (Truyền thống)</span>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Nhóm lọc 5: Khoảng giá -->
+                        <div class="border-t border-slate-100 pt-5">
+                            <h3 class="font-bold text-slate-900 text-sm mb-3">Khoảng Giá (VNĐ)</h3>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" name="minPrice" th:value="${param.minPrice}" placeholder="Từ đ"
+                                    class="w-full border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-brand-red">
+                                <input type="number" name="maxPrice" th:value="${param.maxPrice}" placeholder="Đến đ"
+                                    class="w-full border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-brand-red hover:bg-brand-redhover text-white font-bold text-sm py-2.5 rounded transition shadow-sm">
+                            Áp Dụng Bộ Lọc
+                        </button>
+                    </form>
+                </aside>
+
+                <!-- CỘT PHẢI: TOOLBAR + LƯỚI SẢN PHẨM -->
+                <div class="flex-1 w-full">
+
+                    <!-- Thanh công cụ Sắp xếp & Đếm số lượng -->
+                    <div
+                        class="bg-white border border-slate-200 p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <!-- Nút mở bộ lọc trên Mobile -->
+                            <button type="button" onclick="toggleMobileFilter()"
+                                class="lg:hidden bg-brand-dark text-white text-xs font-semibold px-3 py-2 rounded flex items-center gap-1.5">
+                                <span>⚙️ Bộ lọc</span>
+                            </button>
+                            <p class="text-sm text-slate-600">
+                                Hiển thị <strong class="text-slate-900"
+                                    th:text="${products != null ? products.size() : 8}">8</strong>
+                                trên <strong class="text-slate-900" th:text="${totalItems ?: 124}">124</strong> thiết bị
+                            </p>
+                        </div>
+
+                        <!-- Sắp xếp -->
+                        <div class="flex items-center gap-2 text-sm">
+                            <label for="sortSelect" class="text-slate-500 hidden sm:inline">Sắp xếp:</label>
+                            <select id="sortSelect" onchange="applySort(this.value)"
+                                class="border border-slate-200 rounded px-3 py-1.5 text-sm text-slate-800 bg-white focus:outline-none focus:border-brand-red">
+                                <option value="newest" th:selected="${param.sort == 'newest'}">Mới nhất</option>
+                                <option value="bestseller" th:selected="${param.sort == 'bestseller'}">Bán chạy nhất
+                                </option>
+                                <option value="price_asc" th:selected="${param.sort == 'price_asc'}">Giá: Thấp đến Cao
+                                </option>
+                                <option value="price_desc" th:selected="${param.sort == 'price_desc'}">Giá: Cao đến Thấp
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- LƯỚI SẢN PHẨM (4 CỘT TRÊN DESKTOP) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+
+                        <!-- VÒNG LẶP THYMELEAF DỮ LIỆU THẬT -->
+                        <article th:each="product, iterStat : ${products}"
+                            class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+
+                            <!-- Ảnh sản phẩm + STT -->
+                            <a th:href="@{'/san-pham/' + ${product.slug}}"
+                                class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+                                <img th:src="${product.thumbnail ?: '/media/gallery/products/h1.png'}"
+                                    th:alt="${product.name}"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+
+                                <!-- STT 01, 02... -->
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
+                                    th:text="${#numbers.formatInteger(iterStat.count, 2)}">01</span>
+
+                                <!-- Nhãn nổi bật nếu có -->
+                                <span th:if="${product.badge != null}" th:text="${product.badge}"
+                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    Bán chạy
+                                </span>
+                            </a>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="p-3.5 flex flex-col flex-1">
+                                <!-- Thương hiệu -->
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
+                                        th:text="${product.brandName ?: 'VPA AUDIO'}">FANE AUDIO</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
+                                </div>
+
+                                <!-- Tên sản phẩm -->
+                                <h3
+                                    class="font-bold text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] group-hover:text-brand-red transition">
+                                    <a th:href="@{'/san-pham/' + ${product.slug}}" th:text="${product.name}">
+                                        Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
+                                    </a>
+                                </h3>
+
+                                <!-- Thông số kỹ thuật tóm tắt (Từ EAV Attributes) -->
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded">18" • 1200W AES</span>
+                                </div>
+
+                                <!-- Giá bán & Nút Giỏ hàng -->
+                                <div
+                                    class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] text-slate-400 block">Giá bán</span>
+                                        <span class="text-brand-red font-bold text-base"
+                                            th:text="${product.price != null && product.price > 0 ? #numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA') + ' đ' : 'Liên hệ'}">
+                                            12.500.000 đ
+                                        </span>
+                                    </div>
+                                    <button type="button" th:onclick="'addToCart(' + ${product.id} + ')'"
+                                        class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                        Giỏ Hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- PHÂN TRANG (PAGINATION) -->
+                    <div class="mt-8 flex items-center justify-center gap-1.5"
+                        th:if="${totalPages != null && totalPages > 1}">
+                        <a th:href="@{/san-pham(page=${currentPage - 1})}" th:if="${currentPage > 0}"
+                            class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                            ❮ Trước
+                        </a>
+
+                        <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:href="@{/san-pham(page=${i})}"
+                            th:text="${i + 1}"
+                            th:classappend="${i == currentPage} ? 'bg-brand-red text-white border-brand-red' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'"
+                            class="px-3.5 py-2 border text-sm font-bold transition">
+                            1
+                        </a>
+
+                        <a th:href="@{/san-pham(page=${currentPage + 1})}" th:if="${currentPage + 1 < totalPages}"
+                            class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                            Sau ❯
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Chủ</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- 1. HERO HEADER -->
+        <section class="py-12 lg:py-16 bg-zinc-50/50 border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-600 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        Blog Kỹ Thuật &amp; Hoạt Động
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-3">
+                        Tin Tức &amp; Kiến Thức Âm Thanh
+                    </h1>
+                    <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                        Cập nhật hướng dẫn kỹ thuật phối ghép củ loa, kinh nghiệm setup DSP, tin tức bàn giao công trình và thông báo sản phẩm mới từ <strong class="text-zinc-900 font-semibold">VPA Sound &amp; Lighting</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 2. DANH SÁCH BÀI VIẾT NẰM NGANG + SIDEBAR + PHÂN TRANG -->
+        <section class="py-14 pb-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- CỘT TRÁI: DANH SÁCH BÀI VIẾT NẰM NGANG (8 CỘT) -->
+                <div class="lg:col-span-8">
+                    <div class="flex items-center justify-between pb-4 mb-7 border-b border-zinc-200">
+                        <h2 class="font-display text-xl font-bold text-zinc-900">Tất Cả Bài Viết</h2>
+                        <span class="text-xs text-zinc-500">Hiển thị <strong class="text-zinc-900">1 – 6</strong> trong tổng số <strong class="text-zinc-900">24</strong> bài viết</span>
+                    </div>
+
+                    <!-- Danh sách bài viết nằm ngang -->
+                    <div class="space-y-6 mb-12">
+                        
+                        <!-- Bài 1 (Nổi bật) -->
+                        <article class="group flex flex-col sm:flex-row border border-zinc-200 hover:border-zinc-900 overflow-hidden bg-white transition">
+                            <a href="/tin-tuc/huong-dan-chon-cong-suat-cuc-day-cho-cu-loa-sub-18-inch" class="sm:w-64 md:w-72 shrink-0 aspect-[16/10] sm:aspect-auto bg-zinc-100 overflow-hidden relative block">
+                                <img src="/media/gallery/products/h1.png" 
+                                     onerror="this.src='https://placehold.co'" 
+                                     alt="Cách chọn cục đẩy cho loa Sub 18 inch" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">
+                                    Nổi bật
+                                </span>
+                            </a>
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 mb-2">
+                                        <span class="font-bold text-red-600">Kiến thức kỹ thuật</span>
+                                        <span>•</span>
+                                        <time datetime="2026-11-28">28/11/2026</time>
+                                        <span>•</span>
+                                        <span>5 phút đọc</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-zinc-900 group-hover:text-red-600 transition leading-snug mb-2">
+                                        <a href="/tin-tuc/huong-dan-chon-cong-suat-cuc-day-cho-cu-loa-sub-18-inch">
+                                            Hướng Dẫn Chọn Công Suất Cục Đẩy &amp; Cắt Tần DSP Chuẩn Cho Củ Loa Sub 18 Inch
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-zinc-600 leading-relaxed line-clamp-2 mb-4">
+                                        Phân tích nguyên lý Headroom công suất (1.3x – 1.5x AES) và cách thiết lập bộ lọc High-pass / Low-pass giúp bảo vệ Voice Coil 114mm khỏi cháy nổ khi đánh sự kiện ngoài trời.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                                    <span class="text-[11px] text-zinc-400">Tác giả: Kỹ sư VPA Sound</span>
+                                    <a href="/tin-tuc/huong-dan-chon-cong-suat-cuc-day-cho-cu-loa-sub-18-inch" class="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition">
+                                        Đọc tiếp →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Bài 2 -->
+                        <article class="group flex flex-col sm:flex-row border border-zinc-200 hover:border-zinc-900 overflow-hidden bg-white transition">
+                            <a href="/tin-tuc/so-sanh-cu-loa-fane-18xs-va-paudio-sd18eln" class="sm:w-64 md:w-72 shrink-0 aspect-[16/10] sm:aspect-auto bg-zinc-100 overflow-hidden relative block">
+                                <img src="/media/gallery/products/h1.png" 
+                                     onerror="this.src='https://placehold.co'" 
+                                     alt="So sánh củ loa Sub" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </a>
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 mb-2">
+                                        <span class="font-bold text-zinc-800">Đánh giá thiết bị</span>
+                                        <span>•</span>
+                                        <time datetime="2026-11-24">24/11/2026</time>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-zinc-900 group-hover:text-red-600 transition leading-snug mb-2">
+                                        <a href="/tin-tuc/so-sanh-cu-loa-fane-18xs-va-paudio-sd18eln">
+                                            So Sánh Thực Tế Củ Loa Sub Fane Colossus 18XS Và P.Audio SD-18ELN
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-zinc-600 leading-relaxed line-clamp-2 mb-4">
+                                        Đo đạc đáp tuyến tần số, độ nhạy thực tế và khả năng chịu tải nhiệt giữa hai dòng củ loa Sub 5 tấc Coil 114mm bán chạy nhất hiện nay.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                                    <span class="text-[11px] text-zinc-400">Chuyên mục: Củ loa rời</span>
+                                    <a href="/tin-tuc/so-sanh-cu-loa-fane-18xs-va-paudio-sd18eln" class="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition">
+                                        Đọc tiếp →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Bài 3 -->
+                        <article class="group flex flex-col sm:flex-row border border-zinc-200 hover:border-zinc-900 overflow-hidden bg-white transition">
+                            <a href="/tin-tuc/ban-giao-dan-line-array-su-kien-quang-tri" class="sm:w-64 md:w-72 shrink-0 aspect-[16/10] sm:aspect-auto bg-zinc-100 overflow-hidden relative block">
+                                <img src="/media/gallery/products/h1.png" 
+                                     onerror="this.src='https://placehold.co'" 
+                                     alt="Bàn giao dự án" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </a>
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 mb-2">
+                                        <span class="font-bold text-zinc-800">Tin dự án</span>
+                                        <span>•</span>
+                                        <time datetime="2026-11-19">19/11/2026</time>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-zinc-900 group-hover:text-red-600 transition leading-snug mb-2">
+                                        <a href="/tin-tuc/ban-giao-dan-line-array-su-kien-quang-tri">
+                                            VPA Sound Bàn Giao Hệ Thống Line Array &amp; Sub Kép Cho Đơn Vị Sự Kiện Miền Trung
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-zinc-600 leading-relaxed line-clamp-2 mb-4">
+                                        Cấu hình đồng bộ củ loa FaitalPRO (Italy) và Fane Audio (UK) được đo đạc pha chuẩn xác bằng phần mềm Smaart trước khi xuất xưởng.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                                    <span class="text-[11px] text-zinc-400">Địa điểm: Quảng Trị – Huế</span>
+                                    <a href="/tin-tuc/ban-giao-dan-line-array-su-kien-quang-tri" class="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition">
+                                        Đọc tiếp →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Bài 4 -->
+                        <article class="group flex flex-col sm:flex-row border border-zinc-200 hover:border-zinc-900 overflow-hidden bg-white transition">
+                            <a href="/tin-tuc/cach-tinh-the-tich-thung-loa-sub-bass-reflex" class="sm:w-64 md:w-72 shrink-0 aspect-[16/10] sm:aspect-auto bg-zinc-100 overflow-hidden relative block">
+                                <img src="/media/gallery/products/h1.png" 
+                                     onerror="this.src='https://placehold.co'" 
+                                     alt="Tính thể tích thùng loa" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </a>
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 mb-2">
+                                        <span class="font-bold text-red-600">Kiến thức kỹ thuật</span>
+                                        <span>•</span>
+                                        <time datetime="2026-11-14">14/11/2026</time>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-zinc-900 group-hover:text-red-600 transition leading-snug mb-2">
+                                        <a href="/tin-tuc/cach-tinh-the-tich-thung-loa-sub-bass-reflex">
+                                            Cách Tính Thể Tích Thùng Loa &amp; Lỗ Thông Hơi (Port) Theo Thông Số Thiele/Small
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-zinc-600 leading-relaxed line-clamp-2 mb-4">
+                                        Hướng dẫn sử dụng thông số Vas, Qts, Fs của củ loa để thiết kế thùng cộng hưởng cho tiếng trầm sâu, không bị ù rền hay phì gió.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                                    <span class="text-[11px] text-zinc-400">Chuyên mục: Xưởng đóng thùng</span>
+                                    <a href="/tin-tuc/cach-tinh-the-tich-thung-loa-sub-bass-reflex" class="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition">
+                                        Đọc tiếp →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Bài 5 -->
+                        <article class="group flex flex-col sm:flex-row border border-zinc-200 hover:border-zinc-900 overflow-hidden bg-white transition">
+                            <a href="/tin-tuc/ky-thuat-xep-sub-cardioid-chong-doi-am-san-khau" class="sm:w-64 md:w-72 shrink-0 aspect-[16/10] sm:aspect-auto bg-zinc-100 overflow-hidden relative block">
+                                <img src="/media/gallery/products/h1.png" 
+                                     onerror="this.src='https://placehold.co'" 
+                                     alt="Xếp Sub Cardioid" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </a>
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 mb-2">
+                                        <span class="font-bold text-zinc-800">Setup Sự Kiện</span>
+                                        <span>•</span>
+                                        <time datetime="2026-11-08">08/11/2026</time>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-zinc-900 group-hover:text-red-600 transition leading-snug mb-2">
+                                        <a href="/tin-tuc/ky-thuat-xep-sub-cardioid-chong-doi-am-san-khau">
+                                            Kỹ Thuật Xếp Mảng Sub Cardioid Giảm 15dB Tiếng Ù Phía Sau Sân Khấu
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-zinc-600 leading-relaxed line-clamp-2 mb-4">
+                                        Bí quyết đảo chiều loa Sub, tính khoảng cách trễ Delay và đảo cực (Invert Polarity) giúp sân khấu sạch tiếng và giảm hú micro.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                                    <span class="text-[11px] text-zinc-400">Chuyên mục: Xử lý DSP</span>
+                                    <a href="/tin-tuc/ky-thuat-xep-sub-cardioid-chong-doi-am-san-khau" class="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition">
+                                        Đọc tiếp →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Bài 6 -->
+                        <article class="group flex flex-col sm:flex-row border border-zinc-200 hover:border-zinc-900 overflow-hidden bg-white transition">
+                            <a href="/tin-tuc/phan-biet-cu-loa-celestion-va-fane-chinh-hang" class="sm:w-64 md:w-72 shrink-0 aspect-[16/10] sm:aspect-auto bg-zinc-100 overflow-hidden relative block">
+                                <img src="/media/gallery/products/h1.png" 
+                                     onerror="this.src='https://placehold.co'" 
+                                     alt="Phân biệt củ loa chính hãng" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </a>
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 mb-2">
+                                        <span class="font-bold text-zinc-800">Tư vấn mua hàng</span>
+                                        <span>•</span>
+                                        <time datetime="2026-11-02">02/11/2026</time>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-zinc-900 group-hover:text-red-600 transition leading-snug mb-2">
+                                        <a href="/tin-tuc/phan-biet-cu-loa-celestion-va-fane-chinh-hang">
+                                            Cách Nhận Biết Củ Loa Celestion &amp; Fane Audio Nhập Khẩu Chính Ngạch
+                                        </a>
+                                    </h3>
+                                    <p class="text-xs text-zinc-600 leading-relaxed line-clamp-2 mb-4">
+                                        Kiểm tra mã QR, tem chống giả, chất liệu khung nhôm đúc và giấy chứng nhận xuất xứ CO/CQ để tránh mua phải hàng nhái kém chất lượng.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                                    <span class="text-[11px] text-zinc-400">Chuyên mục: Chứng từ CO/CQ</span>
+                                    <a href="/tin-tuc/phan-biet-cu-loa-celestion-va-fane-chinh-hang" class="text-xs font-bold text-zinc-900 group-hover:text-red-600 transition">
+                                        Đọc tiếp →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- THANH PHÂN TRANG (PAGINATION - CHUẨN URL ?page=) -->
+                    <nav aria-label="Phân trang tin tức" class="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs text-zinc-500">
+                            Trang <strong class="text-zinc-900">1</strong> / <strong class="text-zinc-900">4</strong>
+                        </div>
+
+                        <ul class="flex items-center gap-1.5 text-xs font-semibold">
+                            <li>
+                                <span class="px-3.5 py-2 rounded-lg border border-zinc-200 text-zinc-300 cursor-not-allowed inline-block">
+                                    ← Trước
+                                </span>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?page=1" aria-current="page" class="w-9 h-9 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-bold">
+                                    1
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?page=2" class="w-9 h-9 rounded-lg border border-zinc-200 hover:border-zinc-900 text-zinc-700 flex items-center justify-center transition">
+                                    2
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?page=3" class="w-9 h-9 rounded-lg border border-zinc-200 hover:border-zinc-900 text-zinc-700 flex items-center justify-center transition">
+                                    3
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?page=4" class="w-9 h-9 rounded-lg border border-zinc-200 hover:border-zinc-900 text-zinc-700 flex items-center justify-center transition">
+                                    4
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?page=2" class="px-3.5 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 text-zinc-800 transition inline-block">
+                                    Sau →
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- CỘT PHẢI: SIDEBAR TÌM KIẾM & CHUYÊN MỤC (4 CỘT) -->
+                <aside class="lg:col-span-4 space-y-7 lg:sticky lg:top-24">
+                    
+                    <!-- Form tìm kiếm bài viết -->
+                    <div class="border border-zinc-200 p-6 bg-zinc-50/50">
+                        <h3 class="font-display text-base font-bold text-zinc-900 mb-3">Tìm Kiếm Bài Viết</h3>
+                        <form action="/tin-tuc" method="get" class="flex gap-2">
+                            <input type="text" name="keyword" placeholder="Nhập từ khóa kỹ thuật..." 
+                                   class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none">
+                            <button type="submit" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                Tìm
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Chuyên mục bài viết -->
+                    <div class="border border-zinc-200 p-6 bg-white">
+                        <h3 class="font-display text-base font-bold text-zinc-900 mb-4 pb-3 border-b border-zinc-100">Chuyên Mục</h3>
+                        <ul class="space-y-2.5 text-xs font-medium text-zinc-600">
+                            <li>
+                                <a href="/tin-tuc" class="flex items-center justify-between text-zinc-900 font-bold">
+                                    <span>Tất cả bài viết</span>
+                                    <span class="bg-zinc-100 text-zinc-800 px-2 py-0.5 rounded-md">24</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?category=kien-thuc-ky-thuat" class="flex items-center justify-between hover:text-red-600 transition">
+                                    <span>Kiến thức kỹ thuật âm học</span>
+                                    <span class="bg-zinc-50 text-zinc-500 px-2 py-0.5 rounded-md">10</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?category=danh-gia-thiet-bi" class="flex items-center justify-between hover:text-red-600 transition">
+                                    <span>Đánh giá &amp; So sánh củ loa</span>
+                                    <span class="bg-zinc-50 text-zinc-500 px-2 py-0.5 rounded-md">06</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?category=tin-du-an" class="flex items-center justify-between hover:text-red-600 transition">
+                                    <span>Tin bàn giao công trình</span>
+                                    <span class="bg-zinc-50 text-zinc-500 px-2 py-0.5 rounded-md">05</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/tin-tuc?category=thong-bao" class="flex items-center justify-between hover:text-red-600 transition">
+                                    <span>Thông báo &amp; Chính sách</span>
+                                    <span class="bg-zinc-50 text-zinc-500 px-2 py-0.5 rounded-md">03</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Banner hỗ trợ kỹ thuật -->
+                    <div class="bg-zinc-900 text-white p-6">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-2">Hỗ trợ trực tiếp</span>
+                        <h3 class="font-display text-lg font-bold mb-2">Cần Tư Vấn Phối Ghép Loa &amp; Cục Đẩy?</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-5">
+                            Liên hệ kỹ sư VPA Sound để được tư vấn thông số thùng loa, cắt tần DSP và báo giá linh kiện chính hãng.
+                        </p>
+                        <a href="tel:0901139401" class="block text-center bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-3 rounded-xl transition">
+                            📞 Gọi Ngay: 0901 139 401
+                        </a>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+    </div>
+</body>
+</html>

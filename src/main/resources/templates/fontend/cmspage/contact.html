@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Chủ</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- 1. HERO HEADER -->
+        <section class="py-14 lg:py-20 bg-zinc-50/50 border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-600 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        Kết nối trực tiếp 24/7
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
+                        Liên Hệ Tư Vấn &amp; Báo Giá Dự Án
+                    </h1>
+                    <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                        Đội ngũ kỹ sư âm học và kinh doanh của <strong class="text-zinc-900 font-semibold">VPA Sound &amp; Lighting</strong> luôn sẵn sàng hỗ trợ cấu hình thiết bị, báo giá sỉ cho xưởng đóng thùng loa, đại lý và khảo sát công trình tận nơi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. THÔNG TIN LIÊN HỆ & FORM GỬI YÊU CẦU -->
+        <section class="py-16 lg:py-20 bg-white border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- CỘT TRÁI: KÊNH LIÊN HỆ TRỰC TIẾP (5 CỘT) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 block mb-1">Thông tin văn phòng &amp; kho</span>
+                        <h2 class="font-display text-2xl font-bold text-zinc-900 tracking-tight">Kênh Hỗ Trợ Nhanh</h2>
+                    </div>
+
+                    <!-- Card 1: Hotline Kinh Doanh -->
+                    <div class="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:border-zinc-900 transition flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl shrink-0">
+                            📞
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-zinc-500 mb-0.5">Hotline Kinh Doanh &amp; Báo Giá (24/7)</div>
+                            <a href="tel:0901139401" class="font-display text-xl font-bold text-zinc-900 hover:text-red-600 transition block">
+                                0901 139 401
+                            </a>
+                            <span class="text-xs text-zinc-500">Hỗ trợ Zalo, báo giá sỉ đại lý &amp; xưởng loa</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Tư vấn kỹ thuật -->
+                    <div class="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:border-zinc-900 transition flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-zinc-900 text-white flex items-center justify-center text-xl shrink-0">
+                            🎛️
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-zinc-500 mb-0.5">Hỗ Trợ Kỹ Thuật &amp; Setup DSP</div>
+                            <a href="tel:0903706996" class="font-display text-xl font-bold text-zinc-900 hover:text-red-600 transition block">
+                                0903 706 996
+                            </a>
+                            <span class="text-xs text-zinc-500">Tư vấn đóng thùng loa, đo đáp tuyến &amp; bảo hành</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Email -->
+                    <div class="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:border-zinc-900 transition flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-white border border-zinc-200 text-zinc-900 flex items-center justify-center text-xl shrink-0">
+                            ✉️
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-zinc-500 mb-0.5">Email Tiếp Nhận Hồ Sơ &amp; Dự Toán</div>
+                            <a href="mailto:sales@vpasound.com" class="font-display text-base font-bold text-zinc-900 hover:text-red-600 transition block">
+                                sales@vpasound.com
+                            </a>
+                            <span class="text-xs text-zinc-500">Phản hồi báo giá chi tiết trong vòng 2 giờ làm việc</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Địa chỉ -->
+                    <div class="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/50 hover:border-zinc-900 transition flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-white border border-zinc-200 text-zinc-900 flex items-center justify-center text-xl shrink-0">
+                            📍
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-zinc-500 mb-0.5">Trụ Sở &amp; Kho Phân Phối Chính</div>
+                            <p class="font-semibold text-sm text-zinc-900 leading-snug mb-1">
+                                Thôn Nhân Quang, Xã Nam Trạch, Tỉnh Quảng Trị
+                            </p>
+                            <span class="text-xs text-zinc-500">Giờ làm việc: 08:30 – 17:30 (Thứ 2 – Thứ 7)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI: BIỂU MẪU LIÊN HỆ CHUẨN SPRING MVC / THYMELEAF (7 CỘT) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white border border-zinc-200 rounded-3xl p-7 sm:p-10 shadow-sm">
+                        <div class="mb-7">
+                            <h2 class="font-display text-2xl font-bold text-zinc-900 tracking-tight mb-1.5">
+                                Gửi Yêu Cầu Tư Vấn
+                            </h2>
+                            <p class="text-xs sm:text-sm text-zinc-500">
+                                Điền thông tin nhu cầu của bạn bên dưới, chuyên viên VPA Sound sẽ liên hệ lại ngay.
+                            </p>
+                        </div>
+
+                        <!-- Form HTML thuần sẵn sàng gắn th:action="@{/lien-he}" -->
+                        <form action="/lien-he" method="post" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-bold text-zinc-800 mb-2">
+                                        Họ và tên <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="fullName" name="fullName" required
+                                           placeholder="VD: Nguyễn Văn A"
+                                           class="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold text-zinc-800 mb-2">
+                                        Số điện thoại / Zalo <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" required
+                                           placeholder="VD: 0901 234 567"
+                                           class="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:outline-none transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-zinc-800 mb-2">
+                                        Email (nếu cần nhận file báo giá)
+                                    </label>
+                                    <input type="email" id="email" name="email"
+                                           placeholder="email@domain.com"
+                                           class="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label for="subject" class="block text-xs font-bold text-zinc-800 mb-2">
+                                        Nhu cầu quan tâm <span class="text-red-600">*</span>
+                                    </label>
+                                    <select id="subject" name="subject" required
+                                            class="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:border-zinc-900 focus:outline-none transition">
+                                        <option value="bao-gia-le">Tư vấn &amp; mua thiết bị âm thanh</option>
+                                        <option value="gia-si-dai-ly">Đăng ký giá sỉ đại lý / Xưởng thùng loa</option>
+                                        <option value="thi-cong-du-an">Khảo sát &amp; thi công hội trường, sân khấu</option>
+                                        <option value="ho-tro-ky-thuat">Hỗ trợ kỹ thuật, bảo hành &amp; setup DSP</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="location" class="block text-xs font-bold text-zinc-800 mb-2">
+                                    Tỉnh / Thành phố của bạn
+                                </label>
+                                <input type="text" id="location" name="location"
+                                       placeholder="VD: Quảng Trị, Huế, Đà Nẵng, Hà Nội..."
+                                       class="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:outline-none transition">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold text-zinc-800 mb-2">
+                                    Nội dung chi tiết <span class="text-red-600">*</span>
+                                </label>
+                                <textarea id="message" name="message" rows="4" required
+                                          placeholder="Mô tả dòng củ loa, model thiết bị bạn đang tìm hoặc diện tích không gian cần lắp đặt..."
+                                          class="w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:outline-none transition resize-y"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <span class="text-xs text-zinc-500">
+                                    🔒 Thông tin của bạn được bảo mật tuyệt đối.
+                                </span>
+                                <button type="submit"
+                                        class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-8 py-3.5 rounded-xl transition shadow-sm cursor-pointer">
+                                    Gửi Yêu Cầu Ngay →
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. BẢN ĐỒ VỊ TRÍ & CÂU HỎI THƯỜNG GẶP (HTML THUẦN KHÔNG JS) -->
+        <section class="py-16 bg-zinc-50/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Bản đồ Google Maps -->
+                <div class="lg:col-span-7">
+                    <div class="mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-red-600 block mb-1">Bản đồ chỉ đường</span>
+                        <h2 class="font-display text-2xl font-bold text-zinc-900">Vị Trí Kho Hàng &amp; Trụ Sở</h2>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-xs h-[360px]">
+                        <iframe 
+                            src="https://google.com" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Bản đồ VPA Sound & Lighting">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- FAQ dùng thẻ <details> HTML5 thuần -->
+                <div class="lg:col-span-5">
+                    <div class="mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 block mb-1">Giải đáp nhanh</span>
+                        <h2 class="font-display text-2xl font-bold text-zinc-900">Câu Hỏi Thường Gặp</h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <details class="group bg-white border border-zinc-200 rounded-xl p-4" open>
+                            <summary class="font-semibold text-sm text-zinc-900 cursor-pointer list-none flex items-center justify-between">
+                                <span>VPA Sound có giao hàng toàn quốc không?</span>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                            </summary>
+                            <p class="text-xs text-zinc-600 leading-relaxed mt-3 pt-3 border-t border-zinc-100">
+                                Có. Chúng tôi giao hàng hỏa tốc qua chành xe Bắc – Nam hoặc đơn vị vận chuyển Viettel Post, Giao Hàng Tiết Kiệm toàn quốc, cho phép kiểm tra hàng trước khi thanh toán.
+                            </p>
+                        </details>
+
+                        <details class="group bg-white border border-zinc-200 rounded-xl p-4">
+                            <summary class="font-semibold text-sm text-zinc-900 cursor-pointer list-none flex items-center justify-between">
+                                <span>Sản phẩm có đầy đủ giấy tờ CO/CQ không?</span>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                            </summary>
+                            <p class="text-xs text-zinc-600 leading-relaxed mt-3 pt-3 border-t border-zinc-100">
+                                100% củ loa rời và thiết bị nhập khẩu tại VPA Sound đều có đầy đủ chứng nhận xuất xứ (CO), chứng nhận chất lượng (CQ) và hóa đơn VAT phục vụ đấu thầu dự án.
+                            </p>
+                        </details>
+
+                        <details class="group bg-white border border-zinc-200 rounded-xl p-4">
+                            <summary class="font-semibold text-sm text-zinc-900 cursor-pointer list-none flex items-center justify-between">
+                                <span>Xưởng đóng thùng loa lấy số lượng có chiết khấu?</span>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                            </summary>
+                            <p class="text-xs text-zinc-600 leading-relaxed mt-3 pt-3 border-t border-zinc-100">
+                                VPA Sound có chính sách giá sỉ trực tiếp từ kho không qua trung gian cho các xưởng đóng thùng loa và đại lý kỹ thuật lấy số lượng từ 2 cặp trở lên.
+                            </p>
+                        </details>
+
+                        <details class="group bg-white border border-zinc-200 rounded-xl p-4">
+                            <summary class="font-semibold text-sm text-zinc-900 cursor-pointer list-none flex items-center justify-between">
+                                <span>Chính sách bảo hành sản phẩm như thế nào?</span>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                            </summary>
+                            <p class="text-xs text-zinc-600 leading-relaxed mt-3 pt-3 border-t border-zinc-100">
+                                Tất cả sản phẩm được bảo hành chính hãng từ 12 đến 24 tháng. Ngoài ra kho luôn sẵn linh kiện màng loa, coil zin chính hãng để hỗ trợ thay thế nhanh.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

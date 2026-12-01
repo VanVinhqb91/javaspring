@@ -22,6 +22,15 @@ public class ProductController {
 	public final ProductService productService;
 	public final KafkaService kafkaService;
 	
+	@GetMapping("/san-pham.html")
+	public String listProduct(
+			Model model
+	) {
+		model.addAttribute("currentUser", "user_003");
+		
+		return "fontend/products/product_list";
+	}
+	
 	@GetMapping("/san-pham/{slug}-sid{id}.html")
 	public String viewProduct(
 			@PathVariable String slug,

@@ -1,6 +1,17 @@
-body {
-    font-family: 'Be Vietnam Pro', sans-serif;
+/* 1. Khai báo nạp file font bằng @font-face */
+@font-face {
+    font-family: 'CPN';
+    src: url('/fonts/vpa-regular-font.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
+
+/* 2. Áp dụng font đó cho toàn bộ trang */
+body {
+    font-family: 'CPN', 'Be Vietnam Pro', sans-serif;
+}
+
 
 .no-scrollbar::-webkit-scrollbar {
     display: none;

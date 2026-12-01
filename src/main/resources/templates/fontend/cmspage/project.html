@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Chủ</title>
+    <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- 1. HERO SECTION: MINIMALIST HEADER + STATS BENTO -->
+        <section class="py-14 lg:py-20 bg-gradient-to-b from-slate-50/80 to-white border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="max-w-3xl mb-12">
+                    <span class="inline-block bg-sky-50 text-sky-700 border border-sky-100 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
+                        Portfolio • Công trình đã bàn giao
+                    </span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.15] mb-4">
+                        Giải Pháp Âm Thanh &amp; Ánh Sáng Trên Mọi Quy Mô Công Trình
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Khám phá những dự án hội trường, sân khấu biểu diễn ngoài trời, bar/lounge và hệ thống karaoke chuyên nghiệp được <strong class="text-slate-900">VPA Sound &amp; Lighting</strong> trực tiếp thiết kế, cung ứng thiết bị chính hãng và căn chỉnh âm học.
+                    </p>
+                </div>
+
+                <!-- 4 Thẻ thống kê dạng Bento -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">Tổng công trình</div>
+                        <div class="font-display text-3xl font-bold text-slate-900">500+</div>
+                        <div class="text-xs text-emerald-600 font-medium mt-1">✓ Bàn giao đúng tiến độ</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">Hội trường &amp; Nhà hát</div>
+                        <div class="font-display text-3xl font-bold text-sky-600">180+</div>
+                        <div class="text-xs text-slate-500 mt-1">Cơ quan, trường học, trung tâm</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">Sân khấu &amp; Sự kiện</div>
+                        <div class="font-display text-3xl font-bold text-slate-900">210+</div>
+                        <div class="text-xs text-slate-500 mt-1">Line Array lưu diễn chuyên nghiệp</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">Bar / Club &amp; KTV</div>
+                        <div class="font-display text-3xl font-bold text-slate-900">110+</div>
+                        <div class="text-xs text-slate-500 mt-1">Phòng hát &amp; không gian giải trí</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. THANH LỌC & TÌM KIẾM DỰ ÁN -->
+        <section class="sticky top-[73px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 py-4">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Tabs phân loại -->
+                <div class="flex flex-wrap gap-2" id="catTabs">
+                    <button onclick="filterList('all', this)" class="tab-pill bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+                        Tất cả công trình
+                    </button>
+                    <button onclick="filterList('hoitruong', this)" class="tab-pill bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-full transition">
+                        Hội trường &amp; Hội nghị
+                    </button>
+                    <button onclick="filterList('sukien', this)" class="tab-pill bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-full transition">
+                        Sân khấu &amp; Sự kiện
+                    </button>
+                    <button onclick="filterList('giaitri', this)" class="tab-pill bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-full transition">
+                        Bar / Lounge &amp; Karaoke
+                    </button>
+                </div>
+
+                <!-- Ô tìm kiếm nhanh -->
+                <div class="relative w-full md:w-64">
+                    <input type="text" id="searchInput" onkeyup="searchProjects()" placeholder="Tìm theo tỉnh thành, thiết bị..." class="w-full bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-full pl-9 pr-4 py-1.5 text-xs outline-none transition">
+                    <span class="absolute left-3.5 top-2 text-slate-400 text-xs">🔍</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DANH SÁCH DỰ ÁN DẠNG CASE STUDY NGANG (SPLIT ROWS) -->
+        <section class="py-16 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10" id="caseStudyList">
+
+                <!-- Case Study 1 -->
+                <article class="case-row group grid grid-cols-1 lg:grid-cols-12 border border-slate-200 hover:border-sky-600 rounded-3xl overflow-hidden bg-white transition shadow-xs hover:shadow-xl hover:shadow-slate-900/5" data-cat="hoitruong">
+                    <div class="lg:col-span-6 bg-slate-100 relative min-h-[280px] sm:min-h-[340px] overflow-hidden">
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Dự án 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/95 backdrop-blur text-slate-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                Hội trường &amp; Hội nghị
+                            </span>
+                            <span class="bg-sky-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-sky-600 mb-2">📍 Khu vực Quảng Bình – Quảng Trị • Quy mô 800 ghế</div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-3 group-hover:text-sky-600 transition">
+                                Hệ Thống Âm Thanh Line Array &amp; Ánh Sáng Trung Tâm Văn Hóa Hội Nghị
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                                Thiết kế cấu hình phủ âm đồng đều từ hàng ghế đầu tới khu vực ban công, tối ưu độ rõ giọng nói hội nghị và đáp ứng tốt các chương trình biểu diễn nghệ thuật lớn.
+                            </p>
+
+                            <!-- Các thẻ thiết bị sử dụng -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">12x Line Array Dual 10"</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">04x Sub Kép Fane 18XS</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">Digital Mixer 32-Ch</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">Đèn Moving Beam &amp; Par LED</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Hạng mục: <strong class="text-slate-800">Tư vấn, cung cấp &amp; căn chỉnh DSP</strong></span>
+                            <button onclick="openDrawer(0)" class="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                Xem chi tiết hồ sơ <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 2 (Đảo chiều ảnh sang phải trên màn hình lớn) -->
+                <article class="case-row group grid grid-cols-1 lg:grid-cols-12 border border-slate-200 hover:border-sky-600 rounded-3xl overflow-hidden bg-white transition shadow-xs hover:shadow-xl hover:shadow-slate-900/5" data-cat="sukien">
+                    <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between order-2 lg:order-1">
+                        <div>
+                            <div class="text-xs font-semibold text-sky-600 mb-2">📍 TP. Huế, Thừa Thiên Huế • Phục vụ 3.000 khán giả</div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-3 group-hover:text-sky-600 transition">
+                                Bàn Giao Dàn Âm Thanh Line Array Sự Kiện Ngoài Trời Cho Đơn Vị Tổ Chức Show
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                                Cung cấp hệ thống loa biểu diễn cường độ cao sử dụng toàn bộ củ loa nhập khẩu Châu Âu, thùng loa sơn phủ Polyurea chống trầy xước và kháng thời tiết ngoài trời.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">16x Line Array 30 Đôi (FaitalPRO)</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">08x Sub Hầm 50 (Fane 18XS)</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">Main Class D 4 Kênh</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Tổng công suất: <strong class="text-slate-800">36.000W RMS</strong></span>
+                            <button onclick="openDrawer(1)" class="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                Xem chi tiết hồ sơ <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-slate-100 relative min-h-[280px] sm:min-h-[340px] overflow-hidden order-1 lg:order-2">
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Dự án 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/95 backdrop-blur text-slate-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                Sân khấu &amp; Sự kiện
+                            </span>
+                            <span class="bg-sky-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 3 -->
+                <article class="case-row group grid grid-cols-1 lg:grid-cols-12 border border-slate-200 hover:border-sky-600 rounded-3xl overflow-hidden bg-white transition shadow-xs hover:shadow-xl hover:shadow-slate-900/5" data-cat="giaitri">
+                    <div class="lg:col-span-6 bg-slate-100 relative min-h-[280px] sm:min-h-[340px] overflow-hidden">
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Dự án 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/95 backdrop-blur text-slate-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                Bar / Lounge &amp; Karaoke
+                            </span>
+                            <span class="bg-slate-800 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                2024
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-sky-600 mb-2">📍 TP. Đà Nẵng • Diện tích 600 m²</div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-3 group-hover:text-sky-600 transition">
+                                Thi Công Âm Thanh &amp; Ánh Sáng Hiệu Ứng Sky Lounge &amp; Beer Club
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                                Bố trí mảng loa Sub Cardioid triệt tiêu dội âm khu vực bàn DJ, kết hợp hệ thống 24 đèn Moving Head Beam 380W lập trình đồng bộ theo nhịp nhạc EDM.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">12x Full Point-Source P.Audio</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">06x Sub Kép 18"</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">24x Beam 380W &amp; Laser</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Hạng mục: <strong class="text-slate-800">Thi công trọn gói âm thanh ánh sáng</strong></span>
+                            <button onclick="openDrawer(2)" class="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                Xem chi tiết hồ sơ <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 4 (Đảo chiều ảnh sang phải) -->
+                <article class="case-row group grid grid-cols-1 lg:grid-cols-12 border border-slate-200 hover:border-sky-600 rounded-3xl overflow-hidden bg-white transition shadow-xs hover:shadow-xl hover:shadow-slate-900/5" data-cat="giaitri">
+                    <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between order-2 lg:order-1">
+                        <div>
+                            <div class="text-xs font-semibold text-sky-600 mb-2">📍 TP. Vinh, Nghệ An • Quy mô 15 Phòng VIP</div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-3 group-hover:text-sky-600 transition">
+                                Lắp Đặt Đồng Bộ Hệ Thống Âm Thanh Chuỗi Karaoke Cao Cấp Royal KTV
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                                Tối ưu âm học từng phòng diện tích từ 25m² đến 55m², tiếng micro nhẹ bay, chống hú 4 cấp độ và tích hợp hệ thống đèn cảm biến theo giai điệu.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">60x Loa Full 12" Celestion</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">15x Loa Sub Hơi 18"</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">15x Vang Số &amp; Đẩy 4 Kênh</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Thời gian thi công: <strong class="text-slate-800">12 ngày hoàn thiện</strong></span>
+                            <button onclick="openDrawer(3)" class="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                Xem chi tiết hồ sơ <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-slate-100 relative min-h-[280px] sm:min-h-[340px] overflow-hidden order-1 lg:order-2">
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Dự án 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/95 backdrop-blur text-slate-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                Bar / Lounge &amp; Karaoke
+                            </span>
+                            <span class="bg-slate-800 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                2024
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 5 -->
+                <article class="case-row group grid grid-cols-1 lg:grid-cols-12 border border-slate-200 hover:border-sky-600 rounded-3xl overflow-hidden bg-white transition shadow-xs hover:shadow-xl hover:shadow-slate-900/5" data-cat="hoitruong">
+                    <div class="lg:col-span-6 bg-slate-100 relative min-h-[280px] sm:min-h-[340px] overflow-hidden">
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Dự án 5" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/95 backdrop-blur text-slate-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                Hội trường &amp; Hội nghị
+                            </span>
+                            <span class="bg-sky-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-sky-600 mb-2">📍 TP. Đông Hà, Quảng Trị • Sức chứa 450 chỗ</div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-3 group-hover:text-sky-600 transition">
+                                Nâng Cấp Hệ Thống Âm Thanh Hội Nghị &amp; Văn Nghệ Trung Tâm Hành Chính
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                                Trang bị cụm loa Point-Source treo tường góc mở rộng kết hợp hệ thống 16 micro cổ ngỗng chủ tọa/đại biểu, đảm bảo âm thanh trung thực, không vang dội.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">06x Loa Full 12" Celestion</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">02x Sub Đơn 18"</span>
+                                <span class="bg-slate-100 text-slate-700 text-[11px] font-semibold px-3 py-1 rounded-md">16x Micro Hội Nghị</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">Chứng từ: <strong class="text-slate-800">Đầy đủ CO/CQ &amp; Nghiệm thu</strong></span>
+                            <button onclick="openDrawer(4)" class="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                Xem chi tiết hồ sơ <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Thông báo khi không tìm thấy kết quả -->
+            <div id="emptyNotice" class="hidden text-center py-16 text-slate-500 text-sm">
+                Không tìm thấy dự án nào khớp với từ khóa của bạn. Vui lòng thử lại!
+            </div>
+
+            <!-- CTA SECTION -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
+                <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-sky-400 block mb-2">Hỗ trợ kỹ thuật dự án</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">Cần Khảo Sát &amp; Lên Cấu Hình Cho Công Trình Của Bạn?</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 max-w-xl">
+                            Đội ngũ kỹ sư VPA Sound &amp; Lighting sẵn sàng hỗ trợ đo đạc âm học, thiết kế bản vẽ bố trí loa và lập dự toán tối ưu chi phí nhất.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="tel:0901139401" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-xl transition">
+                            📞 Hotline Kỹ Sư: 0901 139 401
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE-OVER DRAWER CHI TIẾT DỰ ÁN -->
+        <div id="detailDrawer" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs justify-end">
+            <div class="bg-white w-full max-w-lg h-full overflow-y-auto p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
+                        <span id="drTag" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">Hội trường</span>
+                        <button onclick="closeDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">✕</button>
+                    </div>
+
+                    <h3 id="drTitle" class="font-display text-2xl font-bold text-slate-900 leading-snug mb-2">Tiêu đề dự án</h3>
+                    <p id="drMeta" class="text-xs text-slate-500 mb-6">Địa điểm &amp; Năm thực hiện</p>
+
+                    <div class="mb-6">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Giải pháp kỹ thuật triển khai</h4>
+                        <p id="drDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Danh mục thiết bị lắp đặt</h4>
+                        <ul id="drSpecs" class="space-y-2 text-xs text-slate-700"></ul>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex gap-3">
+                    <button onclick="closeDrawer()" class="flex-1 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">Đóng lại</button>
+                    <a href="tel:0901139401" class="flex-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-5 py-3 rounded-xl text-center">
+                        Nhận Báo Giá Cấu Hình Này
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JAVASCRIPT LỌC, TÌM KIẾM & SLIDE-OVER DRAWER -->
+    <script>
+        const caseStudies = [
+            {
+                tag: "Hội trường & Hội nghị",
+                title: "Hệ Thống Âm Thanh Line Array & Ánh Sáng Trung Tâm Văn Hóa Hội Nghị",
+                meta: "📍 Khu vực Quảng Bình – Quảng Trị • Quy mô 800 ghế • Năm 2025",
+                desc: "Công trình đòi hỏi độ phủ âm đồng đều trên toàn bộ mặt sàn và ban công tầng 2, đồng thời hạn chế tối đa hiện tượng dội âm trần. VPA Sound đã sử dụng phần mềm mô phỏng góc mở trước khi treo cụm Line Array và căn chỉnh pha bằng bộ xử lý DSP chuyên dụng.",
+                specs: [
+                    "12x Loa Line Array Dual 10 inch sử dụng củ loa Fane Audio (UK)",
+                    "04x Loa Sub kép 18 inch Fane Colossus Prime 18XS",
+                    "04x Cục đẩy công suất Class TD 4 kênh công suất lớn",
+                    "01x Bàn Digital Mixer 32-Channel & Bộ xử lý DSP 4-in 8-out",
+                    "24x Đèn Par LED Cob & Moving Head Beam sân khấu điều khiển DMX"
+                ]
+            },
+            {
+                tag: "Sân khấu & Sự kiện",
+                title: "Bàn Giao Dàn Âm Thanh Line Array Sự Kiện Ngoài Trời Cho Đơn Vị Tổ Chức Show",
+                meta: "📍 TP. Huế, Thừa Thiên Huế • Phục vụ 3.000 khán giả • Năm 2025",
+                desc: "Hệ thống được thiết kế chuyên biệt cho các show diễn lưu động ngoài trời với yêu cầu áp lực âm thanh lớn, dải trầm đánh xa uy lực và tháo lắp nhanh gọn bằng hệ thống khung treo chuyên dụng.",
+                specs: [
+                    "16x Thùng Line Array 30 đôi trang bị củ loa FaitalPRO (Italy)",
+                    "08x Thùng Sub hầm 50 trang bị củ loa Fane Colossus Prime 18XS",
+                    "04x Loa Monitor sân khấu đồng trục 15 inch",
+                    "Tủ máy nguồn 3 pha, cục đẩy Class D hiệu suất cao và DSP căn chỉnh pha"
+                ]
+            },
+            {
+                tag: "Bar / Lounge & Karaoke",
+                title: "Thi Công Âm Thanh & Ánh Sáng Hiệu Ứng Sky Lounge & Beer Club",
+                meta: "📍 TP. Đà Nẵng • Diện tích 600 m² • Năm 2024",
+                desc: "Thiết kế cấu hình âm thanh mật độ cao cho không gian giải trí về đêm, áp dụng kỹ thuật xếp mảng Sub Cardioid giúp triệt tiêu tiếng ù phía sau bục DJ và tập trung toàn bộ năng lượng trầm ra khu vực khách hàng.",
+                specs: [
+                    "12x Loa Full Point-Source P.Audio Pro công suất lớn",
+                    "06x Loa Sub kép 18 inch bố trí Cardioid",
+                    "24x Đèn Moving Head Beam 380W & 12x Đèn Laser quét tia đồng bộ nhạc"
+                ]
+            },
+            {
+                tag: "Bar / Lounge & Karaoke",
+                title: "Lắp Đặt Đồng Bộ Hệ Thống Âm Thanh Chuỗi Karaoke Cao Cấp Royal KTV",
+                meta: "📍 TP. Vinh, Nghệ An • Quy mô 15 Phòng VIP • Năm 2024",
+                desc: "Setup tiêu chuẩn cho 15 phòng hát kinh doanh chuyên nghiệp, tinh chỉnh EQ riêng biệt theo vật liệu tiêu âm từng phòng giúp giọng hát nhẹ, sáng tiếng và chống hú rít tuyệt đối.",
+                specs: [
+                    "60x Loa Full 12 inch sử dụng củ loa Celestion (UK)",
+                    "15x Loa Sub hơi 18 inch chuyên dụng cho phòng kín",
+                    "15x Bộ Vang số kỹ thuật số + Cục đẩy 4 kênh + Quản lý nguồn tự động"
+                ]
+            },
+            {
+                tag: "Hội trường & Hội nghị",
+                title: "Nâng Cấp Hệ Thống Âm Thanh Hội Nghị & Văn Nghệ Trung Tâm Hành Chính",
+                meta: "📍 TP. Đông Hà, Quảng Trị • Sức chứa 450 chỗ • Năm 2025",
+                desc: "Giải pháp kết hợp giữa họp hội nghị trực tuyến và biểu diễn văn nghệ cơ quan, đảm bảo độ rõ lời nói ở mọi vị trí ngồi.",
+                specs: [
+                    "06x Loa Full đơn 12 inch Celestion UK treo tường góc mở rộng",
+                    "02x Loa Sub đơn 18 inch tăng cường dải trầm",
+                    "16x Micro cổ ngỗng hội nghị kèm bộ điều khiển trung tâm chống hú"
+                ]
+            }
+        ];
+
+        let currentCat = 'all';
+
+        function filterList(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.tab-pill').forEach(b => {
+                b.classList.remove('bg-slate-900', 'text-white');
+                b.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            btn.classList.remove('bg-slate-100', 'text-slate-700');
+            btn.classList.add('bg-slate-900', 'text-white');
+            applyFilters();
+        }
+
+        function searchProjects() {
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('.case-row');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const matchCat = currentCat === 'all' || row.dataset.cat === currentCat;
+                const matchText = row.innerText.toLowerCase().includes(keyword);
+                if (matchCat && matchText) {
+                    row.style.display = 'grid';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            document.getElementById('emptyNotice').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function openDrawer(index) {
+            const item = caseStudies[index];
+            document.getElementById('drTag').innerText = item.tag;
+            document.getElementById('drTitle').innerText = item.title;
+            document.getElementById('drMeta').innerText = item.meta;
+            document.getElementById('drDesc').innerText = item.desc;
+            document.getElementById('drSpecs').innerHTML = item.specs.map(s => `<li class="flex items-start gap-2"><span class="text-sky-600 font-bold">✓</span><span>${s}</span></li>`).join('');
+
+            const drawer = document.getElementById('detailDrawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('detailDrawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

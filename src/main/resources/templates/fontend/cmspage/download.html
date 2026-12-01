@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Chủ</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- 1. HERO SECTION -->
+        <section class="py-14 lg:py-20 bg-zinc-50/60 border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-600 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                            Trung tâm tài nguyên kỹ thuật
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
+                            Kho Phần Mềm, Driver &amp; Preset Âm Thanh
+                        </h1>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            Tổng hợp bộ cài đặt phần mềm điều khiển Vang số, Crossover DSP, phần mềm đo đạc đáp tuyến âm học, điều khiển ánh sáng DMX và thư viện thông số đóng thùng loa chuẩn từ <strong class="text-zinc-900 font-semibold">VPA Sound &amp; Lighting</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Quick Anchor Navigation -->
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <a href="#dsp-vangso" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                            🎛️ Vang số &amp; DSP
+                        </a>
+                        <a href="#do-dac" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                            📊 Đo đạc &amp; Thùng loa
+                        </a>
+                        <a href="#anh-sang" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                            💡 Ánh sáng DMX
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NHÓM 1: PHẦN MỀM VANG SỐ & CROSSOVER DSP -->
+        <section id="dsp-vangso" class="py-16 bg-white border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 mb-8 border-b border-zinc-200">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-red-600 block mb-1">01 / Xử lý tín hiệu số</span>
+                        <h2 class="font-display text-2xl font-bold text-zinc-900 tracking-tight">Phần Mềm Vang Số &amp; Controller DSP</h2>
+                    </div>
+                    <span class="text-xs text-zinc-500">Hỗ trợ Windows 10 / 11 (32-bit &amp; 64-bit)</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Item 1 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">🎛️</span>
+                                <span class="bg-zinc-100 text-zinc-700 text-[11px] font-bold px-2.5 py-1 rounded-md">v3.4.2 • 48.5 MB</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2">VPA Pro DSP 4.8 Controller</h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-4">
+                                Phần mềm điều khiển bộ xử lý tín hiệu 4-in 8-out chuyên dụng cho dàn Line Array và Sub sân khấu. Tích hợp EQ tham số, Limiter và căn chỉnh Delay chính xác.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-100 flex items-center justify-between">
+                            <span class="text-[11px] text-zinc-400">HĐH: Windows / USB-RS485</span>
+                            <a href="/downloads/vpa-pro-dsp-48.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                ↓ Tải xuống
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">🎚️</span>
+                                <span class="bg-zinc-100 text-zinc-700 text-[11px] font-bold px-2.5 py-1 rounded-md">v2.8.0 • 34.2 MB</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2">VPA Digital Mixer X-Series Editor</h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-4">
+                                Trình điều khiển Vang số &amp; Mixer kỹ thuật số dòng X5, X6, X12 Pro. Hỗ trợ chống hú 4 cấp độ, lưu trữ 16 cấu hình Echo/Reverb rời.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-100 flex items-center justify-between">
+                            <span class="text-[11px] text-zinc-400">HĐH: Windows 7/10/11</span>
+                            <a href="/downloads/vpa-xseries-editor.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                ↓ Tải xuống
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">🔌</span>
+                                <span class="bg-zinc-100 text-zinc-700 text-[11px] font-bold px-2.5 py-1 rounded-md">v1.5.1 • 12.0 MB</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2">Bộ Driver Cáp Kết Nối USB (CH340 / PL2303 / FTDI)</h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-4">
+                                Trọn bộ Driver chuẩn nhận cổng COM tự động cho tất cả các loại cáp kết nối vang số, crossover và cục đẩy công suất trên máy tính.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-100 flex items-center justify-between">
+                            <span class="text-[11px] text-zinc-400">HĐH: Windows / macOS</span>
+                            <a href="/downloads/usb-com-driver-pack.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                ↓ Tải xuống
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NHÓM 2: ĐO ĐẠC ÂM HỌC & THIẾT KẾ THÙNG LOA -->
+        <section id="do-dac" class="py-16 bg-zinc-50/50 border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 mb-8 border-b border-zinc-200">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-red-600 block mb-1">02 / Phân tích âm học &amp; Xưởng loa</span>
+                        <h2 class="font-display text-2xl font-bold text-zinc-900 tracking-tight">Phần Mềm Đo Đạc &amp; Tính Thể Tích Thùng Loa</h2>
+                    </div>
+                    <span class="text-xs text-zinc-500">Dành cho kỹ thuật viên &amp; xưởng sản xuất loa</span>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Row Item 1 -->
+                    <div class="bg-white border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 transition flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-zinc-900 text-white flex items-center justify-center text-xl shrink-0">
+                                📈
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-display text-lg font-bold text-zinc-900">Smaart v8 / v9 Acoustic Measurement Suite</h3>
+                                    <span class="bg-red-50 text-red-600 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Phổ biến nhất</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-zinc-600 max-w-2xl">
+                                    Công cụ đo đáp tuyến tần số (RTA), căn chỉnh pha (Phase Alignment) giữa loa Full và Sub, kiểm tra độ trễ Delay thời gian thực cho sự kiện và hội trường.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-zinc-100">
+                            <div class="text-left md:text-right">
+                                <div class="text-xs font-bold text-zinc-900">142.0 MB</div>
+                                <div class="text-[11px] text-zinc-400">Win / macOS</div>
+                            </div>
+                            <a href="/downloads/smaart-measurement-guide.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition">
+                                ↓ Tải bộ cài
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Row Item 2 -->
+                    <div class="bg-white border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 transition flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl shrink-0">
+                                📐
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-display text-lg font-bold text-zinc-900">WinISD Pro &amp; Hornresp Box Simulator</h3>
+                                    <span class="bg-zinc-100 text-zinc-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Miễn phí</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-zinc-600 max-w-2xl">
+                                    Phần mềm mô phỏng thể tích thùng loa Bass Reflex, Bandpass và Sub mặt hầm (Horn-loaded) dựa trên thông số Thiele/Small của củ loa Fane, Celestion, FaitalPRO.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-zinc-100">
+                            <div class="text-left md:text-right">
+                                <div class="text-xs font-bold text-zinc-900">28.4 MB</div>
+                                <div class="text-[11px] text-zinc-400">Windows</div>
+                            </div>
+                            <a href="/downloads/winisd-hornresp-pack.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition">
+                                ↓ Tải bộ cài
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Row Item 3 -->
+                    <div class="bg-white border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 transition flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl shrink-0">
+                                🗂️
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-display text-lg font-bold text-zinc-900">Thư Viện Thông Số T/S &amp; Bản Vẽ Thùng Loa Chuẩn (2026)</h3>
+                                    <span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Độc quyền VPA</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-zinc-600 max-w-2xl">
+                                    Tổng hợp Datasheet chính hãng và bản vẽ kích thước đóng thùng Sub đơn, Sub kép 18", Full đơn 30/40 tối ưu cho củ loa Fane 18XS, P.Audio SD-18ELN, FaitalPRO 18XL1800.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-zinc-100">
+                            <div class="text-left md:text-right">
+                                <div class="text-xs font-bold text-zinc-900">65.0 MB</div>
+                                <div class="text-[11px] text-zinc-400">PDF &amp; CAD</div>
+                            </div>
+                            <a href="/downloads/vpa-enclosure-blueprints-2026.zip" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition">
+                                ↓ Tải tài liệu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NHÓM 3: ĐIỀU KHIỂN ÁNH SÁNG DMX -->
+        <section id="anh-sang" class="py-16 bg-white border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 mb-8 border-b border-zinc-200">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-red-600 block mb-1">03 / Sân khấu &amp; Biểu diễn</span>
+                        <h2 class="font-display text-2xl font-bold text-zinc-900 tracking-tight">Phần Mềm Điều Khiển Ánh Sáng DMX</h2>
+                    </div>
+                    <span class="text-xs text-zinc-500">Kèm bộ thư viện Fixture đèn Beam / Par LED</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Light 1 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">💡</span>
+                                <span class="bg-zinc-100 text-zinc-700 text-[11px] font-bold px-2.5 py-1 rounded-md">Sunlite Suite 2 / 3</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2">Sunlite Suite &amp; Bộ Thư Viện Đèn Beam 230W – 380W</h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-4">
+                                Bộ cài đặt phần mềm điều khiển ánh sáng sân khấu chuyên nghiệp qua giao tiếp USB-DMX512, kèm sẵn file thư viện chuẩn cho đèn Moving Head Beam, Par LED 54x3W và Laser.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-100 flex items-center justify-between">
+                            <span class="text-[11px] text-zinc-400">Dung lượng: 215 MB • Windows</span>
+                            <a href="/downloads/sunlite-suite-fixture-pack.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                ↓ Tải phần mềm
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Light 2 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-6 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">✨</span>
+                                <span class="bg-zinc-100 text-zinc-700 text-[11px] font-bold px-2.5 py-1 rounded-md">FreeStyler DMX v4.1</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2">FreeStyler DMX &amp; Cảnh Lập Trình Sẵn Cho Tiệc Cưới</h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-4">
+                                Giải pháp điều khiển ánh sáng gọn nhẹ trên laptop, tích hợp sẵn các cảnh chạy tự động theo nhạc (Sound-to-Light) cho sân khấu sự kiện và phòng hát.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-100 flex items-center justify-between">
+                            <span class="text-[11px] text-zinc-400">Dung lượng: 78 MB • Windows</span>
+                            <a href="/downloads/freestyler-dmx-scenes.zip" class="bg-zinc-900 hover:bg-red-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                ↓ Tải phần mềm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HỖ TRỢ CÀI ĐẶT TỪ XA (TEAMVIEWER / ULTRAVIEW) -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="bg-zinc-900 text-white rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-red-400 block mb-1.5">Hỗ trợ kỹ thuật trực tuyến</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold mb-1.5">Cần Kỹ Sư VPA Sound Cài Đặt Phần Mềm &amp; Nạp Preset Từ Xa?</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 max-w-xl">
+                            Tải công cụ điều khiển từ xa UltraViewer và liên hệ hotline kỹ thuật, chúng tôi sẽ kết nối máy tính hỗ trợ cài đặt driver và nạp cấu hình chuẩn cho thiết bị của bạn.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="https://ultraviewer.net" target="_blank" rel="noopener" class="bg-white hover:bg-zinc-100 text-zinc-900 text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition">
+                            ↓ Tải UltraViewer
+                        </a>
+                        <a href="tel:0903706996" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition">
+                            📞 Kỹ Thuật: 0903 706 996
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -3,6 +3,7 @@ package vpasound.com.core.config;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import lombok.RequiredArgsConstructor;
+import vpasound.com.core.dto.response.fontend.LoginFontendResponseDto;
 import vpasound.com.core.helper.CmsBlockRenderHelper;
 
 @ControllerAdvice
@@ -24,5 +25,11 @@ public class GlobalControllerAdvice {
     @ModelAttribute("cmsBlock")
     public CmsBlockRenderHelper getCmsHelper() {
         return cmsBlockRenderHelper;
+    }
+    
+ // Đảm bảo biến "formLogin" luôn luôn có sẵn ngoài Thymeleaf 100%
+    @ModelAttribute("formLogin")
+    public LoginFontendResponseDto formLoginFontend() {
+        return new LoginFontendResponseDto();
     }
 }

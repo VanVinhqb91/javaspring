@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Dich Vu</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        
+        <!-- 1. HERO SECTION -->
+        <section class="py-14 lg:py-20 bg-zinc-50/50 border-b border-zinc-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-600 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                            Giải pháp kỹ thuật toàn diện
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
+                            Dịch Vụ Tư Vấn, Thi Công &amp; Căn Chỉnh Âm Thanh Chuyên Nghiệp
+                        </h1>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-7 max-w-2xl">
+                            Từ khảo sát âm học không gian, thiết kế cấu hình loa Line Array, thi công trọn gói hội trường – sân khấu đến đo đạc đáp tuyến DSP và bảo trì linh kiện chính hãng, <strong class="text-zinc-900 font-semibold">VPA Sound &amp; Lighting</strong> cam kết mang lại chất lượng âm thanh chuẩn mực nhất.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#danh-muc-dich-vu" class="bg-zinc-900 hover:bg-red-600 text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg transition">
+                                Khám Phá Dịch Vụ
+                            </a>
+                            <a href="/lien-he" class="bg-white hover:border-zinc-900 text-zinc-900 border border-zinc-200 text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg transition">
+                                Đặt Lịch Khảo Sát Tận Nơi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Feature Highlight Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
+                            <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Tiêu chuẩn kỹ thuật tại VPA</div>
+                            <div class="flex items-start gap-3.5 pb-4 border-b border-zinc-100">
+                                <span class="w-8 h-8 rounded-lg bg-red-50 text-red-600 font-bold text-sm flex items-center justify-center shrink-0">01</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-zinc-900">Đo Đạc Thực Tế Bằng Smaart</h3>
+                                    <p class="text-xs text-zinc-500 mt-0.5">Căn chỉnh pha, độ trễ Delay và đáp tuyến tần số chuẩn xác theo từng vị trí ghế ngồi.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 pb-4 border-b border-zinc-100">
+                                <span class="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-900 font-bold text-sm flex items-center justify-center shrink-0">02</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-zinc-900">100% Thiết Bị &amp; Linh Kiện CO/CQ</h3>
+                                    <p class="text-xs text-zinc-500 mt-0.5">Sử dụng củ loa và thiết bị chính hãng từ Fane UK, Celestion, FaitalPRO, P.Audio.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <span class="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-900 font-bold text-sm flex items-center justify-center shrink-0">03</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-zinc-900">Bảo Hành Tận Tâm 12 – 24 Tháng</h3>
+                                    <p class="text-xs text-zinc-500 mt-0.5">Hỗ trợ kỹ thuật trực tuyến 24/7 và có sẵn linh kiện thay thế zin tại kho.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 6 DỊCH VỤ TRỌNG TÂM -->
+        <section id="danh-muc-dich-vu" class="py-20 bg-white border-b border-zinc-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-12 border-b border-zinc-200">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-red-600 block mb-2">01 / Lĩnh vực chuyên môn</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                            Các Dịch Vụ Âm Thanh &amp; Ánh Sáng
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-500 max-w-md">
+                        Đáp ứng linh hoạt từ nhu cầu nâng cấp thiết bị rời đến thi công trọn gói dự án quy mô lớn.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    
+                    <!-- Dịch vụ 1 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-7 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">🏛️</span>
+                                <span class="font-display text-xl font-bold text-zinc-200">01</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2.5">
+                                Thi Công Âm Thanh Hội Trường &amp; Phòng Họp
+                            </h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-5">
+                                Tư vấn, thiết kế và lắp đặt hệ thống âm thanh hội nghị trực tuyến, trung tâm văn hóa, nhà hát và cơ quan hành chính. Đảm bảo độ rõ lời nói cao, triệt tiêu hú rít.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-zinc-700 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Khảo sát âm học &amp; tính góc phủ loa</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Hệ thống micro cổ ngỗng &amp; loa array cột</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Đầy đủ hồ sơ CO/CQ phục vụ nghiệm thu</li>
+                            </ul>
+                        </div>
+                        <a href="/lien-he" class="pt-4 border-t border-zinc-100 text-xs font-bold text-zinc-900 hover:text-red-600 transition flex items-center justify-between">
+                            <span>Nhận tư vấn hội trường</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Dịch vụ 2 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-7 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">🔊</span>
+                                <span class="font-display text-xl font-bold text-zinc-200">02</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2.5">
+                                Setup Dàn Line Array &amp; Âm Thanh Sự Kiện
+                            </h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-5">
+                                Cung cấp và phối ghép trọn bộ dàn âm thanh lưu diễn ngoài trời, trung tâm tiệc cưới và sân khấu biểu diễn chuyên nghiệp với áp lực âm thanh SPL mạnh mẽ.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-zinc-700 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Line Array &amp; Sub hầm củ loa Châu Âu</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Xếp mảng Sub Cardioid chống ù sân khấu</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Chuyển giao quy trình vận hành chi tiết</li>
+                            </ul>
+                        </div>
+                        <a href="/lien-he" class="pt-4 border-t border-zinc-100 text-xs font-bold text-zinc-900 hover:text-red-600 transition flex items-center justify-between">
+                            <span>Tư vấn cấu hình sự kiện</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Dịch vụ 3 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-7 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">🎚️</span>
+                                <span class="font-display text-xl font-bold text-zinc-200">03</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2.5">
+                                Đo Đạc Đáp Tuyến &amp; Căn Chỉnh DSP Chuyên Sâu
+                            </h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-5">
+                                Dịch vụ cân chỉnh hệ thống âm thanh hiện có bằng phần mềm đo đạc chuyên dụng (Smaart v8/v9), giúp khai thác tối đa hiệu suất loa và cục đẩy công suất.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-zinc-700 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Căn chỉnh đồng pha (Phase Alignment) Full – Sub</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Thiết lập điểm cắt Crossover &amp; Limiter bảo vệ</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Xử lý triệt tiêu cộng hưởng phòng kín</li>
+                            </ul>
+                        </div>
+                        <a href="/lien-he" class="pt-4 border-t border-zinc-100 text-xs font-bold text-zinc-900 hover:text-red-600 transition flex items-center justify-between">
+                            <span>Đặt lịch căn chỉnh DSP</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Dịch vụ 4 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-7 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">🎤</span>
+                                <span class="font-display text-xl font-bold text-zinc-200">04</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2.5">
+                                Thi Công Âm Thanh Ánh Sáng Bar, Lounge &amp; KTV
+                            </h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-5">
+                                Giải pháp đồng bộ âm thanh công suất lớn và đèn Moving Head Beam, Laser lập trình DMX theo nhạc cho cơ sở kinh doanh karaoke, beer club và lounge.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-zinc-700 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Tinh chỉnh giọng hát nhẹ bay, chống hú 100%</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Dải trầm căng chắc, đánh uy lực không vỡ tiếng</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Lập trình kịch bản ánh sáng tự động theo nhịp</li>
+                            </ul>
+                        </div>
+                        <a href="/lien-he" class="pt-4 border-t border-zinc-100 text-xs font-bold text-zinc-900 hover:text-red-600 transition flex items-center justify-between">
+                            <span>Báo giá phòng hát / Lounge</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Dịch vụ 5 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-7 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">📐</span>
+                                <span class="font-display text-xl font-bold text-zinc-200">05</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2.5">
+                                Tư Vấn Đóng Thùng &amp; Phối Ghép Củ Loa Rời
+                            </h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-5">
+                                Hỗ trợ các xưởng sản xuất loa và anh em đam mê âm thanh tính toán thể tích thùng loa, thiết kế mạch phân tần (Crossover) tối ưu cho từng mã củ loa.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-zinc-700 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Tính toán chuẩn thông số Thiele/Small</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Cung cấp bản vẽ thùng Sub đơn, Sub kép, Full</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Chiết khấu giá sỉ củ loa Fane, Celestion, P.Audio</li>
+                            </ul>
+                        </div>
+                        <a href="/lien-he" class="pt-4 border-t border-zinc-100 text-xs font-bold text-zinc-900 hover:text-red-600 transition flex items-center justify-between">
+                            <span>Liên hệ kỹ sư thùng loa</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Dịch vụ 6 -->
+                    <div class="border border-zinc-200 hover:border-zinc-900 rounded-2xl p-7 bg-white transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-11 h-11 rounded-xl bg-zinc-100 text-zinc-900 flex items-center justify-center text-xl">🛠️</span>
+                                <span class="font-display text-xl font-bold text-zinc-200">06</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-zinc-900 mb-2.5">
+                                Sửa Chữa, Thay Coil Loa Zin &amp; Bảo Trì Định Kỳ
+                            </h3>
+                            <p class="text-xs text-zinc-600 leading-relaxed mb-5">
+                                Phục hồi nguyên bản các dòng củ loa Bass, Treble rời công suất lớn bằng bộ Recone Kit (màng, nhện, coil) chính hãng và bảo trì hệ thống âm thanh định kỳ.
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-zinc-700 mb-6">
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Sử dụng keo chuyên dụng &amp; linh kiện zin hãng</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Đo kiểm tra trở kháng và đáp tuyến sau sửa</li>
+                                <li class="flex items-center gap-2"><span class="text-red-600 font-bold">✓</span> Bảo trì định kỳ cho hội trường, trường học</li>
+                            </ul>
+                        </div>
+                        <a href="/lien-he" class="pt-4 border-t border-zinc-100 text-xs font-bold text-zinc-900 hover:text-red-600 transition flex items-center justify-between">
+                            <span>Gửi yêu cầu sửa chữa</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. QUY TRÌNH TRIỂN KHAI 4 BƯỚC -->
+        <section class="py-20 bg-zinc-50/60 border-b border-zinc-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-red-600 block mb-2">02 / Quy trình làm việc</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight mb-3">
+                        4 Bước Triển Khai Chuẩn Kỹ Thuật
+                    </h2>
+                    <p class="text-sm text-zinc-600">
+                        Minh bạch từ khâu khảo sát đến nghiệm thu, đảm bảo tối ưu chi phí và chất lượng âm thanh thực tế.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+                        <span class="inline-block bg-zinc-900 text-white font-display text-xs font-bold px-3 py-1 rounded-md mb-4">Bước 01</span>
+                        <h3 class="font-display text-base font-bold text-zinc-900 mb-2">Khảo Sát &amp; Tiếp Nhận Nhu Cầu</h3>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Đo đạc kích thước không gian, đánh giá độ vang dội vật liệu kiến trúc và xác định mục đích sử dụng, mức ngân sách dự kiến.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+                        <span class="inline-block bg-zinc-900 text-white font-display text-xs font-bold px-3 py-1 rounded-md mb-4">Bước 02</span>
+                        <h3 class="font-display text-base font-bold text-zinc-900 mb-2">Thiết Kế Cấu Hình &amp; Dự Toán</h3>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Lên sơ đồ bố trí loa, mô phỏng góc phủ âm và gửi bảng báo giá chi tiết từng thiết bị kèm thông số kỹ thuật rõ ràng.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+                        <span class="inline-block bg-zinc-900 text-white font-display text-xs font-bold px-3 py-1 rounded-md mb-4">Bước 03</span>
+                        <h3 class="font-display text-base font-bold text-zinc-900 mb-2">Thi Công Lắp Đặt &amp; Căn Chỉnh</h3>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Lắp đặt hệ thống khung treo an toàn, đi dây tín hiệu chuẩn kỹ thuật và đo đạc căn chỉnh DSP bằng phần mềm chuyên dụng.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+                        <span class="inline-block bg-red-600 text-white font-display text-xs font-bold px-3 py-1 rounded-md mb-4">Bước 04</span>
+                        <h3 class="font-display text-base font-bold text-zinc-900 mb-2">Bàn Giao &amp; Bảo Hành Dài Hạn</h3>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Hướng dẫn đội ngũ vận hành tại chỗ, bàn giao đầy đủ chứng từ CO/CQ và kích hoạt chế độ bảo hành chính hãng 12–24 tháng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BẢNG THAM KHẢO GIẢI PHÁP THEO QUY MÔ -->
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 block mb-2">03 / Gợi ý giải pháp</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                        Cấu Hình Tham Khảo Theo Không Gian
+                    </h2>
+                </div>
+
+                <div class="overflow-x-auto border border-zinc-200 rounded-2xl mb-16">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-zinc-50 border-b border-zinc-200 text-zinc-900 font-display">
+                                <th class="py-4 px-5 font-bold">Không gian ứng dụng</th>
+                                <th class="py-4 px-5 font-bold">Quy mô / Diện tích</th>
+                                <th class="py-4 px-5 font-bold">Thiết bị đề xuất tiêu chuẩn</th>
+                                <th class="py-4 px-5 font-bold text-right">Tư vấn</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-100 text-zinc-600">
+                            <tr class="hover:bg-zinc-50/70 transition">
+                                <td class="py-4 px-5 font-semibold text-zinc-900">Phòng họp &amp; Hội trường nhỏ</td>
+                                <td class="py-4 px-5">100 – 250 m² (150 – 300 ghế)</td>
+                                <td class="py-4 px-5">Loa Full 12 inch Celestion, Sub 18 inch, Micro cổ ngỗng, Vang số chống hú</td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="/lien-he" class="text-red-600 font-bold hover:underline">Nhận cấu hình →</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-zinc-50/70 transition">
+                                <td class="py-4 px-5 font-semibold text-zinc-900">Trung tâm Hội nghị &amp; Nhà hát</td>
+                                <td class="py-4 px-5">400 – 1.000 m² (500 – 1.200 ghế)</td>
+                                <td class="py-4 px-5">Cụm Line Array Dual 10 inch Fane UK, Sub kép 18XS, Digital Mixer &amp; Đèn DMX</td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="/lien-he" class="text-red-600 font-bold hover:underline">Nhận cấu hình →</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-zinc-50/70 transition">
+                                <td class="py-4 px-5 font-semibold text-zinc-900">Sự kiện ngoài trời &amp; Lưu diễn</td>
+                                <td class="py-4 px-5">1.000 – 5.000 khán giả</td>
+                                <td class="py-4 px-5">Line Array 30 đôi FaitalPRO, Sub hầm 50 Fane 18XS, Cục đẩy Class D/TD</td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="/lien-he" class="text-red-600 font-bold hover:underline">Nhận cấu hình →</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-zinc-50/70 transition">
+                                <td class="py-4 px-5 font-semibold text-zinc-900">Karaoke kinh doanh &amp; Lounge</td>
+                                <td class="py-4 px-5">25 – 60 m² / phòng</td>
+                                <td class="py-4 px-5">Loa Full 12 inch nhập khẩu, Sub 18", Vang số X-Series, Đèn Moving Beam</td>
+                                <td class="py-4 px-5 text-right">
+                                    <a href="/lien-he" class="text-red-600 font-bold hover:underline">Nhận cấu hình →</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CTA Banner -->
+                <div class="bg-zinc-900 text-white rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold mb-1.5">Cần Khảo Sát Mặt Bằng Hoặc Lập Dự Toán Chi Tiết?</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 max-w-xl">
+                            Liên hệ trực tiếp với kỹ sư âm thanh VPA Sound &amp; Lighting để được tư vấn giải pháp phù hợp nhất với công trình của bạn.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="tel:0901139401" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition">
+                            📞 Hotline: 0901 139 401
+                        </a>
+                        <a href="/du-an" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition">
+                            Xem Công Trình Đã Làm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>

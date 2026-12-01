@@ -32,7 +32,6 @@ public class HomePageController {
 	public String homePage(HttpSession httpSession, Model model) {
 		
 		model.addAttribute("webTitle", homePageService.getConfigByKey("web_title"));
-		model.addAttribute("formLogin", new LoginFontendResponseDto());
 		model.addAttribute("title", "TRANG CHỦ");
 		model.addAttribute("bestProducts", productService.getBestProductHomePage());
 		model.addAttribute("brands", homePageService.listAllBrand());

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Chủ</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- 1. HERO SECTION -->
+        <section class="py-14 lg:py-20 bg-zinc-50/60 border-b border-zinc-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-600 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                            Trung tâm tài nguyên kỹ thuật
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
+                            Kho Phần Mềm, Driver &amp; Preset Âm Thanh
+                        </h1>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            Tổng hợp bộ cài đặt phần mềm điều khiển Vang số, Crossover DSP, phần mềm đo đạc đáp tuyến âm học, điều khiển ánh sáng DMX và thư viện thông số đóng thùng loa chuẩn từ <strong class="text-zinc-900 font-semibold">VPA Sound &amp; Lighting</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Quick Anchor Navigation -->
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <a href="#dsp-vangso" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                            🎛️ Vang số &amp; DSP
+                        </a>
+                        <a href="#do-dac" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                            📊 Đo đạc &amp; Thùng loa
+                        </a>
+                        <a href="#anh-sang" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                            💡 Ánh sáng DMX
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CON SỐ ẤN TƯỢNG -->
+        <section class="py-12 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-5 border-l-4 border-slate-200 hover:border-red-600 transition">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">500+</div>
+                    <p class="text-sm text-slate-600 font-medium">Dự án âm thanh hội trường, sự kiện & karaoke đã bàn giao</p>
+                </div>
+                <div class="p-5 border-l-4 border-slate-200 hover:border-red-600 transition">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">15+</div>
+                    <p class="text-sm text-slate-600 font-medium">Thương hiệu quốc tế (Fane, Celestion, FaitalPRO, P.Audio...)</p>
+                </div>
+                <div class="p-5 border-l-4 border-slate-200 hover:border-red-600 transition">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">120+</div>
+                    <p class="text-sm text-slate-600 font-medium">Xưởng đóng thùng loa & đại lý kỹ thuật hợp tác toàn quốc</p>
+                </div>
+                <div class="p-5 border-l-4 border-slate-200 hover:border-red-600 transition">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">24/7</div>
+                    <p class="text-sm text-slate-600 font-medium">Hỗ trợ đo đạc đáp tuyến, setup DSP và bảo hành tận tâm</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CÂU CHUYỆN & QUÁ TRÌNH THÀNH LẬP -->
+        <section id="qua-trinh-thanh-lap" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-600 block mb-2">Lịch sử hình thành</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Quá Trình Thành Lập & Phát Triển</h2>
+                    <p class="text-slate-600">Từ niềm đam mê kỹ thuật âm học thực thụ đến hệ sinh thái cung ứng thiết bị biểu diễn toàn diện.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- Left Story Card -->
+                    <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-8">
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">Khởi nguồn từ đam mê âm thanh thực chất</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            <strong class="text-slate-900">VPA Sound & Lighting</strong> được thành lập tại Quảng Trị với khát vọng mang đến cho anh em làm nghề sự kiện, các xưởng sản xuất loa Việt Nam và chủ đầu tư dự án những thiết bị có <strong class="text-slate-900">thông số thật – chất lượng thật</strong>.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Nhận thấy thị trường tồn tại nhiều linh kiện trôi nổi sai lệch thông số kỹ thuật, đội ngũ sáng lập VPA đã trực tiếp kết nối với các nhà phân phối ủy quyền của các hãng củ loa danh tiếng từ Anh Quốc, Ý và Thái Lan để đảm bảo nguồn hàng chuẩn mực nhất.
+                        </p>
+                        <blockquote class="bg-white border-l-4 border-red-600 p-5 rounded-r-xl shadow-sm">
+                            <p class="italic text-sm text-slate-800 leading-relaxed">
+                                “Một hệ thống âm thanh hay không chỉ nằm ở thiết bị đắt tiền, mà nằm ở sự chính xác trong thông số kỹ thuật và tâm huyết của người kỹ sư phối ghép.”
+                            </p>
+                            <footer class="mt-2.5 text-xs font-bold text-red-600 not-italic">
+                                — Ban Lãnh Đạo VPA Sound & Lighting
+                            </footer>
+                        </blockquote>
+                    </div>
+
+                    <!-- Right Timeline -->
+                    <div class="lg:col-span-7 pl-6 border-l-2 border-slate-200 space-y-9">
+                        <div class="relative">
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Giai đoạn Khởi Đầu</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1.5">Đặt nền móng tại Quảng Trị</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Thành lập cơ sở kỹ thuật đầu tiên tại Xã Nam Trạch, Tỉnh Quảng Trị. Tập trung nghiên cứu đo đạc thông số thùng loa, cung cấp củ loa rời và sửa chữa chuyên sâu cho các đội âm thanh lưu động khu vực miền Trung.
+                            </p>
+                        </div>
+
+                        <div class="relative">
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Giai đoạn Mở Rộng</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1.5">Hợp tác phân phối các thương hiệu quốc tế</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Trở thành đối tác cung ứng chiến lược các dòng củ loa Bass, Treble, Phân tần và Cục đẩy công suất từ <strong class="text-slate-800">Fane Audio (UK), Celestion (UK), FaitalPRO (Italy), P.Audio</strong> với đầy đủ chứng nhận CO/CQ.
+                            </p>
+                        </div>
+
+                        <div class="relative">
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Giai đoạn Bứt Phá</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1.5">Thi công dự án Hội trường, Sân khấu & Bar/Club</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Mở rộng đội ngũ kỹ sư âm học, triển khai trọn gói từ khảo sát không gian, mô phỏng phủ âm 3D, cung cấp hệ thống Line Array, ánh sáng sân khấu đến căn chỉnh DSP bằng phần mềm chuyên dụng.
+                            </p>
+                        </div>
+
+                        <div class="relative">
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Hiện Tại & Tương Lai</span>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1.5">Hệ thống cung ứng & hỗ trợ kỹ thuật toàn quốc</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Xây dựng kho hàng quy mô lớn sẵn sàng đáp ứng nhanh cho các xưởng đóng thùng loa và đơn vị tổ chức sự kiện trên cả 3 miền Bắc – Trung – Nam.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MỤC TIÊU, TẦM NHÌN & SỨ MỆNH -->
+        <section id="muc-tieu" class="py-20 bg-slate-50 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-600 block mb-2">Định hướng chiến lược</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Tầm Nhìn, Sứ Mệnh & Mục Tiêu</h2>
+                    <p class="text-slate-600">Kim chỉ nam cho mọi hoạt động tư vấn, cung ứng sản phẩm và dịch vụ kỹ thuật tại VPA Sound.</p>
+                </div>
+
+                <!-- 3 Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                    <div class="bg-white border border-slate-200 hover:border-red-600 rounded-2xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
+                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-5">🎯</div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-3">Mục Tiêu Chiến Lược</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Trở thành điểm đến tin cậy hàng đầu tại Việt Nam về linh kiện củ loa rời chính hãng và giải pháp âm thanh ánh sáng biểu diễn. Đồng hành nâng tầm chất lượng âm thanh cho hơn 1.000 đơn vị sự kiện và hội trường trên cả nước.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 hover:border-red-600 rounded-2xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
+                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-5">🔭</div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-3">Tầm Nhìn Dài Hạn</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Xây dựng một hệ sinh thái âm thanh chuyên nghiệp, nơi khách hàng không chỉ mua thiết bị mà còn được tiếp cận tri thức kỹ thuật chuẩn quốc tế, phần mềm đo đạc và giải pháp tối ưu chi phí đầu tư.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 hover:border-red-600 rounded-2xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
+                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-5">🤝</div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-3">Sứ Mệnh Cốt Lõi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Nói không với hàng giả, hàng nhái kém chất lượng. Cung cấp đúng thiết bị phù hợp nhất với từng không gian và ngân sách, đảm bảo độ bền bỉ tuyệt đối trong mọi điều kiện vận hành khắc nghiệt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4 Nguyên tắc vận hành -->
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900 mb-6">4 Nguyên Tắc Vận Hành Tại VPA Sound</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                            <span class="text-2xl font-extrabold text-red-600 leading-none">01</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1.5">Minh Bạch Thông Số & Nguồn Gốc</h4>
+                                <p class="text-sm text-slate-600">Mọi củ loa và thiết bị đều được công bố đúng thông số kỹ thuật từ hãng sản xuất, kèm đầy đủ hóa đơn và chứng nhận CO/CQ.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                            <span class="text-2xl font-extrabold text-red-600 leading-none">02</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1.5">Tư Vấn Bằng Tư Duy Kỹ Sư</h4>
+                                <p class="text-sm text-slate-600">Không bán bằng mọi giá. Đội ngũ kỹ thuật luôn phân tích công suất, trở kháng và diện tích phòng để đưa ra cấu hình chuẩn xác nhất.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                            <span class="text-2xl font-extrabold text-red-600 leading-none">03</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1.5">Đồng Hành Trọn Đời Sản Phẩm</h4>
+                                <p class="text-sm text-slate-600">Hỗ trợ tính thể tích thùng loa, cung cấp preset vang số/DSP và linh kiện thay thế (màng loa, coil zin) chính hãng sau bán hàng.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                            <span class="text-2xl font-extrabold text-red-600 leading-none">04</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1.5">Tối Ưu Chi Phí Cho Đối Tác</h4>
+                                <p class="text-sm text-slate-600">Chính sách giá sỉ cạnh tranh trực tiếp cho anh em làm show sự kiện, xưởng đóng thùng loa và nhà thầu thi công công trình.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THƯƠNG HIỆU & CTA -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-600 block mb-2">Đối tác uy tín</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Thương Hiệu Âm Thanh Quốc Tế</h2>
+                    <p class="text-sm text-slate-600">VPA Sound tự hào mang đến các dòng sản phẩm tinh hoa từ những nhà sản xuất âm thanh hàng đầu thế giới.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-16">
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">FANE AUDIO (UK)</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">CELESTION (UK)</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">FAITAL PRO (ITALY)</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">P.AUDIO PRO</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition col-span-2 sm:col-span-1">B&C SPEAKERS</div>
+                </div>
+
+                <!-- Dark CTA Card -->
+                <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Bạn Cần Tư Vấn Cấu Hình Âm Thanh Hoặc Báo Giá Đại Lý?</h2>
+                        <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                            Liên hệ trực tiếp với đội ngũ kỹ sư VPA Sound & Lighting để được hỗ trợ thiết kế giải pháp và nhận bảng giá ưu đãi tốt nhất.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="tel:0901139401" class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition">
+                            📞 Gọi Ngay: 0901 139 401
+                        </a>
+                        <a href="#" class="border border-slate-700 hover:border-white text-white font-bold text-sm px-6 py-3.5 rounded-xl transition">
+                            Xem Danh Mục Sản Phẩm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
