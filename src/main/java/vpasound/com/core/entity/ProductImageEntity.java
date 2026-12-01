@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_product_images")
+@Table(name = "catalog_product_images")
 @Getter
 @Setter
 @NoArgsConstructor

@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_products")
+@Table(name = "catalog_products")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -52,6 +52,9 @@ public class ProductEntity {
 	
 	@Column(name = "brand_id")
 	private String brandId;
+	
+	@Column(name = "brand_name")
+	private String brandName;
 	
 	@Column(name = "url_video")
 	private String urlVideo;

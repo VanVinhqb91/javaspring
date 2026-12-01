@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_brands")
+@Table(name = "catalog_brands")
 @Getter
 @Setter
 @NoArgsConstructor

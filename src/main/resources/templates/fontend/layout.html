@@ -1,423 +1,430 @@
-<!doctype html>
-<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://ultraq.net.nz">
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://ultraq.net.nz" class="scroll-smooth">
 
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title layout:title-pattern="$LAYOUT_TITLE | $CONTENT_TITLE">VPA SOUND</title>
-	<script src="https://cdn.tailwindcss.com"></script>
-	<link rel="stylesheet" th:href="@{/css/fontendchatbox.css}">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-	<style>
-		@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap");
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">vpasound.com</title>
 
-		body {
-			font-family: "Montserrat", sans-serif;
-		}
-	</style>
-	<script th:src="@{/js/sockjs.min.js}"></script>
-	<script th:src="@{/js/stomp.min.js}"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/fontend_chatbox.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <script th:src="@{/js/sockjs.min.js}"></script>
+    <script th:src="@{/js/stomp.min.js}"></script>
+    <script type="text/javascript">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            darker: '#090d16',
+                            red: '#d91e2a',
+                            redhover: '#b8141f',
+                            gold: '#f59e0b',
+                            gray: '#f4f6f9'
+                        }
+                    },
+                    maxWidth: {
+                        '7xl': '76rem',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
-<body class="bg-white text-zinc-900 min-h-screen">
-	<header class="bg-white/90 text-zinc-900 sticky top-0 z-40 border-b border-zinc-200 backdrop-blur-md">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="flex items-center justify-between h-20">
-				<!-- Logo -->
-				<div class="flex-shrink-0 flex items-center space-x-3 cursor-pointer">
-					<div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white">
-						<i class="fa-solid fa-sliders text-lg"></i>
-					</div>
-					<span class="text-xl font-extrabold tracking-widest uppercase text-black">
-						AUDIO<span class="text-zinc-400 font-light">LAB</span>
-					</span>
-				</div>
+<body class="bg-brand-gray text-slate-800 antialiased">
+    <!-- HEADER TOP BAR ('header_topbar') -->
+    <th:block th:utext="${cmsBlock.getBlock('header_topbar')}"></th:block>
 
-				<!-- Action Icons & Search -->
-				<div class="flex items-center space-x-4">
-					<!-- KHỐI TÌM KIẾM ĐỘNG ELASTICSEARCH ĐÃ ĐƯỢC CHỈNH SỬA -->
-					<div id="trigger-search-desktop" class="hidden lg:flex items-center relative z-50">
-						<input type="text" id="elastic-search-input" placeholder="Tìm kiếm thiết bị..."
-							autocomplete="off"
-							class="bg-zinc-100 text-xs text-zinc-900 placeholder-zinc-400 pl-4 pr-10 py-2.5 rounded-full border border-zinc-200 cursor-pointer focus:outline-none focus:bg-white focus:border-black hover:border-zinc-400 w-60 transition-all" />
-						<i class="fa-solid fa-magnifying-glass absolute right-3.5 text-zinc-400 text-xs"></i>
+    <!-- MAIN HEADER -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-11 h-11 rounded-lg bg-brand-red text-white flex items-center justify-center font-extrabold text-xl tracking-tight shadow-md group-hover:bg-brand-redhover transition">
+                    VPA
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-brand-dark tracking-tight leading-none uppercase">VPA Sound
+                    </h1>
+                    <p class="text-[11px] font-semibold text-brand-red tracking-widest uppercase mt-1">Pro Sound &amp;
+                        Lighting</p>
+                </div>
+            </a>
 
-						<!-- Hộp hiển thị danh sách kết quả gợi ý thả xuống (Dropdown Box) -->
-						<ul id="elastic-suggestion-box"
-							class="absolute top-full left-0 mt-2 w-72 bg-white border border-zinc-200/80 rounded-2xl shadow-2xl overflow-hidden py-1 display-none list-none m-0 z-50"
-							style="display: none"></ul>
-					</div>
+            <!-- SEARCH AUTO BY ELASTIC ('header_block_search_elastic') -->
+            <th:block th:utext="${cmsBlock.getBlock('header_block_search_elastic')}"></th:block>
 
-					<button id="trigger-search-mobile" class="lg:hidden text-zinc-700 hover:text-black p-2">
-						<i class="fa-solid fa-magnifying-glass text-lg"></i>
-					</button>
-				</div>
+            <!-- Hotline & Cart -->
+            <div class="order-2 md:order-3 flex items-center gap-4">
+                <a href="tel:0903706996" class="hidden sm:flex items-center gap-2.5 text-left group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-red-50 text-brand-red flex items-center justify-center group-hover:bg-brand-red group-hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-[11px] text-slate-500 font-medium">Hotline Tư Vấn (24/7)</span>
+                        <strong class="text-base font-extrabold text-brand-red">0901 139 401</strong>
+                    </div>
+                </a>
 
-				<!-- Nav Menu Desktop với Mega Dropdown hiện đại -->
-				<nav class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide">
-					<a href="#" class="text-zinc-600 hover:text-black py-7 transition-colors">Trang
-						Chủ</a>
+                <button onclick="toggleCart(true)"
+                    class="relative flex items-center gap-2 bg-brand-dark hover:bg-slate-800 text-white px-4 py-2.5 text-sm font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span>Giỏ hàng</span>
+                    <span id="cartBadge"
+                        class="bg-brand-red text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
 
-					<!-- MEGA MENU SẢN PHẨM -->
-					<div class="relative group">
-						<a href="#"
-							class="text-zinc-600 hover:text-black py-7 transition-colors flex items-center space-x-1.5">
-							<span>Sản Phẩm</span> <i
-								class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300 group-hover:rotate-180 text-zinc-400 group-hover:text-black"></i>
-						</a>
+        <!-- MENU NAVIGATION BAR ('header_navigation_menu') -->
+        <th:block th:utext="${cmsBlock.getBlock('header_navigation_menu')}"></th:block>
+    </header>
 
-						<!-- Dropdown Box (Mega Menu Card) -->
-						<div
-							class="absolute top-full -left-12 w-[680px] bg-white border border-zinc-200/80 rounded-2xl shadow-2xl opacity-0 invisible translate-y-3 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out p-6 grid grid-cols-12 gap-6 overflow-hidden">
-							<!-- Cột 1 & 2: Danh mục sản phẩm -->
-							<div class="col-span-7 grid grid-cols-2 gap-4 border-r border-zinc-100 pr-6">
-								<div>
-									<span
-										class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 block mb-3">Loa
-										Cao Cấp</span>
-									<div class="space-y-1">
-										<a href="#"
-											class="flex items-center space-x-3 p-2 rounded-xl hover:bg-zinc-50 transition-all group/item">
-											<div
-												class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-700 group-hover/item:bg-black group-hover/item:text-white transition-colors">
-												<i class="fa-solid fa-podcast text-xs"></i>
-											</div>
-											<div>
-												<p class="text-xs font-bold text-zinc-800 group-hover/item:text-black">
-													Loa Bluetooth</p>
-												<span class="text-[10px] text-zinc-400 block">Di
-													động & Chống nước</span>
-											</div>
-										</a> <a href="#"
-											class="flex items-center space-x-3 p-2 rounded-xl hover:bg-zinc-50 transition-all group/item">
-											<div
-												class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-700 group-hover/item:bg-black group-hover/item:text-white transition-colors">
-												<i class="fa-solid fa-record-vinyl text-xs"></i>
-											</div>
-											<div>
-												<p class="text-xs font-bold text-zinc-800 group-hover/item:text-black">
-													Loa Hi-End</p>
-												<span class="text-[10px] text-zinc-400 block">Âm
-													thanh phòng nghe</span>
-											</div>
-										</a>
-									</div>
-								</div>
+    <main layout:fragment="content" class="container"></main>
 
-								<div>
-									<span
-										class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 block mb-3">Tai
-										Nghe & DAC</span>
-									<div class="space-y-1">
-										<a href="#"
-											class="flex items-center space-x-3 p-2 rounded-xl hover:bg-zinc-50 transition-all group/item">
-											<div
-												class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-700 group-hover/item:bg-black group-hover/item:text-white transition-colors">
-												<i class="fa-solid fa-headphones text-xs"></i>
-											</div>
-											<div>
-												<div class="flex items-center space-x-1">
-													<p
-														class="text-xs font-bold text-zinc-800 group-hover/item:text-black">
-														Tai Nghe ANC</p>
-													<span
-														class="bg-black text-white text-[8px] font-bold px-1.5 py-0.2 rounded-full uppercase">Hot</span>
-												</div>
-												<span class="text-[10px] text-zinc-400 block">Chống
-													ồn chủ động</span>
-											</div>
-										</a> <a href="#"
-											class="flex items-center space-x-3 p-2 rounded-xl hover:bg-zinc-50 transition-all group/item">
-											<div
-												class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-700 group-hover/item:bg-black group-hover/item:text-white transition-colors">
-												<i class="fa-solid fa-microchip text-xs"></i>
-											</div>
-											<div>
-												<p class="text-xs font-bold text-zinc-800 group-hover/item:text-black">
-													Amply & DAC</p>
-												<span class="text-[10px] text-zinc-400 block">Giải
-													mã Lossless</span>
-											</div>
-										</a>
-									</div>
-								</div>
-							</div>
+    <!-- FOOTER (Phiên bản Split Map 50/50 + Minimalist White Directory - HTML + Tailwind CSS thuần) -->
+    <footer class="bg-white text-slate-600 text-sm border-t-2 border-slate-900">
+        <div class="w-full h-1.5 flex">
+            <span class="flex-1 bg-slate-950"></span>
+            <span class="w-36 sm:w-56 bg-red-600"></span>
+            <span class="w-16 sm:w-24 bg-amber-500"></span>
+        </div>
 
-							<!-- Cột 3: Banner gợi ý xem trước (Preview Card) -->
-							<div
-								class="col-span-5 flex flex-col justify-between bg-zinc-900 rounded-xl p-4 text-white relative overflow-hidden group/card">
-								<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop"
-									class="absolute -right-4 -bottom-4 w-32 h-32 object-contain opacity-40 group-hover/card:scale-110 group-hover/card:opacity-60 transition-all duration-500" />
-								<div class="relative z-10 space-y-1">
-									<span
-										class="bg-white/20 text-white backdrop-blur-md text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Nổi
-										bật 2026</span>
-									<h4 class="text-sm font-extrabold uppercase leading-tight pt-1">
-										Studio Wireless Pro</h4>
-									<p class="text-[10px] text-zinc-400">Giảm 15% cho thành
-										viên mới</p>
-								</div>
-								<div class="relative z-10 pt-4">
-									<a href="#"
-										class="inline-flex items-center text-[11px] font-bold uppercase tracking-wider text-white hover:underline">
-										Xem chi tiết <i class="fa-solid fa-arrow-right ml-1.5 text-[9px]"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
+        <div class="bg-slate-100/90 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-7 h-7 bg-slate-950 text-white text-xs font-black flex items-center justify-center shrink-0">✓</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">100% Chính Hãng
+                        CO/CQ</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-7 h-7 bg-red-600 text-white text-xs font-black flex items-center justify-center shrink-0">⚡</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Giao Hàng Toàn
+                        Quốc</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-7 h-7 bg-slate-950 text-white text-xs font-black flex items-center justify-center shrink-0">🛡</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Bảo Hành 12 – 24
+                        Tháng</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-7 h-7 bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center shrink-0">☎</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Kỹ Thuật Setup
+                        24/7</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 1. TẦNG TRÊN: KHỐI SHOWROOM & BẢN ĐỒ GOOGLE MAPS CHIA ĐÔI 50/50 -->
+        <div class="max-w-7xl mx-auto px-4 pt-4">
+            <div class="border border-slate-200 grid grid-cols-1 lg:grid-cols-12 overflow-hidden shadow-sm">
 
-					<a href="#" class="text-zinc-600 hover:text-black py-7 transition-colors">Studio
-						& Thu Âm</a> <a href="#"
-						class="text-zinc-600 hover:text-black py-7 transition-colors flex items-center space-x-1">
-						<span>Khuyến Mãi</span> <span
-							class="bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase">New</span>
-					</a>
-				</nav>
+                <!-- Nửa trái (6 cột): Thông tin Showroom, Giờ mở cửa & Hotline trực tiếp -->
+                <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 bg-white flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-red-600 mb-2">
+                            <span class="w-2 h-2 bg-red-600"></span>
+                            <span>Hệ thống phân phối &amp; Trải nghiệm thực tế</span>
+                        </div>
 
-				<div class="flex items-center space-x-4">
-					<!-- Nút Tài Khoản (Bấm mở Modal / Rê chuột hiện Menu nhanh) -->
-					<div class="relative group">
-						<button id="open-login-btn"
-							class="flex items-center space-x-2 text-zinc-700 hover:text-black p-2 rounded-full hover:bg-zinc-100 transition-colors">
-							<i class="fa-regular fa-user text-xl"></i> 
-                            <span th:if="${session.userCustomer}" th:text = "${session.userCustomer}"></span> 
-                            <span th:if = "${session.userCustomer == null}" class="hidden xl:inline text-xs font-semibold">Tài Khoản</span>
-						</button>
+                        <!-- Logo -->
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-10 h-10 bg-slate-950 text-white font-black text-lg flex items-center justify-center border-b-2 border-red-600 shrink-0">
+                                HG
+                            </div>
+                            <h3 class="text-2xl font-black tracking-tight text-slate-900 uppercase">
+                                Hoàng Gia <span class="text-red-600">Audio</span>
+                            </h3>
+                        </div>
 
-						<!-- Menu nhanh Tài khoản khi đã Hover -->
-						<div
-							class="absolute right-0 top-full mt-1 w-48 bg-white border border-zinc-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 p-2 z-50">
-							<button onclick="openAuthModal('login')"
-								class="w-full text-left px-3 py-2 text-xs font-bold text-black bg-zinc-100 hover:bg-black hover:text-white rounded-lg transition-colors mb-1">
-								Đăng Nhập</button>
-							<button onclick="openAuthModal('register')"
-								class="w-full text-left px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-100 hover:text-black rounded-lg transition-colors">
-								Tạo Tài Khoản Mới</button>
-							<div class="border-t border-zinc-100 my-1"></div>
-							<a href="#" class="block px-3 py-1.5 text-[11px] text-zinc-500 hover:text-black">Đơn
-								hàng của tôi</a> <a href="#"
-								class="block px-3 py-1.5 text-[11px] text-zinc-500 hover:text-black">Sản
-								phẩm đã lưu</a>
-						</div>
-					</div>
-					<button class="text-zinc-700 hover:text-black p-2 relative">
-						<i class="fa-solid fa-bag-shopping text-xl"></i> <span
-							class="absolute top-0 right-0 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
-					</button>
-				</div>
-			</div>
-		</div>
-	</header>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                            Chuyên nhập khẩu, phân phối thiết bị âm thanh ánh sáng chuyên nghiệp, củ loa rời chính hãng
+                            và thi công lắp đặt âm thanh hội trường, sân khấu, karaoke toàn quốc.
+                        </p>
 
-	<main layout:fragment="content" class="container">
+                        <!-- Bảng thông tin Showroom 2 cột -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 text-xs">
+                            <div>
+                                <span
+                                    class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Hotline
+                                    Tư Vấn 24/7</span>
+                                <a href="tel:0903706996" class="text-lg font-black text-red-600 hover:underline">0903
+                                    706 996</a>
+                            </div>
+                            <div>
+                                <span
+                                    class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Email
+                                    Báo Giá &amp; Dự Án</span>
+                                <a href="mailto:sales@hoanggiaaudio.com.vn"
+                                    class="text-sm font-bold text-slate-900 hover:text-red-600 transition">
+                                    sales@hoanggiaaudio.com.vn
+                                </a>
+                            </div>
+                            <div>
+                                <span
+                                    class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Giờ
+                                    Mở Cửa</span>
+                                <strong class="text-slate-800 font-bold">08:00 – 18:30 (Thứ 2 – Thứ 7)</strong>
+                            </div>
+                            <div>
+                                <span
+                                    class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Hỗ
+                                    Trợ Kỹ Thuật</span>
+                                <strong class="text-emerald-700 font-bold">Trực tuyến 24/7 cả CN &amp; Lễ</strong>
+                            </div>
+                        </div>
+                    </div>
 
-	</main>
+                    <!-- 2 Nút hành động dưới khối trái -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7 pt-6 border-t border-slate-100">
+                        <a href="#bao-gia"
+                            class="text-center bg-slate-950 hover:bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider py-3 px-4 transition">
+                            Yêu Cầu Báo Giá Ngay
+                        </a>
+                        <a href="https://google.com" target="_blank" rel="noopener"
+                            class="text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold text-xs uppercase tracking-wider py-3 px-4 border border-slate-300 transition">
+                            📍 Mở Chỉ Đường Google Maps ↗
+                        </a>
+                    </div>
+                </div>
 
-	<!-- 5. FOOTER (BACKGROUND TRẮNG CHUẨN SANG TRỌNG) -->
-	<footer class="bg-white text-zinc-800 border-t border-zinc-200 pt-16 pb-12">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
-			<!-- Col 1: Thông tin thương hiệu -->
-			<div class="space-y-4">
-				<div class="flex items-center space-x-3">
-					<div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white">
-						<i class="fa-solid fa-sliders text-xs"></i>
-					</div>
-					<span class="text-lg font-extrabold tracking-widest uppercase text-black">
-						AUDIO<span class="text-zinc-400 font-light">LAB</span>
-					</span>
-				</div>
-				<p class="text-xs text-zinc-500 leading-relaxed">Chuyên cung cấp
-					các thiết bị âm thanh Hi-End, tai nghe chống ồn và hệ thống thu âm
-					phòng thu chính hãng hàng đầu Việt Nam.</p>
-				<div class="flex space-x-3 pt-2">
-					<a href="#"
-						class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-600 hover:bg-black hover:text-white transition-all text-xs"><i
-							class="fa-brands fa-facebook-f"></i></a> <a href="#"
-						class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-600 hover:bg-black hover:text-white transition-all text-xs"><i
-							class="fa-brands fa-instagram"></i></a> <a href="#"
-						class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-600 hover:bg-black hover:text-white transition-all text-xs"><i
-							class="fa-brands fa-youtube"></i></a>
-				</div>
-			</div>
+                <!-- Nửa phải (6 cột): Bản đồ Google Maps lớn tràn viền -->
+                <div
+                    class="lg:col-span-6 relative min-h-[280px] lg:min-h-full bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200">
+                    <iframe title="Bản đồ Showroom Hoàng Gia Audio" class="w-full h-full min-h-[280px] border-0"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://google.com">
+                    </iframe>
+                    <!-- Thẻ nổi nhỏ góc dưới bản đồ -->
+                    <div
+                        class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm border border-slate-300 px-3 py-1.5 text-[11px] font-bold text-slate-800 shadow-sm">
+                        📍 Showroom &amp; Kho Hàng Hoàng Gia Audio
+                    </div>
+                </div>
 
-			<!-- Col 2: Liên kết nhanh -->
-			<div>
-				<h4 class="text-xs font-bold uppercase tracking-wider text-black mb-4">Danh
-					Mục Sản Phẩm</h4>
-				<ul class="space-y-2.5 text-xs text-zinc-600">
-					<li><a href="#" class="hover:text-black transition-colors">Loa
-							Bluetooth di động</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Tai
-							nghe không dây Hi-Res</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Amply
-							& Bộ giải mã DAC</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Thiết
-							bị Studio & Podcast</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Phụ
-							kiện âm thanh cao cấp</a></li>
-				</ul>
-			</div>
+            </div>
+        </div>
 
-			<!-- Col 3: Hỗ trợ khách hàng -->
-			<div>
-				<h4 class="text-xs font-bold uppercase tracking-wider text-black mb-4">Chính
-					Sách & Hỗ Trợ</h4>
-				<ul class="space-y-2.5 text-xs text-zinc-600">
-					<li><a href="#" class="hover:text-black transition-colors">Hướng
-							dẫn mua hàng</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Chính
-							sách bảo hành 24 tháng</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Chính
-							sách đổi trả hàng</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Phương
-							thức thanh toán</a></li>
-					<li><a href="#" class="hover:text-black transition-colors">Liên
-							hệ bộ phận kỹ thuật</a></li>
-				</ul>
-			</div>
+        <!-- 2. TẦNG GIỮA: 4 CỘT LIÊN KẾT TỐI GIẢN TRÊN NỀN TRẮNG -->
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 border-b border-slate-200">
+            <!-- Nhóm 1 -->
+            <div>
+                <h4
+                    class="text-slate-900 font-black text-xs uppercase tracking-widest mb-3 pb-2 border-b border-slate-200">
+                    Thiết Bị Loa
+                </h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                    <li><a href="#loa-array" class="text-slate-600 hover:text-red-600 transition">Loa Line Array Sân
+                            Khấu</a></li>
+                    <li><a href="#loa-array" class="text-slate-600 hover:text-red-600 transition">Loa Full Đơn &amp;
+                            Full Đôi</a></li>
+                    <li><a href="#loa-array" class="text-slate-600 hover:text-red-600 transition">Loa Sub Hơi 18" –
+                            21"</a></li>
+                    <li><a href="#karaoke" class="text-slate-600 hover:text-red-600 transition">Loa Karaoke Chuyên
+                            Nghiệp</a></li>
+                </ul>
+            </div>
 
-			<!-- Col 4: Đăng ký nhận tin -->
-			<div>
-				<h4 class="text-xs font-bold uppercase tracking-wider text-black mb-4">Đăng
-					Ký Nhận Khuyến Mãi</h4>
-				<p class="text-xs text-zinc-500 mb-3">Nhận ngay voucher giảm giá
-					10% cho đơn hàng đầu tiên.</p>
-				<form class="space-y-2">
-					<input type="email" placeholder="Email của bạn..."
-						class="w-full bg-zinc-100 text-xs text-black placeholder-zinc-400 px-4 py-3 rounded-xl border border-zinc-200 focus:outline-none focus:border-black" />
-					<button type="button"
-						class="w-full bg-black text-white text-xs font-bold py-3 rounded-xl hover:bg-zinc-800 transition-colors uppercase tracking-wider">
-						Đăng Ký</button>
-				</form>
-			</div>
-		</div>
+            <!-- Nhóm 2 -->
+            <div>
+                <h4
+                    class="text-slate-900 font-black text-xs uppercase tracking-widest mb-3 pb-2 border-b border-slate-200">
+                    Củ Loa Rời
+                </h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                    <li><a href="#cu-loa-roi" class="text-slate-600 hover:text-red-600 transition">Củ Loa Fane Audio
+                            (UK)</a></li>
+                    <li><a href="#celestion" class="text-slate-600 hover:text-red-600 transition">Củ Loa Celestion
+                            (UK)</a></li>
+                    <li><a href="#faital-pro" class="text-slate-600 hover:text-red-600 transition">Củ Loa FaitalPRO
+                            (Italy)</a></li>
+                    <li><a href="#p-audio" class="text-slate-600 hover:text-red-600 transition">Củ Loa P.Audio Pro</a>
+                    </li>
+                </ul>
+            </div>
 
-		<div
-			class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-xs text-zinc-400 space-y-4 md:space-y-0">
-			<p>© 2026 AUDIOLAB. Tất cả quyền được bảo lưu.</p>
-			<div class="flex space-x-6 text-zinc-500">
-				<a href="#" class="hover:text-black transition-colors">Quyền
-					riêng tư</a> <a href="#" class="hover:text-black transition-colors">Điều
-					khoản dịch vụ</a>
-			</div>
-		</div>
-	</footer>
+            <!-- Nhóm 3 -->
+            <div>
+                <h4
+                    class="text-slate-900 font-black text-xs uppercase tracking-widest mb-3 pb-2 border-b border-slate-200">
+                    Công Suất &amp; Xử Lý
+                </h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                    <li><a href="#cuc-day-vang-so" class="text-slate-600 hover:text-red-600 transition">Cục Đẩy 2 Kênh
+                            &amp; 4 Kênh</a></li>
+                    <li><a href="#cuc-day-vang-so" class="text-slate-600 hover:text-red-600 transition">Vang Số DSP
+                            Chống Hú</a></li>
+                    <li><a href="#cuc-day-vang-so" class="text-slate-600 hover:text-red-600 transition">Crossover Số
+                            &amp; Bàn Mixer</a></li>
+                    <li><a href="#karaoke" class="text-slate-600 hover:text-red-600 transition">Micro Không Dây Sân
+                            Khấu</a></li>
+                </ul>
+            </div>
 
-	<!-- POPUP MODAL ĐĂNG NHẬP / ĐĂNG KÝ SAN TRỌNG -->
-	<div id="auth-modal"
-		class="fixed inset-0 bg-black/60 z-50 invisible opacity-0 transition-all duration-300 backdrop-blur-sm flex items-center justify-center p-4">
-		<div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden relative border border-zinc-200 transform scale-95 transition-all duration-300"
-			id="auth-modal-card">
-			<!-- Nút Đóng -->
-			<button id="close-auth-btn"
-				class="absolute top-4 right-4 w-8 h-8 bg-zinc-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center text-zinc-500 transition-colors z-10">
-				<i class="fa-solid fa-xmark text-sm"></i>
-			</button>
+            <!-- Nhóm 4 -->
+            <div>
+                <h4
+                    class="text-slate-900 font-black text-xs uppercase tracking-widest mb-3 pb-2 border-b border-slate-200">
+                    Chính Sách &amp; Hỗ Trợ
+                </h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                    <li><a href="#bao-gia" class="text-slate-600 hover:text-red-600 transition">Hướng dẫn mua hàng &amp;
+                            thanh toán</a></li>
+                    <li><a href="#bao-gia" class="text-slate-600 hover:text-red-600 transition">Chính sách bảo hành
+                            chính hãng</a></li>
+                    <li><a href="#bao-gia" class="text-slate-600 hover:text-red-600 transition">Vận chuyển &amp; lắp đặt
+                            tận nơi</a></li>
+                    <li><a href="#bao-gia" class="text-slate-600 hover:text-red-600 transition">Chính sách chiết khấu
+                            đại lý</a></li>
+                </ul>
+            </div>
+        </div>
 
-			<div class="p-8">
-				<!-- Header Tab Chuyển Đổi Đăng Nhập / Đăng Ký -->
-				<div class="flex border-b border-zinc-200 mb-6">
-					<button id="tab-login-btn" onclick="switchTab('login')"
-						class="pb-3 text-sm font-extrabold uppercase tracking-wider border-b-2 border-black text-black w-1/2 text-center transition-colors">
-						Đăng Nhập</button>
-					<button id="tab-register-btn" onclick="switchTab('register')"
-						class="pb-3 text-sm font-extrabold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-black w-1/2 text-center transition-colors">
-						Đăng Ký</button>
-				</div>
+        <!-- 3. DẢI THƯƠNG HIỆU PHÂN PHỐI & BẢN QUYỀN DƯỚI CÙNG -->
+        <div
+            class="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 <strong class="text-slate-900"> VPA Sound & Lighting</strong>. Bản quyền thuộc về Thiết Bị Âm Thanh Ánh
+                Sáng VPA Sound & Lighting.</p>
 
-				<!-- FORM ĐĂNG NHẬP -->
-				<form th:object="${formLogin}" th:action="@{/fontend/login}" method="POST" id="form-login"
-					class="space-y-4">
-					<div>
-						<label
-							class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Email</label>
-						<input type="text" th:field="*{email}" placeholder="Nguyen Van A"
-							class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
-					</div>
-					<div>
-						<div class="flex justify-between items-center mb-1">
-							<label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Mật
-								Khẩu</label> <a href="#" class="text-[10px] text-zinc-400 hover:text-black">Quên mật
-								khẩu?</a>
-						</div>
-						<input type="text" th:field="*{password}" placeholder="••••••••"
-							class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
-					</div>
-					<button type="submit"
-						class="w-full bg-black text-white text-xs font-bold py-3.5 rounded-xl hover:bg-zinc-800 transition-colors uppercase tracking-wider shadow-lg">
-						Đăng Nhập Ngay</button>
-				</form>
+            <!-- Huy hiệu các hãng phân phối -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <span
+                    class="px-2.5 py-1 border border-slate-200 bg-slate-50 text-[10px] font-black uppercase tracking-wider text-slate-700">Fane
+                    Audio</span>
+                <span
+                    class="px-2.5 py-1 border border-slate-200 bg-slate-50 text-[10px] font-black uppercase tracking-wider text-slate-700">Celestion</span>
+                <span
+                    class="px-2.5 py-1 border border-slate-200 bg-slate-50 text-[10px] font-black uppercase tracking-wider text-slate-700">FaitalPRO</span>
+                <span
+                    class="px-2.5 py-1 border border-slate-200 bg-slate-50 text-[10px] font-black uppercase tracking-wider text-slate-700">P.Audio</span>
+                <span
+                    class="px-2.5 py-1 border border-slate-200 bg-slate-50 text-[10px] font-black uppercase tracking-wider text-slate-700">JBL
+                    Pro</span>
+            </div>
+        </div>
+    </footer>
+    
 
-				<!-- FORM ĐĂNG KÝ -->
-				<form method="POST" id="form-register" class="space-y-4 hidden">
-					<div>
-						<label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Họ
-							và Tên</label> <input type="text" placeholder="Nguyễn Văn A"
-							class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
-					</div>
-					<div>
-						<label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Địa
-							chỉ Email</label> <input type="email" placeholder="nam@example.com"
-							class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
-					</div>
-					<div>
-						<label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Mật
-							Khẩu</label> <input type="password" placeholder="Tối thiểu 6 ký tự"
-							class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
-					</div>
-					<button type="submit"
-						class="w-full bg-black text-white text-xs font-bold py-3.5 rounded-xl hover:bg-zinc-800 transition-colors uppercase tracking-wider shadow-lg">
-						Tạo Tài Khoản</button>
-				</form>
+    <!-- POPUP MODAL ĐĂNG NHẬP / ĐĂNG KÝ SAN TRỌNG -->
+    <div id="auth-modal"
+        class="fixed inset-0 bg-black/60 z-50 invisible opacity-0 transition-all duration-300 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden relative border border-zinc-200 transform scale-95 transition-all duration-300"
+            id="auth-modal-card">
+            <!-- Nút Đóng -->
+            <button id="close-auth-btn"
+                class="absolute top-4 right-4 w-8 h-8 bg-zinc-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center text-zinc-500 transition-colors z-10">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
 
-				<!-- Đăng nhập Mạng xã hội -->
-				<div class="mt-6 pt-6 border-t border-zinc-100 text-center">
-					<span class="text-[10px] text-zinc-400 block mb-3 uppercase tracking-wider">Hoặc
-						tiếp tục với</span>
-					<div class="grid grid-cols-2 gap-3">
-						<button
-							class="flex items-center justify-center space-x-2 border border-zinc-200 py-2.5 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors">
-							<i class="fa-brands fa-google text-red-500"></i> <span>Google</span>
-						</button>
-						<button
-							class="flex items-center justify-center space-x-2 border border-zinc-200 py-2.5 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors">
-							<i class="fa-brands fa-facebook text-blue-600"></i> <span>Facebook</span>
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+            <div class="p-8">
+                <!-- Header Tab Chuyển Đổi Đăng Nhập / Đăng Ký -->
+                <div class="flex border-b border-zinc-200 mb-6">
+                    <button id="tab-login-btn" onclick="switchTab('login')"
+                        class="pb-3 text-sm font-extrabold uppercase tracking-wider border-b-2 border-black text-black w-1/2 text-center transition-colors">
+                        Đăng Nhập</button>
+                    <button id="tab-register-btn" onclick="switchTab('register')"
+                        class="pb-3 text-sm font-extrabold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-black w-1/2 text-center transition-colors">
+                        Đăng Ký</button>
+                </div>
 
-	<div class="chat-launcher" id="chatLauncher" onclick="toggleChat()">💬</div>
-	<!-- 2. KHUNG HỘP CHAT CHÍNH -->
-	<div class="chat-box" id="chatBox">
-		<div class="chat-header">
-			<div>
-				<div>Hỗ trợ trực tuyến 24/7</div>
-				<div class="status" id="guestLabel">Đang kết nối...</div>
-			</div>
-			<span class="close-btn" onclick="toggleChat()">×</span>
-		</div>
+                <!-- FORM ĐĂNG NHẬP -->
+                <form th:object="${formLogin}" th:action="@{/fontend/login}" method="POST" id="form-login"
+                    class="space-y-4">
+                    <div>
+                        <label
+                            class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Email</label>
+                        <input type="text" th:field="*{email}" placeholder="Nguyen Van A"
+                            class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Mật
+                                Khẩu</label> <a href="#" class="text-[10px] text-zinc-400 hover:text-black">Quên mật
+                                khẩu?</a>
+                        </div>
+                        <input type="text" th:field="*{password}" placeholder="••••••••"
+                            class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-black text-white text-xs font-bold py-3.5 rounded-xl hover:bg-zinc-800 transition-colors uppercase tracking-wider shadow-lg">
+                        Đăng Nhập Ngay</button>
+                </form>
 
-		<!-- Vùng cuộn tin nhắn -->
-		<div class="chat-messages" id="chatMessages">
-			<div class="message system">Vpasound.com xin chào Quý Khách, <br>Thường trả lời trong vòng ít phút.</div>
-		</div>
+                <!-- FORM ĐĂNG KÝ -->
+                <form method="POST" id="form-register" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Họ
+                            và Tên</label> <input type="text" placeholder="Nguyễn Văn A"
+                            class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Địa
+                            chỉ Email</label> <input type="email" placeholder="nam@example.com"
+                            class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Mật
+                            Khẩu</label> <input type="password" placeholder="Tối thiểu 6 ký tự"
+                            class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-black text-white text-xs font-bold py-3.5 rounded-xl hover:bg-zinc-800 transition-colors uppercase tracking-wider shadow-lg">
+                        Tạo Tài Khoản</button>
+                </form>
 
-		<!-- Ô nhập dữ liệu -->
-		<div class="chat-footer">
-			<input type="text" id="btnInput" placeholder="Nhập tin nhắn tại đây..."
-				onkeypress="handleKeyPress(event)" />
-			<button onclick="sendChatMessage()">Gửi</button>
-		</div>
-	</div>
+                <!-- Đăng nhập Mạng xã hội -->
+                <div class="mt-6 pt-6 border-t border-zinc-100 text-center">
+                    <span class="text-[10px] text-zinc-400 block mb-3 uppercase tracking-wider">Hoặc
+                        tiếp tục với</span>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button
+                            class="flex items-center justify-center space-x-2 border border-zinc-200 py-2.5 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors">
+                            <i class="fa-brands fa-google text-red-500"></i> <span>Google</span>
+                        </button>
+                        <button
+                            class="flex items-center justify-center space-x-2 border border-zinc-200 py-2.5 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors">
+                            <i class="fa-brands fa-facebook text-blue-600"></i> <span>Facebook</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PHẦN KHUNG HỘP CHAT CHÍNH ('footer_block_chat_online') -->
+    <th:block th:utext="${cmsBlock.getBlock('footer_block_chat_online')}"></th:block>
 
-	<!-- SCRIPT ĐIỀU KHIỂN SLIDER RTL & SEARCH MODAL -->
-	<script th:src="@{/js/slider_login.js}"></script>
-	<script th:src="@{/js/fontend_elasticsearch.js}"></script>
-	<script th:src="@{/js/fontendchatbox.js}"></script>
+    <!-- SCRIPT ĐIỀU KHIỂN SLIDER RTL & SEARCH MODAL -->
+    <script th:src="@{/js/fontend_login.js}"></script>
+    <script th:src="@{/js/fontend_elasticsearch.js}"></script>
+    <script th:src="@{/js/fontend_chatbox.js}"></script>
+    <th:block layout:fragment="page-js"></th:block>
+    
 </body>
-
 </html>

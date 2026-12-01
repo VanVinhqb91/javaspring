@@ -2,8 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 	<aside th:fragment="htmlLeftSideBar" class="fixed z-50 top-0 left-0 h-screen w-24 bg-[#302c29] text-slate-300 flex flex-col items-center py-2 space-y-1 select-none flex-shrink-0">
-		<a th:if="${urlSecretKey != null}" 
-		th:href="@{${urlSecretKey.url('/backend/dashboard')}}"
+		<a th:if="${urlSecretKey != null}" th:href="@{${urlSecretKey.url('/backend/dashboard')}}"
 			class="w-full flex flex-col items-center py-2.5 hover:bg-[#413c38] hover:text-white transition"
 			th:classappend="${activeMenu == 'dashboard'} ? 'bg-[#413c38] border-l-4 border-[#eb5202]' : ''">
 			<i class="fa-solid fa-chart-line text-lg mb-1"
@@ -217,16 +216,23 @@
 						<a th:if="${urlSecretKey != null}" 
 						   th:href="@{${urlSecretKey.url('/backend/contents/page')}}" 
 						   class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-						    Landing Page
+						    Landing Pages
 						</a>
 			        </li>
 			        <li>
 						<a th:if="${urlSecretKey != null}" 
 						   th:href="@{${urlSecretKey.url('/backend/contents/media_gallery')}}" 
 						   class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-						    Media Gallery
+						    Media Galleries
 						</a>
 			        </li>
+                    <li>
+                        <a th:if="${urlSecretKey != null}" 
+                           th:href="@{${urlSecretKey.url('/backend/contents/cms_block')}}" 
+                           class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            Cms Blocks
+                        </a>
+                    </li>
 			    </ul>
 			</div>
 		</div>
@@ -237,8 +243,8 @@
 				<i class="fa-solid fa-screwdriver-wrench text-lg mb-1 group-hover:scale-110 transition"
 					th:classappend="${activeMenu == 'setting'} ? 'text-[#eb5202]' : ''"></i>
 				<span class="text-[10px]">SYSTEMS</span>
-			</a>    
-			<div class="hidden group-hover:block fixed left-24 top-0 h-screen w-48 bg-[#413c38] shadow-xl !z-50">
+			</a>
+			<div class="hidden group-hover:block fixed left-24 top-0 h-screen w-60 bg-[#413c38] shadow-xl !z-50">
 		        <ul class="flex flex-col py-1 text-xs text-slate-300 ml-[10px]">
 		        	<li><span class="mb-6 mt-4 block px-4 py-2 transition cl-[#fff]" style="font-size: 22px; font-weight: bold;">Systems</span></li>
 		        	<li>
@@ -248,7 +254,7 @@
 		            </li>
 		            <li>
 		                <a th:href="@{${urlSecretKey.url('/backend/systems/cronjob')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-		                    Cron Job RunTime
+		                    Cronjob Schedule
 		                </a>
 		            </li>
 		            <li>

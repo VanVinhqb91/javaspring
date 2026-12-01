@@ -1,24 +1,27 @@
 package vpasound.com.fontend.home.service.impl;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
-
+import vpasound.com.core.entity.BrandEntity;
 import vpasound.com.core.entity.UserEntity;
+import vpasound.com.core.repository.BrandRepository;
 import vpasound.com.core.repository.SettingRepository;
 import vpasound.com.core.repository.UserRepository;
-import vpasound.com.fontend.home.service.HomeService;
+import vpasound.com.fontend.home.service.HomePageService;
 
 @Service
 @RequiredArgsConstructor
-public class HomeServiceImpl implements HomeService{
+public class HomePageServiceImpl implements HomePageService{
 	
 	private final SettingRepository settingRepository;
 	private final PasswordEncoder passwordEncoder;
 	private final UserRepository userRepository;
+	private final BrandRepository brandRepository;
 	
 	@Override
 	public String getConfigByKey(String key) {
@@ -43,6 +46,11 @@ public class HomeServiceImpl implements HomeService{
 			System.out.println("Khong tim thay");
 		}
 		return null;
+	}
+	
+	@Override
+	public List<BrandEntity> listAllBrand() {
+		return brandRepository.findAll();
 	}
 	
 	// Check password security is boolean

@@ -10,15 +10,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import vpasound.com.core.dto.response.fontend.LoginFontendResponseDto;
-import vpasound.com.fontend.home.service.HomeService;
+import vpasound.com.fontend.home.service.HomePageService;
 import vpasound.com.fontend.product.service.ProductService;
 
 
 @Controller
 @RequiredArgsConstructor
-public class HomeController {
+public class HomePageController {
 	
-	private final HomeService homeService;
+	private final HomePageService homePageService;
 	private final RabbitTemplate rabbitTemplate;
 	private final ProductService productService;
 	
@@ -31,10 +31,12 @@ public class HomeController {
 	@GetMapping("/")
 	public String homePage(HttpSession httpSession, Model model) {
 		
-		model.addAttribute("webTitle", homeService.getConfigByKey("web_title"));
+		model.addAttribute("webTitle", homePageService.getConfigByKey("web_title"));
 		model.addAttribute("formLogin", new LoginFontendResponseDto());
 		model.addAttribute("title", "TRANG CHỦ");
 		model.addAttribute("bestProducts", productService.getBestProductHomePage());
+		model.addAttribute("brands", homePageService.listAllBrand());
+		
 
 		return "fontend/homepage";
 	}
@@ -45,7 +47,7 @@ public class HomeController {
 		HttpSession httpSession
 	) {
 		try {
-			String username = homeService.login(user.getEmail(), user.getPassword());
+			String username = homePageService.login(user.getEmail(), user.getPassword());
 			
 			System.out.println("1. [Controller] Nhận yêu cầu đăng ký cho: " + user.getEmail());
 			rabbitTemplate.convertAndSend(exchange, routingKey, user);

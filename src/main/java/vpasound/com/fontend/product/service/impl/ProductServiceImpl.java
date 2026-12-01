@@ -30,7 +30,7 @@ public class ProductServiceImpl implements ProductService{
 	}
 	
 	public List<ProductEntity> getBestProductHomePage() {
-		List<ProductEntity> products = productRepository.findTop8ByOrderByQtySoldDesc();
+		List<ProductEntity> products = productRepository.findTop10ByOrderByQtySoldDesc();
 		return products;
 	}
 }

@@ -18,7 +18,7 @@ public class UserProductActivityEntity {
     @GeneratedValue(strategy = GenerationType.TABLE, generator = "vpa_activity_table_gen")
     @TableGenerator(
         name = "vpa_activity_table_gen",
-        table = "vha_product_kafka_sequences",              
+        table = "catalog_product_kafka_sequences",              
         pkColumnName = "seq_name",
         valueColumnName = "seq_count",
         pkColumnValue = "user_activity_id",

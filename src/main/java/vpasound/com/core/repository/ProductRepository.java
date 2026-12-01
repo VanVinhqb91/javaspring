@@ -20,12 +20,12 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>{
 	
 	@Modifying
     @Transactional
-	@Query(value = "UPDATE vha_products SET status = 1 WHERE status = 0", nativeQuery = true)
+	@Query(value = "UPDATE catalog_products SET status = 1 WHERE status = 0", nativeQuery = true)
 	public int updateProductStatusFromZeroToOne();
 	
 	public Optional<ProductEntity> findBySlug(String slug);
 	
 	boolean existsBySlug(String slug);
 	
-	List<ProductEntity> findTop8ByOrderByQtySoldDesc();
+	List<ProductEntity> findTop10ByOrderByQtySoldDesc();
 }

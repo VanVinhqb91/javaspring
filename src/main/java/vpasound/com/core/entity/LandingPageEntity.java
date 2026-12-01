@@ -16,10 +16,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @Builder(toBuilder = true)
-@Table(name = "vha_pages")
+@Table(name = "content_landing_pages")
 @NoArgsConstructor
 @AllArgsConstructor
-public class PageEntity {
+public class LandingPageEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id")

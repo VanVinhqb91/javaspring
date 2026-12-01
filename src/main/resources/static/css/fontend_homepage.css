@@ -1,0 +1,219 @@
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 1. Chuyển động của dải Slide (18 giây / vòng) */
+@keyframes autoHeroSlide {
+
+    0%,
+    28% {
+        transform: translateX(0%);
+    }
+
+    33.33%,
+    61.33% {
+        transform: translateX(-100%);
+    }
+
+    66.66%,
+    94.66% {
+        transform: translateX(-200%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+/* 2. Hiệu ứng sáng Active cho Nút 1 (Sáng từ 0% đến 33%) */
+@keyframes activeDot1 {
+
+    0%,
+    30% {
+        background-color: white;
+        border-color: white;
+        color: black;
+    }
+
+    33.33%,
+    97% {
+        background-color: rgba(30, 41, 59, 0.9);
+        border-color: #334155;
+        color: #e2e8f0;
+        box-shadow: none;
+    }
+
+    100% {
+        background-color: white;
+        border-color: white;
+        color: black;
+    }
+}
+
+/* 3. Hiệu ứng sáng Active cho Nút 2 (Sáng từ 33.33% đến 66%) */
+@keyframes activeDot2 {
+
+    0%,
+    30% {
+        background-color: rgba(30, 41, 59, 0.9);
+        border-color: #334155;
+        color: #e2e8f0;
+        box-shadow: none;
+    }
+
+    33.33%,
+    63% {
+        background-color: white;
+        border-color: white;
+        color: black;
+    }
+
+    66.66%,
+    100% {
+        background-color: rgba(30, 41, 59, 0.9);
+        border-color: #334155;
+        color: #e2e8f0;
+        box-shadow: none;
+    }
+}
+
+/* 4. Hiệu ứng sáng Active cho Nút 3 (Sáng từ 66.66% đến 97%) */
+@keyframes activeDot3 {
+
+    0%,
+    63% {
+        background-color: rgba(30, 41, 59, 0.9);
+        border-color: #334155;
+        color: #e2e8f0;
+        box-shadow: none;
+    }
+
+    66.66%,
+    97% {
+        background-color: white;
+        border-color: white;
+        color: black;
+    }
+
+    100% {
+        background-color: rgba(30, 41, 59, 0.9);
+        border-color: #334155;
+        color: #e2e8f0;
+        box-shadow: none;
+    }
+}
+
+.hero-auto-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    animation: autoHeroSlide 18s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Gắn animation đồng bộ vào từng nút */
+.hero-dot-1 {
+    animation: activeDot1 18s infinite;
+}
+
+.hero-dot-2 {
+    animation: activeDot2 18s infinite;
+}
+
+.hero-dot-3 {
+    animation: activeDot3 18s infinite;
+}
+
+/* Tạm dừng cả Slide lẫn trạng thái Nút khi di chuột vào vùng Slider */
+.hero-slider-wrapper:hover .hero-auto-track,
+.hero-slider-wrapper:hover .hero-dot-1,
+.hero-slider-wrapper:hover .hero-dot-2,
+.hero-slider-wrapper:hover .hero-dot-3 {
+    animation-play-state: paused;
+}
+
+/* Khi người dùng chủ động click chọn nút -> dừng chạy tự động và nhảy tới đúng slide */
+#hero-radio-1:checked~.hero-auto-track {
+    animation: none;
+    transform: translateX(0%);
+}
+
+#hero-radio-2:checked~.hero-auto-track {
+    animation: none;
+    transform: translateX(-100%);
+}
+
+#hero-radio-3:checked~.hero-auto-track {
+    animation: none;
+    transform: translateX(-200%);
+}
+
+/* Reset animation của các nút khi đã click tay */
+#hero-radio-1:checked~.hero-dots label,
+#hero-radio-2:checked~.hero-dots label,
+#hero-radio-3:checked~.hero-dots label {
+    animation: none;
+    background-color: rgba(30, 41, 59, 0.9);
+    border-color: #334155;
+    color: #e2e8f0;
+    box-shadow: none;
+}
+
+/* Giữ sáng Active cho đúng nút vừa click */
+#hero-radio-1:checked~.hero-dots label[for="hero-radio-1"],
+#hero-radio-2:checked~.hero-dots label[for="hero-radio-2"],
+#hero-radio-3:checked~.hero-dots label[for="hero-radio-3"] {
+    background-color: white;
+    border-color: white;
+    color: black;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}
+
+.animate-glow {
+    animation: pulseGlow 6s ease-in-out infinite;
+}
+
+
+
+
+
+#faital-tab-all:checked~.faital-grid .faital-item {
+    display: flex;
+}
+
+#faital-tab-neo:checked~.faital-grid .faital-item:not(.cat-neo),
+#faital-tab-sub:checked~.faital-grid .faital-item:not(.cat-sub),
+#faital-tab-treble:checked~.faital-grid .faital-item:not(.cat-treble) {
+    display: none;
+}
+
+/* Trạng thái Active cho nút Tab */
+#faital-tab-all:checked~.faital-header label[for="faital-tab-all"],
+#faital-tab-neo:checked~.faital-header label[for="faital-tab-neo"],
+#faital-tab-sub:checked~.faital-header label[for="faital-tab-sub"],
+#faital-tab-treble:checked~.faital-header label[for="faital-tab-treble"] {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
