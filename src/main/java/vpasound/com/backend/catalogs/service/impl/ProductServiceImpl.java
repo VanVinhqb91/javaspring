@@ -40,8 +40,10 @@ public class ProductServiceImpl implements ProductService{
 	
 	@Override
 	public void createProduct(@NonNull ProductEntity product) {
+		
 		if (product.getSlug() == null)
 			product.setSlug(slugUtils.toSlug(product.getName()));
+		
 		else product.setSlug(slugUtils.toSlug(product.getSlug()));
 		
 		if (product.getAttributeValues() != null) {
@@ -63,9 +65,9 @@ public class ProductServiceImpl implements ProductService{
 		try {
 			ProductElastic elasticDoc = new ProductElastic();
 			elasticDoc.setId(productKey);
-			elasticDoc.setName(product.getName());
-			elasticDoc.setSlug(product.getSlug());
-			elasticDoc.setPrice(product.getPrice() != null ? product.getPrice().intValue() : 0);
+			elasticDoc.setName(productEntity.getName());
+			elasticDoc.setSlug(productEntity.getSlug());
+			elasticDoc.setPrice(productEntity.getPrice() != null ? productEntity.getPrice().intValue() : 0);
 			kafkaService.sendProductSyncElastic(productTopic, productKey, elasticDoc);
 		} catch (Exception e) {
 			System.out.println("["+this.getClass().getSimpleName()+"] Loi khi gui Product data len Kafka: " + e.getMessage());

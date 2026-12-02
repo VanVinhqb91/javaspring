@@ -41,6 +41,111 @@
             }
         }
     </script>
+    
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            const sortSelect = document.getElementById("sortSelect");
+            if (sortSelect) {
+                sortSelect.addEventListener("change", function() {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('sort', this.value);
+                    url.searchParams.set('page', '0');
+                    window.location.href = url.toString();
+                });
+            }
+        });
+        
+        
+        
+        // 1. Hàm tự động định dạng số thành chuẩn VNĐ (VD: 1500000 -> 1.500.000)
+        function formatVndInput(input) {
+            // Xóa bỏ tất cả ký tự không phải là số
+            let rawValue = input.value.replace(/\D/g, '');
+            if (!rawValue) {
+                input.value = '';
+                return;
+            }
+            // Định dạng dấu chấm phân cách hàng nghìn theo chuẩn Việt Nam
+            input.value = Number(rawValue).toLocaleString('vi-VN');
+        }
+
+        // 2. Hàm xử lý bước nhảy 500.000 khi bấm phím Mũi tên Lên / Xuống & Enter
+        function handlePriceStep(event, input, step) {
+            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                event.preventDefault(); // Ngăn con trỏ chuột chạy về đầu/cuối dòng
+                
+                let currentVal = parseInt(input.value.replace(/\D/g, ''), 10) || 0;
+                if (event.key === 'ArrowUp') {
+                    currentVal += step;
+                } else {
+                    currentVal = Math.max(0, currentVal - step); // Không cho nhỏ hơn 0
+                }
+                
+                input.value = currentVal > 0 ? currentVal.toLocaleString('vi-VN') : '';
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                applyFilters();
+            }
+        }
+        
+        // Hàm xử lý khi click nút ▲ / ▼ để tăng hoặc giảm 500.000đ
+        function adjustPrice(inputId, delta) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+
+            // Lấy giá trị số hiện tại (bỏ dấu chấm), nếu trống thì tính là 0
+            let currentVal = parseInt(input.value.replace(/\D/g, ''), 10) || 0;
+            
+            // Cộng hoặc trừ bước nhảy (không cho nhỏ hơn 0)
+            let newVal = Math.max(0, currentVal + delta);
+            
+            // Định dạng lại theo tiền VNĐ (nếu về 0 thì trả về ô trống)
+            input.value = newVal > 0 ? newVal.toLocaleString('vi-VN') : '';
+        }
+
+        // 3. Cập nhật hàm applyFilters() để lọc bỏ dấu chấm trước khi gửi số nguyên lên Server
+        function applyFilters() {
+            const url = new URL(window.location.href);
+            
+            // Gom danh mục
+            url.searchParams.delete('categoryIds');
+            document.querySelectorAll('input[name="categoryIds"]:checked').forEach(cb => {
+                url.searchParams.append('categoryIds', cb.value);
+            });
+
+            // Gom thương hiệu
+            url.searchParams.delete('brandIds');
+            document.querySelectorAll('input[name="brandIds"]:checked').forEach(cb => {
+                url.searchParams.append('brandIds', cb.value);
+            });
+
+            // Gom khoảng giá (Xóa sạch dấu chấm để lấy số nguyên thuần gửi về Spring Boot)
+            const rawMin = document.getElementById('minPriceInput')?.value.replace(/\D/g, '');
+            const rawMax = document.getElementById('maxPriceInput')?.value.replace(/\D/g, '');
+            
+            if (rawMin && parseInt(rawMin, 10) > 0) {
+                url.searchParams.set('minPrice', rawMin);
+            } else {
+                url.searchParams.delete('minPrice');
+            }
+
+            if (rawMax && parseInt(rawMax, 10) > 0) {
+                url.searchParams.set('maxPrice', rawMax);
+            } else {
+                url.searchParams.delete('maxPrice');
+            }
+
+            url.searchParams.set('page', '0');
+            window.location.href = url.toString();
+        }
+
+        function applySort(sortValue) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('sort', sortValue);
+            url.searchParams.set('page', '0');
+            window.location.href = url.toString();
+        }
+    </script>
 </head>
 
 <body class="bg-white text-slate-800 antialiased">

@@ -56,27 +56,14 @@
                 </div>
 
                 <!-- 4 Thông số nổi bật -->
-                <div th:if="${product.attributeValues != null and !product.attributeValues.isEmpty()}" 
+                <div th:if="${!product.highlightAttributes.isEmpty()}" 
                      class="grid grid-cols-2 gap-3 mb-[22px] max-[576px]:grid-cols-1">
                     
-                    <!-- Lặp qua từng thông số nổi bật (isHighlight == true) -->
-                    <th:block th:each="item : ${product.attributeValues}">
-                        <div th:if="${item.attribute != null and item.attribute.isHighlight}" 
-                             class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5">
-                            
-                            <!-- Tên thông số -->
-                            <span class="block text-sm text-muted" 
-                                  th:text="${item.attribute.attrName}">
-                                Công suất định mức / Program
-                            </span>
-                            
-                            <!-- Giá trị thông số -->
-                            <strong class="text-[15px] font-semibold text-slate-900" 
-                                    th:text="${item.attrValue}">
-                                1.200W AES / 2.400W
-                            </strong>
-                        </div>
-                    </th:block>
+                    <div th:each="item : ${product.highlightAttributes}" 
+                         class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5">
+                        <span class="block text-sm text-muted" th:text="${item.attribute.attrName}"></span>
+                        <strong class="text-[14px] text-slate-900" th:text="${item.attrValue}"></strong>
+                    </div>
                 </div>
 
                 <!-- Số lượng & Nút hành động -->

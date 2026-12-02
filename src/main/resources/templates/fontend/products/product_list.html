@@ -52,59 +52,17 @@
                         <div>
                             <h3 class="font-bold text-slate-900 text-sm mb-3">Danh Mục Sản Phẩm</h3>
                             <ul class="space-y-2 text-sm text-slate-600">
-                                <li>
-                                    <label
-                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
+                                <li th:each="cate : ${filterCategories}">
+                                    <label class="flex items-center justify-between cursor-pointer hover:text-brand-red">
                                         <span class="flex items-center gap-2">
-                                            <input type="checkbox" name="category" value="loa-line-array"
-                                                class="rounded text-brand-red focus:ring-brand-red">
-                                            <span>Loa Thùng & Line Array</span>
+                                            <input type="checkbox" 
+                                                name="categoryIds" 
+                                                th:value="${cate.id}"
+                                                th:checked="${selectedCategoryIds != null and #lists.contains(selectedCategoryIds, cate.id.intValue())}"
+                                                onchange="applyFilters()"
+                                                class="filter-checkbox rounded text-brand-red focus:ring-brand-red"/>
+                                            <span th:text="${cate.name}">Loa Thùng & Line Array</span>
                                         </span>
-                                        <span class="text-xs text-slate-400">(45)</span>
-                                    </label>
-                                </li>
-                                <li>
-                                    <label
-                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
-                                        <span class="flex items-center gap-2">
-                                            <input type="checkbox" name="category" value="cu-loa-roi"
-                                                class="rounded text-brand-red focus:ring-brand-red">
-                                            <span>Củ Loa Bass & Treble</span>
-                                        </span>
-                                        <span class="text-xs text-slate-400">(60)</span>
-                                    </label>
-                                </li>
-                                <li>
-                                    <label
-                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
-                                        <span class="flex items-center gap-2">
-                                            <input type="checkbox" name="category" value="cuc-day-cong-suat"
-                                                class="rounded text-brand-red focus:ring-brand-red">
-                                            <span>Cục Đẩy Công Suất</span>
-                                        </span>
-                                        <span class="text-xs text-slate-400">(30)</span>
-                                    </label>
-                                </li>
-                                <li>
-                                    <label
-                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
-                                        <span class="flex items-center gap-2">
-                                            <input type="checkbox" name="category" value="vang-so-mixer"
-                                                class="rounded text-brand-red focus:ring-brand-red">
-                                            <span>Vang Số & Mixer</span>
-                                        </span>
-                                        <span class="text-xs text-slate-400">(25)</span>
-                                    </label>
-                                </li>
-                                <li>
-                                    <label
-                                        class="flex items-center justify-between cursor-pointer hover:text-brand-red">
-                                        <span class="flex items-center gap-2">
-                                            <input type="checkbox" name="category" value="micro-khong-day"
-                                                class="rounded text-brand-red focus:ring-brand-red">
-                                            <span>Micro Không Dây</span>
-                                        </span>
-                                        <span class="text-xs text-slate-400">(20)</span>
                                     </label>
                                 </li>
                             </ul>
@@ -114,38 +72,21 @@
                         <div class="border-t border-slate-100 pt-5">
                             <h3 class="font-bold text-slate-900 text-sm mb-3">Thương Hiệu</h3>
                             <div class="grid grid-cols-2 gap-2 text-xs">
-                                <label
-                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
-                                    <input type="checkbox" name="brand" value="FANE" class="rounded text-brand-red">
-                                    <span class="font-medium">Fane Audio</span>
-                                </label>
-                                <label
-                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
-                                    <input type="checkbox" name="brand" value="CELESTION"
-                                        class="rounded text-brand-red">
-                                    <span class="font-medium">Celestion</span>
-                                </label>
-                                <label
-                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
-                                    <input type="checkbox" name="brand" value="FAITALPRO"
-                                        class="rounded text-brand-red">
-                                    <span class="font-medium">FaitalPRO</span>
-                                </label>
-                                <label
-                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
-                                    <input type="checkbox" name="brand" value="PAUDIO" class="rounded text-brand-red">
-                                    <span class="font-medium">P.Audio</span>
-                                </label>
-                                <label
-                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
-                                    <input type="checkbox" name="brand" value="JBL" class="rounded text-brand-red">
-                                    <span class="font-medium">JBL Pro</span>
-                                </label>
-                                <label
-                                    class="flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 rounded cursor-pointer hover:border-brand-red">
-                                    <input type="checkbox" name="brand" value="MIDAS" class="rounded text-brand-red">
-                                    <span class="font-medium">Midas</span>
-                                </label>
+                                <th:block th:each="brand : ${filterBrands}">
+                                    <label th:with="brandIdStr=${'' + brand.id}, isChecked=${selectedBrandIds != null and #lists.contains(selectedBrandIds, brandIdStr)}"
+                                           th:classappend="${isChecked} ? 'border-brand-red bg-red-50/40' : 'border-slate-200'"
+                                           class="flex items-center gap-1.5 border px-2.5 py-1.5 cursor-pointer hover:border-brand-red transition">
+                                        
+                                        <input type="checkbox" 
+                                               name="brandIds" 
+                                               th:value="${brandIdStr}"
+                                               th:checked="${isChecked}"
+                                               onchange="applyFilters()"
+                                               class="text-brand-red focus:ring-brand-red">
+                                        
+                                        <span class="font-medium truncate" th:text="${brand.name}">Fane Audio</span>
+                                    </label>
+                                </th:block>
                             </div>
                         </div>
 
@@ -200,27 +141,70 @@
                         <!-- Nhóm lọc 5: Khoảng giá -->
                         <div class="border-t border-slate-100 pt-5">
                             <h3 class="font-bold text-slate-900 text-sm mb-3">Khoảng Giá (VNĐ)</h3>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="number" name="minPrice" placeholder="Từ đ"
-                                    class="w-full border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-brand-red">
-                                <input type="number" name="maxPrice" placeholder="Đến đ"
-                                    class="w-full border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-brand-red">
-                            </div>
-                        </div>
+                            <div class="grid grid-cols-2 gap-2 mb-2.5">
+                              
+                                <!-- Ô nhập Giá Tối Thiểu (Min) -->
+                                <div>
+                                    <label for="minPriceInput" class="block text-[11px] font-medium text-slate-500 mb-1">Min (Từ)</label>
+                                    <div class="flex items-stretch border border-slate-200 overflow-hidden focus-within:border-brand-red bg-white">
+                                        <input type="text" id="minPriceInput" inputmode="numeric"
+                                               th:value="${minPrice != null ? #numbers.formatInteger(minPrice, 1, 'POINT') : ''}"
+                                               placeholder="0 đ"
+                                               oninput="formatVndInput(this)"
+                                               onkeydown="handlePriceStep(event, this, 500000)"
+                                               class="w-full min-w-0 pl-2 pr-1 py-1.5 text-xs font-medium text-slate-800 focus:outline-none">
+                                        
+                                        <!-- Cụm nút bấm Tăng / Giảm 500.000đ -->
+                                        <div class="flex flex-col border-l border-slate-200 bg-slate-50 w-5 shrink-0 select-none">
+                                            <button type="button" onclick="adjustPrice('minPriceInput', 500000)" title="Tăng 500.000đ"
+                                                    class="flex-1 flex items-center justify-center text-[9px] text-slate-600 hover:bg-brand-red hover:text-white border-b border-slate-200 transition leading-none">
+                                                ▲
+                                            </button>
+                                            <button type="button" onclick="adjustPrice('minPriceInput', -500000)" title="Giảm 500.000đ"
+                                                    class="flex-1 flex items-center justify-center text-[9px] text-slate-600 hover:bg-brand-red hover:text-white transition leading-none">
+                                                ▼
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
 
-                        <button type="submit"
-                            class="w-full bg-brand-red hover:bg-brand-redhover text-white font-bold text-sm py-2.5 rounded transition shadow-sm">
-                            Áp Dụng Bộ Lọc
-                        </button>
+                                <!-- Ô nhập Giá Tối Đa (Max) -->
+                                <div>
+                                    <label for="maxPriceInput" class="block text-[11px] font-medium text-slate-500 mb-1">Max (Đến)</label>
+                                    <div class="flex items-stretch border border-slate-200 overflow-hidden focus-within:border-brand-red bg-white">
+                                        <input type="text" id="maxPriceInput" inputmode="numeric"
+                                               th:value="${maxPrice != null ? #numbers.formatInteger(maxPrice, 1, 'POINT') : ''}"
+                                               placeholder="Tối đa"
+                                               oninput="formatVndInput(this)"
+                                               onkeydown="handlePriceStep(event, this, 500000)"
+                                               class="w-full min-w-0 pl-2 pr-1 py-1.5 text-xs font-medium text-slate-800 focus:outline-none">
+                                        
+                                        <!-- Cụm nút bấm Tăng / Giảm 500.000đ -->
+                                        <div class="flex flex-col border-l border-slate-200 bg-slate-50 w-5 shrink-0 select-none">
+                                            <button type="button" onclick="adjustPrice('maxPriceInput', 500000)" title="Tăng 500.000đ"
+                                                    class="flex-1 flex items-center justify-center text-[9px] text-slate-600 hover:bg-brand-red hover:text-white border-b border-slate-200 transition leading-none">
+                                                ▲
+                                            </button>
+                                            <button type="button" onclick="adjustPrice('maxPriceInput', -500000)" title="Giảm 500.000đ"
+                                                    class="flex-1 flex items-center justify-center text-[9px] text-slate-600 hover:bg-brand-red hover:text-white transition leading-none">
+                                                ▼
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="applyFilters()"
+                                    class="w-full bg-brand-red hover:bg-red-700 text-white text-xs font-semibold py-2 transition">
+                                Áp dụng khoảng giá
+                            </button>
+                        </div>
                     </form>
                 </aside>
 
                 <!-- CỘT PHẢI: TOOLBAR + LƯỚI SẢN PHẨM -->
                 <div class="flex-1 w-full">
-
                     <!-- Thanh công cụ Sắp xếp & Đếm số lượng -->
-                    <div
-                        class="bg-white border border-slate-200 p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                    <div class="bg-white border border-slate-200 p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                         <div class="flex items-center gap-3">
                             <!-- Nút mở bộ lọc trên Mobile -->
                             <button type="button" onclick="toggleMobileFilter()"
@@ -228,8 +212,8 @@
                                 <span>⚙️ Bộ lọc</span>
                             </button>
                             <p class="text-sm text-slate-600">
-                                Hiển thị <strong class="text-slate-900">8</strong>
-                                trên <strong class="text-slate-900">124</strong> thiết bị
+                                Hiển thị <strong class="text-slate-900" th:text="${productPage.numberOfElements}">8</strong>
+                                trên <strong class="text-slate-900" th:text="${productPage.totalElements}">124</strong> thiết bị
                             </p>
                         </div>
 
@@ -238,13 +222,10 @@
                             <label for="sortSelect" class="text-slate-500 hidden sm:inline">Sắp xếp:</label>
                             <select id="sortSelect" onchange="applySort(this.value)"
                                 class="border border-slate-200 rounded px-3 py-1.5 text-sm text-slate-800 bg-white focus:outline-none focus:border-brand-red">
-                                <option value="newest">Mới nhất</option>
-                                <option value="bestseller">Bán chạy nhất
-                                </option>
-                                <option value="price_asc">Giá: Thấp đến Cao
-                                </option>
-                                <option value="price_desc">Giá: Cao đến Thấp
-                                </option>
+                                <option value="newest" th:selected="${currentSort == 'newest'}">Mới nhất</option>
+                                <option value="bestseller" th:selected="${currentSort == 'bestseller'}">Bán chạy nhất</option>
+                                <option value="price_asc" th:selected="${currentSort == 'price_asc'}">Giá: Thấp đến Cao</option>
+                                <option value="price_desc" th:selected="${currentSort == 'price_desc'}">Giá: Cao đến Thấp</option>
                             </select>
                         </div>
                     </div>
@@ -255,16 +236,10 @@
                         <article th:each="product: ${products}" class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
                             <a href=""
                                 class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
-                                <img src=""
-                                    alt="fjf"
+                                <img src="/media/gallery/products/h1.png"
+                                    th:alt="${product.name}"
                                     class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
-                                <span
-                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
-                                    >01</span>
-                                <span 
-                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
-                                    Bán chạy
-                                </span>
+                                <span class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5">01</span>
                             </a>
 
                             <!-- Thông tin sản phẩm -->
@@ -275,7 +250,7 @@
                                 </div>
                                 <h3
                                     class="text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] transition">
-                                    <a th:text="${product.name}">
+                                    <a th:href="@{|/san-pham/${product.slug}-sid${product.id}.html|}" th:text="${product.name}">
                                         Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
                                     </a>
                                 </h3>
@@ -309,27 +284,42 @@
                     </div>
 
                     <!-- PHÂN TRANG (PAGINATION) -->
-                    <div class="mt-8 flex items-center justify-center gap-1.5">
-                        <a href="" 
-                            class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                    <div th:if="${productPage != null and productPage.totalPages > 1}" 
+                         class="mt-8 flex items-center justify-center gap-1.5 flex-wrap">
+                        <a th:if="${productPage.hasPrevious()}"
+                           th:href="@{''(page=${productPage.number - 1}, sort=${currentSort}, categoryIds=${selectedCategoryIds}, brandIds=${selectedBrandIds}, minPrice=${minPrice}, maxPrice=${maxPrice})}"
+                           class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
                             ❮ Trước
                         </a>
-
-                        <a class="px-3.5 py-2 border text-sm font-bold transition">
-                            1
-                        </a>
-                        
-                        <a class="px-3.5 py-2 border text-sm font-bold transition">
-                            2
-                        </a>
-                        
-                        <a class="px-3.5 py-2 border text-sm font-bold transition">
-                            3
-                        </a>
-
-                        <a class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                        <span th:unless="${productPage.hasPrevious()}"
+                              class="px-3 py-2 bg-slate-50 border border-slate-200 text-sm font-medium text-slate-400 cursor-not-allowed select-none">
+                            ❮ Trước
+                        </span>
+                        <th:block th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}">
+                            <a th:if="${i == 0 or i == productPage.totalPages - 1 or (i >= productPage.number - 2 and i <= productPage.number + 2)}"
+                               th:href="@{''(page=${i}, sort=${currentSort}, categoryIds=${selectedCategoryIds}, brandIds=${selectedBrandIds}, minPrice=${minPrice}, maxPrice=${maxPrice})}"
+                               th:text="${i + 1}"
+                               th:classappend="${i == productPage.number} 
+                                    ? 'bg-brand-red text-white border-brand-red pointer-events-none' 
+                                    : 'bg-white text-slate-700 border-slate-200 hover:bg-brand-dark hover:text-white'"
+                               class="px-3.5 py-2 border text-sm font-bold transition">
+                                1
+                            </a>
+                            <span th:if="${(i == 1 and productPage.number > 3) or (i == productPage.totalPages - 2 and productPage.number < productPage.totalPages - 4)}"
+                                  class="px-2 py-2 text-slate-400 text-sm font-bold select-none">
+                                ...
+                            </span>
+                        </th:block>
+                        <!-- Nút SAU -->
+                        <a th:if="${productPage.hasNext()}"
+                           th:href="@{''(page=${productPage.number + 1}, sort=${currentSort}, categoryIds=${selectedCategoryIds}, brandIds=${selectedBrandIds}, minPrice=${minPrice}, maxPrice=${maxPrice})}"
+                           class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
                             Sau ❯
                         </a>
+                        <span th:unless="${productPage.hasNext()}"
+                              class="px-3 py-2 bg-slate-50 border border-slate-200 text-sm font-medium text-slate-400 cursor-not-allowed select-none">
+                            Sau ❯
+                        </span>
                     </div>
                 </div>
             </div>

@@ -7,6 +7,7 @@ import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -99,7 +100,8 @@ public class ProductEntity {
 	@Column(name = "status")
 	private Integer status;
 	
-	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(mappedBy = "product", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+	@org.hibernate.annotations.BatchSize(size = 20)
 	@OrderBy("id ASC")
 	private List<ProductAttributeValueEntity> attributeValues = new ArrayList<>();
 	
@@ -116,5 +118,24 @@ public class ProductEntity {
 	            .filter(val -> val != null && !val.trim().isEmpty())
 	            .findFirst()
 	            .orElse("");
+	}
+	
+	@Transient
+	@com.fasterxml.jackson.annotation.JsonIgnore
+	public List<ProductAttributeValueEntity> getHighlightAttributes() {
+	    if (this.attributeValues == null || this.attributeValues.isEmpty()) {
+	        return java.util.Collections.emptyList();
+	    }
+	    return this.attributeValues.stream()
+	            .filter(item -> item.getAttribute() != null 
+	                    && Boolean.TRUE.equals(item.getAttribute().getIsHighlight())
+	                    && item.getAttrValue() != null 
+	                    && !item.getAttrValue().trim().isEmpty())
+	            .sorted(java.util.Comparator.comparing(
+	                    item -> item.getAttribute().getDisplayOrder(),
+	                    java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())
+	            ))
+	            .limit(4)
+	            .collect(java.util.stream.Collectors.toList());
 	}
 }

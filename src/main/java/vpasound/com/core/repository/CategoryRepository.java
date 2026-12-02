@@ -8,4 +8,8 @@ import vpasound.com.core.entity.CategoryEntity;
 
 public interface CategoryRepository extends JpaRepository<CategoryEntity, Integer>{
 	List<CategoryEntity> findByParentIsNull();
+	
+	List<CategoryEntity> findAllByStatus(Integer status);
+	
+	List<CategoryEntity> findAllByParentIsNullAndStatus(Integer status);
 }
