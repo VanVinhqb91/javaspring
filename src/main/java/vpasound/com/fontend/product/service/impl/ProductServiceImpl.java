@@ -24,11 +24,18 @@ public class ProductServiceImpl implements ProductService{
 		return product;
 	}
 	
+	@Override
+	public List<ProductEntity> getAllProduct() {
+		return productRepository.findAll();
+	}
+	
+	@Override
 	public ProductEntity getProductBySlug(String slug) {
 		return productRepository.findBySlug(slug)
 				.orElseThrow(() -> new RuntimeException("Khong tim thay slug: " + slug));
 	}
 	
+	@Override
 	public List<ProductEntity> getBestProductHomePage() {
 		List<ProductEntity> products = productRepository.findTop10ByOrderByQtySoldDesc();
 		return products;

@@ -1,14 +1,18 @@
 package vpasound.com.backend.catalogs.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import vpasound.com.backend.catalogs.service.ProductService;
+import vpasound.com.core.entity.ProductAttributeValueEntity;
 import vpasound.com.core.entity.ProductEntity;
 import vpasound.com.core.helper.SlugUtils;
 import vpasound.com.core.repository.ProductRepository;
@@ -40,7 +44,19 @@ public class ProductServiceImpl implements ProductService{
 			product.setSlug(slugUtils.toSlug(product.getName()));
 		else product.setSlug(slugUtils.toSlug(product.getSlug()));
 		
+		if (product.getAttributeValues() != null) {
+	        product.getAttributeValues().removeIf(item -> 
+	            item.getAttrValue() == null || item.getAttrValue().trim().isEmpty() ||
+	            item.getAttribute() == null || item.getAttribute().getId() == null
+	        );
+
+	        for (ProductAttributeValueEntity item : product.getAttributeValues()) {
+	            item.setProduct(product);
+	        }
+	    }
+		
 		ProductEntity productEntity = productRepository.save(product);
+		
 		// Ban event len Kafka de consumer lang nghe va dong bo len Elastich Search
 		String productTopic = "vpa_product_sync_to_elastic";
 		String productKey = String.valueOf(productEntity.getId());
@@ -57,13 +73,7 @@ public class ProductServiceImpl implements ProductService{
 	}
 	
 	@Override
-	public ProductEntity findById(@NonNull Long id) {
-		ProductEntity product = productRepository.findById(id)
-				.orElseThrow(()-> new RuntimeException("Khong tim thay san pham co id: = " + id));
-		return product;
-	}
-	
-	@Override
+	@Transactional
 	public void updateProduct(@NonNull Long id, ProductEntity product) {
 		ProductEntity productUpdate = productRepository.findById(id)
 				.orElseThrow(()-> new RuntimeException("Khong tim thay san pham co id: = " + id));
@@ -111,6 +121,31 @@ public class ProductServiceImpl implements ProductService{
 			productUpdate.setUrlImage(product.getUrlImage());
 		else
 			productUpdate.setUrlImage(productUpdate.getUrlImage());
+
+		// ================= CẬP NHẬT THÔNG SỐ KỸ THUẬT (PRODUCT ATTRIBUTES) =================
+		if (productUpdate.getAttributeValues() == null) {
+			productUpdate.setAttributeValues(new ArrayList<>());
+		}
+		
+		// Xóa danh sách cũ (nhờ orphanRemoval = true, Hibernate sẽ tự dọn dẹp các dòng bị xóa trắng trên form)
+		productUpdate.getAttributeValues().clear();
+
+		if (product.getAttributeValues() != null) {
+			for (ProductAttributeValueEntity item : product.getAttributeValues()) {
+				// Chỉ lưu những ô thông số có nhập giá trị (bỏ qua các ô để trống)
+				if (item.getAttrValue() != null && !item.getAttrValue().trim().isEmpty()
+						&& item.getAttribute() != null && item.getAttribute().getId() != null) {
+					
+					ProductAttributeValueEntity newVal = new ProductAttributeValueEntity();
+					newVal.setProduct(productUpdate);
+					newVal.setAttribute(item.getAttribute());
+					newVal.setAttrValue(item.getAttrValue().trim());
+					
+					productUpdate.getAttributeValues().add(newVal);
+				}
+			}
+		}
+		
 		productRepository.save(productUpdate);
 	}
 	
@@ -133,5 +168,11 @@ public class ProductServiceImpl implements ProductService{
 	@Override
 	public List<ProductEntity> findAll() {
 	    return productRepository.findAll(); 
+	}
+	
+	@Override
+	public ProductEntity findById(Long id) {
+		return productRepository.findById(id)
+	            .orElseThrow(() -> new RuntimeException("Không tìm thấy sản phẩm có id: " + id));
 	}
 }

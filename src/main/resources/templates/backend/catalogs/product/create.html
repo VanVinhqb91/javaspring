@@ -102,13 +102,36 @@
                                     </select>
                                 </div>
 
+                                <!-- 1. Phần chọn nhiều danh mục (Giữ nguyên của bạn) -->
                                 <div class="form-group required">
-                                    <label for="categories">Categories</label>
-                                    <select th:field="*{categoryId}" class="form-control" multiple
+                                    <label for="categorySelect">Categories</label>
+                                    <select id="categorySelect" th:field="*{categoryId}" class="form-control" multiple
                                         style="height: 180px;" required>
-                                        <option th:each="cate:${flatCate}" th:value="${cate.id}" th:text="${cate.name}">
+                                        <option th:each="cate : ${flatCate}" th:value="${cate.id}" th:text="${cate.name}">
                                         </option>
                                     </select>
+                                </div>
+
+                                <!-- 2. Khu vực tự động sinh các ô thông số nổi bật (Đồng bộ Bootstrap) -->
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-3 bg-[#413c38] text-white pl-4 pt-2 pb-2">Thông số kỹ thuật nổi bật (Product Attributes)</h5>
+                                        <div id="dynamic-specs-container" class="row">
+                                            <th:block th:if="${createProduct.attributeValues != null}">
+                                                <div th:each="item, stat : ${createProduct.attributeValues}" class="form-group col-md-6 spec-item">
+                                                    <label th:text="${item.attribute?.attrName}"></label>
+                                                    
+                                                    <input type="hidden" class="spec-row-id" th:name="|attributeValues[${stat.index}].id|" th:value="${item.id}" />
+                                                    <input type="hidden" class="spec-attr-id" th:name="|attributeValues[${stat.index}].attribute.id|" th:value="${item.attribute?.id}" />
+
+                                                    <input type="text" 
+                                                           class="form-control spec-val"
+                                                           th:name="|attributeValues[${stat.index}].attrValue|" 
+                                                           th:value="${item.attrValue}" />
+                                                </div>
+                                            </th:block>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div class="form-group required">
@@ -261,5 +284,6 @@
     </div>
 
     <script type="text/javascript" th:src="@{/js/admin_ckeditor_media.js}"></script>
+    <script type="text/javascript" th:src="@{/js/admin_render_product_attribute.js}"></script>
 </body>
 </html>

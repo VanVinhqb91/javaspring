@@ -8,4 +8,6 @@ public interface ProductService {
 	public ProductEntity getProductById(Long id);
 	public ProductEntity getProductBySlug(String slug);
 	public List<ProductEntity> getBestProductHomePage();
+	
+	public List<ProductEntity> getAllProduct();
 }

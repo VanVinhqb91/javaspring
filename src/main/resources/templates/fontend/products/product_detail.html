@@ -9,16 +9,15 @@
     <div layout:fragment="content">
         <!-- Breadcrumb -->
         <div class="text-[13px] max-w-7xl mx-auto px-4 py-4">
-            <a href="#" class="hover:text-primary">Trang chủ</a> <span class="mx-2">/</span>
-            <a href="#" class="hover:text-primary">San Pham</a> <span class="mx-2">/</span>
-            <strong>Fane Colossus Prime 18XS</strong>
+            <a th:href="@{/}" class="hover:text-primary"><strong>Trang Chủ</strong></a> <span class="mx-2">/</span>
+            <a th:href="@{/san-pham}" class="hover:text-primary"><strong>Sản Phẩm</strong></a> <span class="mx-2">/</span>
+            <strong th:text="${product.name}">Fane Colossus Prime 18XS</strong>
         </div>
         <!-- 1. CHI TIẾT SẢN PHẨM CHÍNH -->
         <section class="bg-white max-w-7xl mx-auto px-4 py-4 p-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] grid grid-cols-[1fr_1.15fr] gap-9 mb-[30px] max-[992px]:grid-cols-1">
             <!-- Cột trái: Hình ảnh -->
             <div>
                 <div class="group border border-line rounded-vpa bg-slate-100 h-[400px] flex items-center justify-center overflow-hidden relative">
-                    <span class="absolute top-3.5 left-3.5 bg-dark text-white text-xs font-bold px-3 py-[5px] rounded-md">🇬🇧 UK Standard • CO/CQ</span>
                     <img id="mainProductImg" src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Fane Colossus Prime 18XS"
                          class="max-w-[85%] max-h-[85%] object-contain transition-transform duration-300 ease-in-out group-hover:scale-105">
                 </div>
@@ -26,55 +25,58 @@
                     <div class="thumb-item w-[76px] h-[76px] border-2 border-primary rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
                         <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Góc 1" class="max-w-full max-h-full object-contain">
                     </div>
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, 'https://placehold.co')">
-                        <img src="https://placehold.co" alt="Góc 2" class="max-w-full max-h-full object-contain">
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
+                        <img src="/media/gallery/products/h1.png" alt="Góc 2" class="max-w-full max-h-full object-contain">
                     </div>
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, 'https://placehold.co')">
-                        <img src="https://placehold.co" alt="Góc 3" class="max-w-full max-h-full object-contain">
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
+                        <img src="/media/gallery/products/h1.png" alt="Góc 3" class="max-w-full max-h-full object-contain">
                     </div>
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, 'https://placehold.co')">
-                        <img src="https://placehold.co" alt="Góc 4" class="max-w-full max-h-full object-contain">
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
+                        <img src="/media/gallery/products/h1.png" alt="Góc 4" class="max-w-full max-h-full object-contain">
                     </div>
                 </div>
             </div>
 
             <!-- Cột phải: Thông tin & Mua hàng -->
             <div>
-                <span class="inline-block bg-red-100 text-primary font-bold text-xs px-2.5 py-1 rounded mb-2.5 uppercase">Fane Audio UK • Model Bán Chạy</span>
-                <h1 class="text-[26px] font-extrabold text-slate-900 mb-2.5 leading-[1.3]">Củ Loa Sub Rời 18 Inch Fane Colossus Prime 18XS (1.200W AES)</h1>
+                <h1 class="text-[26px] font-extrabold text-slate-900 mb-2.5 leading-[1.3]">[[${product.name}]]</h1>
 
                 <div class="flex items-center flex-wrap gap-4 text-[13px] text-muted pb-4 border-b border-line mb-[18px]">
                     <span class="text-accent font-bold">★★★★★ 4.9 (18 đánh giá)</span>
                     <span>|</span>
-                    <span>Mã SP: <strong>FANE-18XS</strong></span>
+                    <span>Mã SP: <strong>[[${product.sku}]]</strong></span>
                     <span>|</span>
                     <span class="text-green-600 font-semibold">● Sẵn kho tại Quảng Trị & Toàn quốc</span>
                 </div>
 
-                <div class="bg-slate-50 border border-line rounded-lg px-5 py-4 mb-5 flex items-baseline gap-4">
-                    <span class="text-[28px] font-extrabold text-primary">8.650.000 đ</span>
+                <div class="px-5 py-4 mb-5 flex items-baseline gap-4">
+                    <span class="text-[28px] font-extrabold text-primary text-red-600">8.650.000 đ</span>
                     <span class="text-base text-muted line-through">9.800.000 đ</span>
-                    <span class="text-xs text-muted ml-auto">Giá sỉ đại lý & xưởng thùng loa: Liên hệ</span>
+                    <span class="text-sm text-muted ml-auto">Giá sỉ đại lý & xưởng thùng loa, Liên hệ: </span>
                 </div>
 
                 <!-- 4 Thông số nổi bật -->
-                <div class="grid grid-cols-2 gap-3 mb-[22px] max-[576px]:grid-cols-1">
-                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
-                        <span class="block text-xs text-muted">Công suất định mức / Program</span>
-                        <strong class="text-[15px] text-slate-900">1.200W AES / 2.400W</strong>
-                    </div>
-                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
-                        <span class="block text-xs text-muted">Đường kính Voice Coil</span>
-                        <strong class="text-[15px] text-slate-900">114 mm (4.5") Dây đồng chịu nhiệt</strong>
-                    </div>
-                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
-                        <span class="block text-xs text-muted">Độ nhạy (Sensitivity 1W/1m)</span>
-                        <strong class="text-[15px] text-slate-900">99 dB SPL</strong>
-                    </div>
-                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
-                        <span class="block text-xs text-muted">Kích thước / Trở kháng</span>
-                        <strong class="text-[15px] text-slate-900">18 Inch (5 Tấc) • 8 Ohm</strong>
-                    </div>
+                <div th:if="${product.attributeValues != null and !product.attributeValues.isEmpty()}" 
+                     class="grid grid-cols-2 gap-3 mb-[22px] max-[576px]:grid-cols-1">
+                    
+                    <!-- Lặp qua từng thông số nổi bật (isHighlight == true) -->
+                    <th:block th:each="item : ${product.attributeValues}">
+                        <div th:if="${item.attribute != null and item.attribute.isHighlight}" 
+                             class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5">
+                            
+                            <!-- Tên thông số -->
+                            <span class="block text-sm text-muted" 
+                                  th:text="${item.attribute.attrName}">
+                                Công suất định mức / Program
+                            </span>
+                            
+                            <!-- Giá trị thông số -->
+                            <strong class="text-[15px] font-semibold text-slate-900" 
+                                    th:text="${item.attrValue}">
+                                1.200W AES / 2.400W
+                            </strong>
+                        </div>
+                    </th:block>
                 </div>
 
                 <!-- Số lượng & Nút hành động -->
@@ -84,11 +86,11 @@
                         <input type="text" id="qtyInput" value="1" readonly class="w-[50px] text-center border-0 font-bold text-[15px]">
                         <button type="button" class="w-10 bg-slate-100 border-0 text-lg font-bold cursor-pointer" onclick="updateQty(1)">+</button>
                     </div>
-                    <button class="flex-1 min-w-[200px] h-12 bg-primary text-white border-0 rounded-lg font-bold text-[15px] cursor-pointer transition-colors duration-200 hover:bg-primary-hover" onclick="addToCart()">🛒 THÊM VÀO GIỎ HÀNG</button>
-                    <button class="h-12 px-5 bg-dark text-white border-0 rounded-lg font-semibold text-sm cursor-pointer" onclick="alert('Kỹ sư âm thanh VPA Sound (0903 706 996) sẽ liên hệ báo giá sỉ cho bạn ngay!')">📞 Báo Giá Đại Lý</button>
+                    <button class="flex-1 min-w-[200px] h-12 bg-black text-white border-0 text-[15px] cursor-pointer transition-colors duration-200" onclick="addToCart()">🛒 Thêm vào Giỏ Hàng</button>
+                    <button class="h-12 px-5 bg-slate-50 text-black border border-primary text-sm cursor-pointer" onclick="alert('Kỹ sư âm thanh VPA Sound (0901 139 401) sẽ liên hệ báo giá sỉ cho bạn ngay!')">📞 Báo Giá Đại Lý</button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5 text-[13px] bg-amber-50 border border-amber-200 p-3.5 rounded-lg max-[576px]:grid-cols-1">
+                <div class="grid grid-cols-2 gap-2.5 text-[13px] bg-amber-50 border border-amber-200 p-3.5 max-[576px]:grid-cols-1">
                     <div class="flex items-center gap-2 font-medium">✅ 100% Chính hãng nhập khẩu đủ CO/CQ</div>
                     <div class="flex items-center gap-2 font-medium">🛡️ Bảo hành chính hãng 12 – 24 tháng</div>
                     <div class="flex items-center gap-2 font-medium">🚚 Giao hàng hỏa tốc toàn quốc</div>
@@ -116,64 +118,64 @@
             </div>
 
             <!-- Bảng Thông Số Kỹ Thuật -->
-            <div class="bg-white rounded-vpa p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-                <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Thông Số Kỹ Thuật</h3>
+            <div class="bg-white p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+                <h3 class="text-[19px] text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Thông Số Kỹ Thuật</h3>
                 <table class="w-full border-collapse text-sm">
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Thương hiệu</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Fane Audio (Anh Quốc)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">Fane Audio (Anh Quốc)</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Model</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Colossus Prime 18XS</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">Colossus Prime 18XS</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Đường kính danh định</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">18 Inch (457 mm / 5 Tấc)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">18 Inch (457 mm / 5 Tấc)</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Công suất định mức (AES)</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">1.200 W</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">1.200 W</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Công suất chương trình (Program)</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">2.400 W</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">2.400 W</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Trở kháng danh định</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">8 Ohm</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">8 Ohm</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Độ nhạy (1W / 1m)</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">99 dB</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">99 dB</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Dải tần đáp ứng</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">32 Hz – 1.5 kHz</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">32 Hz – 1.5 kHz</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Đường kính Voice Coil</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">114 mm (4.5 Inch)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">114 mm (4.5 Inch)</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Vật liệu dây Coil / Khuôn</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Đồng chịu nhiệt / Sợi thủy tinh</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">Đồng chịu nhiệt / Sợi thủy tinh</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Loại nam châm</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Ferrite hiệu suất cao</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">Ferrite hiệu suất cao</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Chất liệu khung sườn</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Nhôm đúc nguyên khối (Die-cast)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">Nhôm đúc nguyên khối (Die-cast)</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Độ sâu lắp đặt</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">218 mm</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">218 mm</td>
                     </tr>
                     <tr class="odd:bg-slate-50">
                         <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Trọng lượng tịnh</td>
-                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">16.8 kg</td>
+                        <td class="py-[11px] px-3.5 border-b border-line text-slate-900">16.8 kg</td>
                     </tr>
                 </table>
             </div>
@@ -207,7 +209,7 @@
                     </select>
                 </div>
                 <textarea id="cmtContent" placeholder="Nhập đánh giá thực tế hoặc câu hỏi kỹ thuật về sản phẩm..." required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm resize-y min-h-[90px] mb-3"></textarea>
-                <button type="submit" class="bg-dark text-white border-0 px-6 py-[11px] rounded-md font-semibold cursor-pointer hover:bg-primary">Gửi Đánh Giá / Câu Hỏi</button>
+                <button type="submit" class="bg-dark text-white border-0 px-6 py-[11px] rounded-md cursor-pointer hover:bg-primary">Gửi Đánh Giá / Câu Hỏi</button>
             </form>
 
             <!-- Danh sách bình luận -->
@@ -218,7 +220,7 @@
                             <div class="w-9 h-9 bg-dark text-white rounded-full flex items-center justify-center font-bold text-sm">TH</div>
                             <div>
                                 <strong>Anh Tuấn Hoàng (Âm thanh Sự kiện Huế)</strong>
-                                <span class="bg-green-100 text-green-700 text-[11px] px-2 py-0.5 rounded font-semibold">✓ Đã mua tại VPA Sound</span>
+                                <span class="bg-green-100 text-green-700 text-[11px] px-2 py-0.5 rounded">✓ Đã mua tại VPA Sound</span>
                             </div>
                         </div>
                         <span class="text-accent font-bold">★★★★★</span>
@@ -267,7 +269,7 @@
                         <p class="text-xs text-muted mb-3">18 Inch • 1.200W AES • Coil 114mm • 98 dB</p>
                         <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
                             <span class="font-extrabold text-primary text-[15px]">7.950.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
                         </div>
                     </div>
                 </div>
@@ -283,7 +285,7 @@
                         <p class="text-xs text-muted mb-3">18 Inch • 1.600W AES • Coil 100mm • 97 dB</p>
                         <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
                             <span class="font-extrabold text-primary text-[15px]">11.400.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
                         </div>
                     </div>
                 </div>
@@ -299,7 +301,7 @@
                         <p class="text-xs text-muted mb-3">18 Inch • 1.000W AES • Coil 100mm • 97 dB</p>
                         <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
                             <span class="font-extrabold text-primary text-[15px]">8.200.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
                         </div>
                     </div>
                 </div>
@@ -315,7 +317,7 @@
                         <p class="text-xs text-muted mb-3">18 Inch • 1.200W AES • Trầm sâu uy lực • 98 dB</p>
                         <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
                             <span class="font-extrabold text-primary text-[15px]">6.850.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
                         </div>
                     </div>
                 </div>

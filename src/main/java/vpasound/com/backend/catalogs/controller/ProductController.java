@@ -19,12 +19,23 @@ import vpasound.com.backend.systems.service.SettingService;
 import vpasound.com.core.config.SecretUrlKeyAdmin;
 import vpasound.com.core.dto.response.backend.CategoryResponseDto;
 import vpasound.com.core.entity.BrandEntity;
+import vpasound.com.core.entity.CategoryAttributeEntity;
+import vpasound.com.core.entity.ProductAttributeValueEntity;
 import vpasound.com.core.entity.ProductEntity;
+import vpasound.com.core.repository.CategoryAttributeRepository;
+import vpasound.com.core.repository.CategoryRepository;
+import vpasound.com.core.entity.CategoryEntity;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/backend/catalogs/product")
@@ -38,6 +49,8 @@ public class ProductController {
 	private final CategoryService categoryService;
 	private final BrandService brandService;
 	private final SecretUrlKeyAdmin secretUrlKeyAdmin;
+	private final CategoryRepository categoryRepository;
+	private final CategoryAttributeRepository attributeRepository;
 	
 	@GetMapping("")
 	public String getProduct(
@@ -109,23 +122,56 @@ public class ProductController {
 		if ("saveAndClose".equals(action)) {
 			return "redirect:" + secretUrlKeyAdmin.url("/backend/catalogs/product");
         }
-		return "redirect:" + secretUrlKeyAdmin.url("/backend/catalogs/product/add");
+		return "redirect:" + secretUrlKeyAdmin.url("/backend/catalogs/product/create");
 	}
 	
 	@GetMapping("/update/{id}")
 	public String updateProduct(@PathVariable Long id, Model model) {
-		ProductEntity productUpdate = productService.findById(id);
-		model.addAttribute("updateProduct", productUpdate);
-		List<CategoryResponseDto> flatCategory = categoryService.getFlattenedCategoryTree();
-		model.addAttribute("flatCate", flatCategory);
-		model.addAttribute("id", id);
-		
-		List<BrandEntity> brands = brandService.getAllBrand();
-		model.addAttribute("brands", brands);
-		
-		return "/backend/catalogs/product/update";
+	    ProductEntity productUpdate = productService.findById(id);
+	    Map<Long, ProductAttributeValueEntity> existingValuesMap = new HashMap<>();
+	    if (productUpdate.getAttributeValues() != null) {
+	        for (ProductAttributeValueEntity val : productUpdate.getAttributeValues()) {
+	            if (val.getAttribute() != null) {
+	                existingValuesMap.put(val.getAttribute().getId(), val);
+	            }
+	        }
+	    }
+	    Set<Integer> allCategoryIds = new LinkedHashSet<>();
+	    if (productUpdate.getCategoryId() != null) {
+	        Integer currentCatId = productUpdate.getCategoryId();
+	        allCategoryIds.add(currentCatId);
+	        CategoryEntity currentCat = categoryRepository.findById(currentCatId).orElse(null);
+	        while (currentCat != null && currentCat.getParent() != null) {
+	            currentCat = currentCat.getParent();
+	            allCategoryIds.add(currentCat.getId());
+	        }
+	    }
+	    List<ProductAttributeValueEntity> mergedList = new ArrayList<>();
+	    if (!allCategoryIds.isEmpty()) {
+	        List<CategoryAttributeEntity> allAttributes = attributeRepository
+	                .findByCategoryIdInOrderByDisplayOrderAsc(new ArrayList<Integer>(allCategoryIds));
+	        for (CategoryAttributeEntity attr : allAttributes) {
+	            if (existingValuesMap.containsKey(attr.getId())) {
+	                mergedList.add(existingValuesMap.get(attr.getId()));
+	            } else {
+	                ProductAttributeValueEntity emptyVal = new ProductAttributeValueEntity();
+	                emptyVal.setAttribute(attr);
+	                emptyVal.setProduct(productUpdate);
+	                mergedList.add(emptyVal);
+	            }
+	        }
+	    }
+	    productUpdate.setAttributeValues(mergedList);
+	    model.addAttribute("updateProduct", productUpdate);
+	    List<CategoryResponseDto> flatCategory = categoryService.getFlattenedCategoryTree();
+	    model.addAttribute("flatCate", flatCategory);
+	    model.addAttribute("id", id);
+	    List<BrandEntity> brands = brandService.getAllBrand();
+	    model.addAttribute("brands", brands);
+
+	    return "backend/catalogs/product/update";
 	}
-	
+
 	@PostMapping("/update/{id}")
 	public String postUpdateProduct(
 			@PathVariable Long id,

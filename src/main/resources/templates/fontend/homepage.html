@@ -414,7 +414,7 @@
                         </div>
                         <div class="p-3.5 flex flex-col flex-1">
                             <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">[[${bestProduct.brandName}]]</span>
-                            <h4 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">[[${bestProduct.name}]]</h4>
+                            <a th:href="@{|/san-pham/${bestProduct.slug}-sid${bestProduct.id}.html|}" class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">[[${bestProduct.name}]]</a>
                             <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-100 gap-2">
                                 <div>
                                     <span class="text-[13px] block">Giá bán: </span>
@@ -425,7 +425,8 @@
                                 </div>
                                 <a href="#"
                                     class="bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold px-2.5 py-1.5 transition whitespace-nowrap">Giỏ
-                                    Hàng</a>
+                                    Hàng
+                                </a>
                             </div>
                         </div>
                     </article>

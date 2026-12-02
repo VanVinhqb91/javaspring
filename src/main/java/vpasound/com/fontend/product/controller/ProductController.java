@@ -26,7 +26,7 @@ public class ProductController {
 	public String listProduct(
 			Model model
 	) {
-		model.addAttribute("currentUser", "user_003");
+		model.addAttribute("products", productService.getAllProduct());
 		
 		return "fontend/products/product_list";
 	}
