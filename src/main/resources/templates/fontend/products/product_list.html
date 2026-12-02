@@ -2,12 +2,34 @@
 <html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
 
 <head>
-    <title>Trang Chủ</title>
+    <title>Trang Sản Phẩm</title>
     <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
 </head>
 
 <body>
     <div layout:fragment="content">
+        <section class="bg-brand-dark text-white border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 py-8">
+                <nav class="text-xs text-slate-400 flex items-center gap-2 mb-3">
+                    <a th:href="@{/}" class="hover:text-white">Trang chủ</a>
+                    <span>/</span>
+                    <span class="text-slate-200 font-medium">Sản Phẩm</span>
+                </nav>
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="inline-block bg-brand-red/20 text-brand-red border border-brand-red/30 text-xs font-bold px-2.5 py-0.5 rounded uppercase tracking-wider mb-2">
+                            Phân phối chính hãng CO/CQ
+                        </span>
+                        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight" th:text="${categoryName ?: 'Thiết Bị Âm Thanh &amp; Ánh Sáng Chuyên Nghiệp'}">
+                            Thiết Bị Âm Thanh &amp; Ánh Sáng Chuyên Nghiệp
+                        </h1>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-md">
+                        Đầy đủ các dòng loa Line Array, Sub hơi, Củ loa rời Fane UK, Celestion, FaitalPRO, Cục đẩy công suất và Vang số DSP.
+                    </p>
+                </div>
+            </div>
+        </section>
         <main class="max-w-7xl mx-auto px-4 py-8">
             <div class="flex flex-col lg:flex-row gap-6 items-start">
                 
@@ -179,9 +201,9 @@
                         <div class="border-t border-slate-100 pt-5">
                             <h3 class="font-bold text-slate-900 text-sm mb-3">Khoảng Giá (VNĐ)</h3>
                             <div class="grid grid-cols-2 gap-2">
-                                <input type="number" name="minPrice" th:value="${param.minPrice}" placeholder="Từ đ"
+                                <input type="number" name="minPrice" placeholder="Từ đ"
                                     class="w-full border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-brand-red">
-                                <input type="number" name="maxPrice" th:value="${param.maxPrice}" placeholder="Đến đ"
+                                <input type="number" name="maxPrice" placeholder="Đến đ"
                                     class="w-full border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-brand-red">
                             </div>
                         </div>
@@ -206,9 +228,8 @@
                                 <span>⚙️ Bộ lọc</span>
                             </button>
                             <p class="text-sm text-slate-600">
-                                Hiển thị <strong class="text-slate-900"
-                                    th:text="${products != null ? products.size() : 8}">8</strong>
-                                trên <strong class="text-slate-900" th:text="${totalItems ?: 124}">124</strong> thiết bị
+                                Hiển thị <strong class="text-slate-900">8</strong>
+                                trên <strong class="text-slate-900">124</strong> thiết bị
                             </p>
                         </div>
 
@@ -217,12 +238,12 @@
                             <label for="sortSelect" class="text-slate-500 hidden sm:inline">Sắp xếp:</label>
                             <select id="sortSelect" onchange="applySort(this.value)"
                                 class="border border-slate-200 rounded px-3 py-1.5 text-sm text-slate-800 bg-white focus:outline-none focus:border-brand-red">
-                                <option value="newest" th:selected="${param.sort == 'newest'}">Mới nhất</option>
-                                <option value="bestseller" th:selected="${param.sort == 'bestseller'}">Bán chạy nhất
+                                <option value="newest">Mới nhất</option>
+                                <option value="bestseller">Bán chạy nhất
                                 </option>
-                                <option value="price_asc" th:selected="${param.sort == 'price_asc'}">Giá: Thấp đến Cao
+                                <option value="price_asc">Giá: Thấp đến Cao
                                 </option>
-                                <option value="price_desc" th:selected="${param.sort == 'price_desc'}">Giá: Cao đến Thấp
+                                <option value="price_desc">Giá: Cao đến Thấp
                                 </option>
                             </select>
                         </div>
@@ -230,25 +251,73 @@
 
                     <!-- LƯỚI SẢN PHẨM (4 CỘT TRÊN DESKTOP) -->
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-
                         <!-- VÒNG LẶP THYMELEAF DỮ LIỆU THẬT -->
-                        <article th:each="product, iterStat : ${products}"
-                            class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
-
-                            <!-- Ảnh sản phẩm + STT -->
-                            <a th:href="@{'/san-pham/' + ${product.slug}}"
+                        <article class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+                            <a href=""
                                 class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
-                                <img th:src="${product.thumbnail ?: '/media/gallery/products/h1.png'}"
-                                    th:alt="${product.name}"
+                                <img src=""
+                                    alt="fjf"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
+                                    >01</span>
+                                <span 
+                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    Bán chạy
+                                </span>
+                            </a>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="p-3.5 flex flex-col flex-1">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
+                                        >FANE AUDIO</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
+                                </div>
+                                <h3
+                                    class="text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] transition">
+                                    <a>
+                                        Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
+                                    </a>
+                                </h3>
+
+                                <!-- Thông số kỹ thuật tóm tắt (Từ EAV Attributes) -->
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded">18" • 1200W AES</span>
+                                </div>
+
+                                <!-- Giá bán & Nút Giỏ hàng -->
+                                <div
+                                    class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] block">Giá bán</span>
+                                        <span class="text-brand-red font-bold text-sm">
+                                            12.500.000 đ
+                                        </span>
+                                    </div>
+                                    <button type="button"
+                                        class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                        Giỏ Hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+                            <!-- Ảnh sản phẩm + STT -->
+                            <a href=""
+                                class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+                                <img src=""
+                                    alt="fjf"
                                     class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
 
                                 <!-- STT 01, 02... -->
                                 <span
                                     class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
-                                    th:text="${#numbers.formatInteger(iterStat.count, 2)}">01</span>
+                                    >01</span>
 
                                 <!-- Nhãn nổi bật nếu có -->
-                                <span th:if="${product.badge != null}" th:text="${product.badge}"
+                                <span 
                                     class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
                                     Bán chạy
                                 </span>
@@ -259,14 +328,14 @@
                                 <!-- Thương hiệu -->
                                 <div class="flex items-center justify-between gap-1">
                                     <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
-                                        th:text="${product.brandName ?: 'VPA AUDIO'}">FANE AUDIO</span>
+                                        >FANE AUDIO</span>
                                     <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
                                 </div>
 
                                 <!-- Tên sản phẩm -->
                                 <h3
                                     class="font-bold text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] group-hover:text-brand-red transition">
-                                    <a th:href="@{'/san-pham/' + ${product.slug}}" th:text="${product.name}">
+                                    <a>
                                         Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
                                     </a>
                                 </h3>
@@ -281,38 +350,280 @@
                                     class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                                     <div>
                                         <span class="text-[11px] text-slate-400 block">Giá bán</span>
-                                        <span class="text-brand-red font-bold text-base"
-                                            th:text="${product.price != null && product.price > 0 ? #numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA') + ' đ' : 'Liên hệ'}">
+                                        <span class="text-brand-red font-bold text-sm"
+                                            >
                                             12.500.000 đ
                                         </span>
                                     </div>
-                                    <button type="button" th:onclick="'addToCart(' + ${product.id} + ')'"
+                                    <button type="button"
                                         class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
                                         Giỏ Hàng
                                     </button>
                                 </div>
                             </div>
                         </article>
+                        
+                        <article class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+                            <!-- Ảnh sản phẩm + STT -->
+                            <a href=""
+                                class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+                                <img src=""
+                                    alt="fjf"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
 
+                                <!-- STT 01, 02... -->
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
+                                    >01</span>
+
+                                <!-- Nhãn nổi bật nếu có -->
+                                <span 
+                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    Bán chạy
+                                </span>
+                            </a>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="p-3.5 flex flex-col flex-1">
+                                <!-- Thương hiệu -->
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
+                                        >FANE AUDIO</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
+                                </div>
+
+                                <!-- Tên sản phẩm -->
+                                <h3
+                                    class="font-bold text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] group-hover:text-brand-red transition">
+                                    <a>
+                                        Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
+                                    </a>
+                                </h3>
+
+                                <!-- Thông số kỹ thuật tóm tắt (Từ EAV Attributes) -->
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded">18" • 1200W AES</span>
+                                </div>
+
+                                <!-- Giá bán & Nút Giỏ hàng -->
+                                <div
+                                    class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] text-slate-400 block">Giá bán</span>
+                                        <span class="text-brand-red font-bold text-sm"
+                                            >
+                                            12.500.000 đ
+                                        </span>
+                                    </div>
+                                    <button type="button"
+                                        class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                        Giỏ Hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+                            <!-- Ảnh sản phẩm + STT -->
+                            <a href=""
+                                class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+                                <img src=""
+                                    alt="fjf"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+
+                                <!-- STT 01, 02... -->
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
+                                    >01</span>
+
+                                <!-- Nhãn nổi bật nếu có -->
+                                <span 
+                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    Bán chạy
+                                </span>
+                            </a>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="p-3.5 flex flex-col flex-1">
+                                <!-- Thương hiệu -->
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
+                                        >FANE AUDIO</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
+                                </div>
+
+                                <!-- Tên sản phẩm -->
+                                <h3
+                                    class="font-bold text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] group-hover:text-brand-red transition">
+                                    <a>
+                                        Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
+                                    </a>
+                                </h3>
+
+                                <!-- Thông số kỹ thuật tóm tắt (Từ EAV Attributes) -->
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded">18" • 1200W AES</span>
+                                </div>
+
+                                <!-- Giá bán & Nút Giỏ hàng -->
+                                <div
+                                    class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] text-slate-400 block">Giá bán</span>
+                                        <span class="text-brand-red font-bold text-sm"
+                                            >
+                                            12.500.000 đ
+                                        </span>
+                                    </div>
+                                    <button type="button"
+                                        class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                        Giỏ Hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+                            <!-- Ảnh sản phẩm + STT -->
+                            <a href=""
+                                class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+                                <img src=""
+                                    alt="fjf"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+
+                                <!-- STT 01, 02... -->
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
+                                    >01</span>
+
+                                <!-- Nhãn nổi bật nếu có -->
+                                <span 
+                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    Bán chạy
+                                </span>
+                            </a>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="p-3.5 flex flex-col flex-1">
+                                <!-- Thương hiệu -->
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
+                                        >FANE AUDIO</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
+                                </div>
+
+                                <!-- Tên sản phẩm -->
+                                <h3
+                                    class="font-bold text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] group-hover:text-brand-red transition">
+                                    <a>
+                                        Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
+                                    </a>
+                                </h3>
+
+                                <!-- Thông số kỹ thuật tóm tắt (Từ EAV Attributes) -->
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded">18" • 1200W AES</span>
+                                </div>
+
+                                <!-- Giá bán & Nút Giỏ hàng -->
+                                <div
+                                    class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] text-slate-400 block">Giá bán</span>
+                                        <span class="text-brand-red font-bold text-sm"
+                                            >
+                                            12.500.000 đ
+                                        </span>
+                                    </div>
+                                    <button type="button"
+                                        class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                        Giỏ Hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
+                            <!-- Ảnh sản phẩm + STT -->
+                            <a href=""
+                                class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
+                                <img src=""
+                                    alt="fjf"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+
+                                <!-- STT 01, 02... -->
+                                <span
+                                    class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5"
+                                    >01</span>
+
+                                <!-- Nhãn nổi bật nếu có -->
+                                <span 
+                                    class="absolute top-2.5 right-2.5 bg-brand-gold text-slate-950 text-[11px] font-bold px-2 py-0.5 rounded">
+                                    Bán chạy
+                                </span>
+                            </a>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="p-3.5 flex flex-col flex-1">
+                                <!-- Thương hiệu -->
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider"
+                                        >FANE AUDIO</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
+                                </div>
+
+                                <!-- Tên sản phẩm -->
+                                <h3
+                                    class="text-slate-900 text-sm leading-snug mt-1 line-clamp-2 min-h-[2.5rem] transition">
+                                    <a>
+                                        Củ Loa Sub Hơi Fane Colossus Prime 18XS (1200W AES)
+                                    </a>
+                                </h3>
+
+                                <!-- Thông số kỹ thuật tóm tắt (Từ EAV Attributes) -->
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded">18" • 1200W AES</span>
+                                </div>
+
+                                <!-- Giá bán & Nút Giỏ hàng -->
+                                <div
+                                    class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] block">Giá bán</span>
+                                        <span class="text-brand-red font-bold text-sm"
+                                            >
+                                            12.500.000 đ
+                                        </span>
+                                    </div>
+                                    <button type="button"
+                                        class="bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                        Giỏ Hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
                     </div>
 
                     <!-- PHÂN TRANG (PAGINATION) -->
-                    <div class="mt-8 flex items-center justify-center gap-1.5"
-                        th:if="${totalPages != null && totalPages > 1}">
-                        <a th:href="@{/san-pham(page=${currentPage - 1})}" th:if="${currentPage > 0}"
+                    <div class="mt-8 flex items-center justify-center gap-1.5">
+                        <a href="" 
                             class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
                             ❮ Trước
                         </a>
 
-                        <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:href="@{/san-pham(page=${i})}"
-                            th:text="${i + 1}"
-                            th:classappend="${i == currentPage} ? 'bg-brand-red text-white border-brand-red' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'"
-                            class="px-3.5 py-2 border text-sm font-bold transition">
+                        <a class="px-3.5 py-2 border text-sm font-bold transition">
                             1
                         </a>
+                        
+                        <a class="px-3.5 py-2 border text-sm font-bold transition">
+                            2
+                        </a>
+                        
+                        <a class="px-3.5 py-2 border text-sm font-bold transition">
+                            3
+                        </a>
 
-                        <a th:href="@{/san-pham(page=${currentPage + 1})}" th:if="${currentPage + 1 < totalPages}"
-                            class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                        <a class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
                             Sau ❯
                         </a>
                     </div>

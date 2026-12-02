@@ -22,7 +22,7 @@ public class ProductController {
 	public final ProductService productService;
 	public final KafkaService kafkaService;
 	
-	@GetMapping("/san-pham.html")
+	@GetMapping("/san-pham")
 	public String listProduct(
 			Model model
 	) {

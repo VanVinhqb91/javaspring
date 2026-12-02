@@ -1,10 +1,327 @@
-<!DOCTYPE html>
-<html lang="vi" xmlns:th="http://thymeleaf.org">
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
 <head>
-<title>Product Detail</title>
+    <title>Trang Sản Phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
 </head>
+
 <body>
-    <h1>Trang view san pham</h1>
+    <div layout:fragment="content">
+        <!-- Breadcrumb -->
+        <div class="text-[13px] max-w-7xl mx-auto px-4 py-4">
+            <a href="#" class="hover:text-primary">Trang chủ</a> <span class="mx-2">/</span>
+            <a href="#" class="hover:text-primary">San Pham</a> <span class="mx-2">/</span>
+            <strong>Fane Colossus Prime 18XS</strong>
+        </div>
+        <!-- 1. CHI TIẾT SẢN PHẨM CHÍNH -->
+        <section class="bg-white max-w-7xl mx-auto px-4 py-4 p-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] grid grid-cols-[1fr_1.15fr] gap-9 mb-[30px] max-[992px]:grid-cols-1">
+            <!-- Cột trái: Hình ảnh -->
+            <div>
+                <div class="group border border-line rounded-vpa bg-slate-100 h-[400px] flex items-center justify-center overflow-hidden relative">
+                    <span class="absolute top-3.5 left-3.5 bg-dark text-white text-xs font-bold px-3 py-[5px] rounded-md">🇬🇧 UK Standard • CO/CQ</span>
+                    <img id="mainProductImg" src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Fane Colossus Prime 18XS"
+                         class="max-w-[85%] max-h-[85%] object-contain transition-transform duration-300 ease-in-out group-hover:scale-105">
+                </div>
+                <div class="flex gap-3 mt-3.5">
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-primary rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Góc 1" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, 'https://placehold.co')">
+                        <img src="https://placehold.co" alt="Góc 2" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, 'https://placehold.co')">
+                        <img src="https://placehold.co" alt="Góc 3" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, 'https://placehold.co')">
+                        <img src="https://placehold.co" alt="Góc 4" class="max-w-full max-h-full object-contain">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Thông tin & Mua hàng -->
+            <div>
+                <span class="inline-block bg-red-100 text-primary font-bold text-xs px-2.5 py-1 rounded mb-2.5 uppercase">Fane Audio UK • Model Bán Chạy</span>
+                <h1 class="text-[26px] font-extrabold text-slate-900 mb-2.5 leading-[1.3]">Củ Loa Sub Rời 18 Inch Fane Colossus Prime 18XS (1.200W AES)</h1>
+
+                <div class="flex items-center flex-wrap gap-4 text-[13px] text-muted pb-4 border-b border-line mb-[18px]">
+                    <span class="text-accent font-bold">★★★★★ 4.9 (18 đánh giá)</span>
+                    <span>|</span>
+                    <span>Mã SP: <strong>FANE-18XS</strong></span>
+                    <span>|</span>
+                    <span class="text-green-600 font-semibold">● Sẵn kho tại Quảng Trị & Toàn quốc</span>
+                </div>
+
+                <div class="bg-slate-50 border border-line rounded-lg px-5 py-4 mb-5 flex items-baseline gap-4">
+                    <span class="text-[28px] font-extrabold text-primary">8.650.000 đ</span>
+                    <span class="text-base text-muted line-through">9.800.000 đ</span>
+                    <span class="text-xs text-muted ml-auto">Giá sỉ đại lý & xưởng thùng loa: Liên hệ</span>
+                </div>
+
+                <!-- 4 Thông số nổi bật -->
+                <div class="grid grid-cols-2 gap-3 mb-[22px] max-[576px]:grid-cols-1">
+                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
+                        <span class="block text-xs text-muted">Công suất định mức / Program</span>
+                        <strong class="text-[15px] text-slate-900">1.200W AES / 2.400W</strong>
+                    </div>
+                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
+                        <span class="block text-xs text-muted">Đường kính Voice Coil</span>
+                        <strong class="text-[15px] text-slate-900">114 mm (4.5") Dây đồng chịu nhiệt</strong>
+                    </div>
+                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
+                        <span class="block text-xs text-muted">Độ nhạy (Sensitivity 1W/1m)</span>
+                        <strong class="text-[15px] text-slate-900">99 dB SPL</strong>
+                    </div>
+                    <div class="bg-slate-50 border-l-[3px] border-primary px-3.5 py-2.5 rounded-md">
+                        <span class="block text-xs text-muted">Kích thước / Trở kháng</span>
+                        <strong class="text-[15px] text-slate-900">18 Inch (5 Tấc) • 8 Ohm</strong>
+                    </div>
+                </div>
+
+                <!-- Số lượng & Nút hành động -->
+                <div class="flex gap-3.5 mb-[22px] flex-wrap">
+                    <div class="flex border border-line rounded-lg overflow-hidden h-12">
+                        <button type="button" class="w-10 bg-slate-100 border-0 text-lg font-bold cursor-pointer" onclick="updateQty(-1)">−</button>
+                        <input type="text" id="qtyInput" value="1" readonly class="w-[50px] text-center border-0 font-bold text-[15px]">
+                        <button type="button" class="w-10 bg-slate-100 border-0 text-lg font-bold cursor-pointer" onclick="updateQty(1)">+</button>
+                    </div>
+                    <button class="flex-1 min-w-[200px] h-12 bg-primary text-white border-0 rounded-lg font-bold text-[15px] cursor-pointer transition-colors duration-200 hover:bg-primary-hover" onclick="addToCart()">🛒 THÊM VÀO GIỎ HÀNG</button>
+                    <button class="h-12 px-5 bg-dark text-white border-0 rounded-lg font-semibold text-sm cursor-pointer" onclick="alert('Kỹ sư âm thanh VPA Sound (0903 706 996) sẽ liên hệ báo giá sỉ cho bạn ngay!')">📞 Báo Giá Đại Lý</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-[13px] bg-amber-50 border border-amber-200 p-3.5 rounded-lg max-[576px]:grid-cols-1">
+                    <div class="flex items-center gap-2 font-medium">✅ 100% Chính hãng nhập khẩu đủ CO/CQ</div>
+                    <div class="flex items-center gap-2 font-medium">🛡️ Bảo hành chính hãng 12 – 24 tháng</div>
+                    <div class="flex items-center gap-2 font-medium">🚚 Giao hàng hỏa tốc toàn quốc</div>
+                    <div class="flex items-center gap-2 font-medium">🎛️ Hỗ trợ tính thể tích thùng & cắt DSP</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 2. MÔ TẢ CHI TIẾT & BẢNG THÔNG SỐ KỸ THUẬT -->
+        <section class="grid grid-cols-[1.4fr_1fr] gap-7 mb-9 max-[992px]:grid-cols-1">
+            <!-- Mô tả chi tiết -->
+            <div class="bg-white rounded-vpa p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+                <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Đặc Điểm Kỹ Thuật Nổi Bật</h3>
+                <p class="mb-3 text-slate-700 text-[15px]"><strong>Fane Colossus Prime 18XS</strong> là dòng củ loa Subwoofer 18 inch (5 tấc) đầu bảng đến từ thương hiệu âm thanh huyền thoại Anh Quốc <strong>Fane Audio</strong>, được thiết kế chuyên biệt cho các hệ thống thùng Sub hơi sân khấu ngoài trời, hội trường lớn, bar/club và sự kiện lưu diễn cường độ cao.</p>
+
+                <h4 class="text-base font-bold mt-4 mb-2 text-slate-900">Thiết kế cơ khí & tản nhiệt tối ưu</h4>
+                <ul class="pl-[18px] list-disc text-slate-700 mb-3.5">
+                    <li class="mb-1.5"><strong>Màng loa sợi thủy tinh chống ẩm:</strong> Gia cường gân sóng giúp màng loa giữ nguyên độ cứng ở biên độ dao động lớn, hoạt động bền bỉ dưới thời tiết khắc nghiệt ngoài trời.</li>
+                    <li class="mb-1.5"><strong>Voice Coil 4.5 inch (114mm):</strong> Quấn dây đồng nguyên chất chịu nhiệt độ cao trên lõi sợi thủy tinh, hạn chế tối đa hiện tượng nén công suất (Power Compression) khi đánh liên tục nhiều giờ.</li>
+                    <li class="mb-1.5"><strong>Khung sườn nhôm đúc nguyên khối:</strong> Tích hợp các khe lưu thông khí làm mát trực tiếp cụm từ tính Ferrite cỡ lớn, giúp tăng tuổi thọ linh kiện.</li>
+                </ul>
+
+                <h4 class="text-base font-bold mt-4 mb-2 text-slate-900">Ứng dụng phối ghép khuyến nghị</h4>
+                <p class="mb-3 text-slate-700 text-[15px]">Phù hợp đóng thùng Sub đơn hoặc Sub kép mặt hầm (Horn-loaded) và thùng cộng hưởng (Bass Reflex). Kết hợp hoàn hảo với các dòng cục đẩy công suất Class TD / Class D có công suất từ <strong>1.500W – 2.200W/kênh ở 8 Ohm</strong>.</p>
+            </div>
+
+            <!-- Bảng Thông Số Kỹ Thuật -->
+            <div class="bg-white rounded-vpa p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+                <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Thông Số Kỹ Thuật</h3>
+                <table class="w-full border-collapse text-sm">
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Thương hiệu</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Fane Audio (Anh Quốc)</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Model</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Colossus Prime 18XS</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Đường kính danh định</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">18 Inch (457 mm / 5 Tấc)</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Công suất định mức (AES)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">1.200 W</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Công suất chương trình (Program)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">2.400 W</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Trở kháng danh định</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">8 Ohm</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Độ nhạy (1W / 1m)</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">99 dB</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Dải tần đáp ứng</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">32 Hz – 1.5 kHz</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Đường kính Voice Coil</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">114 mm (4.5 Inch)</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Vật liệu dây Coil / Khuôn</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Đồng chịu nhiệt / Sợi thủy tinh</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Loại nam châm</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Ferrite hiệu suất cao</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Chất liệu khung sườn</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">Nhôm đúc nguyên khối (Die-cast)</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Độ sâu lắp đặt</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">218 mm</td>
+                    </tr>
+                    <tr class="odd:bg-slate-50">
+                        <td class="py-[11px] px-3.5 border-b border-line text-muted w-[45%] font-medium">Trọng lượng tịnh</td>
+                        <td class="py-[11px] px-3.5 border-b border-line font-semibold text-slate-900">16.8 kg</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. BÌNH LUẬN & ĐÁNH GIÁ SẢN PHẨM -->
+        <section class="bg-white rounded-vpa p-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] mb-9">
+            <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Đánh Giá & Hỏi Đáp Kỹ Thuật (3)</h3>
+
+            <div class="flex items-center gap-8 bg-slate-50 p-5 rounded-lg mb-6 flex-wrap">
+                <div class="text-center pr-7 border-r border-line">
+                    <strong class="text-[42px] text-primary block leading-none">4.9/5</strong>
+                    <div class="text-accent text-lg my-1">★★★★★</div>
+                    <span class="text-[13px] text-muted">Dựa trên 18 đánh giá thực tế</span>
+                </div>
+                <div class="flex-1 text-sm text-slate-700">
+                    <p><strong>100% khách hàng là đơn vị làm sự kiện & xưởng đóng thùng loa hài lòng</strong> về độ uy lực dải trầm và độ bền khi đánh sự kiện ngoài trời.</p>
+                    <p class="mt-1.5 text-muted">Bạn cần tư vấn kích thước thùng hoặc điểm cắt Crossover cho củ loa này? Hãy để lại bình luận bên dưới, kỹ sư VPA Sound sẽ phản hồi ngay.</p>
+                </div>
+            </div>
+
+            <!-- Form gửi bình luận -->
+            <form class="bg-slate-50 p-5 rounded-lg border border-line mb-7" onsubmit="submitComment(event)">
+                <div class="grid grid-cols-3 gap-3.5 mb-3.5 max-[576px]:grid-cols-1">
+                    <input type="text" id="cmtName" placeholder="Họ và tên của bạn *" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm">
+                    <input type="tel" id="cmtPhone" placeholder="Số điện thoại (ẩn thông tin)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm">
+                    <select id="cmtRating" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm">
+                        <option value="★★★★★">★★★★★ (5 sao - Tuyệt vời)</option>
+                        <option value="★★★★☆">★★★★☆ (4 sao - Rất tốt)</option>
+                        <option value="★★★☆☆">★★★☆☆ (3 sao - Bình thường)</option>
+                    </select>
+                </div>
+                <textarea id="cmtContent" placeholder="Nhập đánh giá thực tế hoặc câu hỏi kỹ thuật về sản phẩm..." required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm resize-y min-h-[90px] mb-3"></textarea>
+                <button type="submit" class="bg-dark text-white border-0 px-6 py-[11px] rounded-md font-semibold cursor-pointer hover:bg-primary">Gửi Đánh Giá / Câu Hỏi</button>
+            </form>
+
+            <!-- Danh sách bình luận -->
+            <div class="flex flex-col gap-[18px]" id="commentList">
+                <div class="border-b border-line pb-[18px]">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 bg-dark text-white rounded-full flex items-center justify-center font-bold text-sm">TH</div>
+                            <div>
+                                <strong>Anh Tuấn Hoàng (Âm thanh Sự kiện Huế)</strong>
+                                <span class="bg-green-100 text-green-700 text-[11px] px-2 py-0.5 rounded font-semibold">✓ Đã mua tại VPA Sound</span>
+                            </div>
+                        </div>
+                        <span class="text-accent font-bold">★★★★★</span>
+                    </div>
+                    <div class="text-sm text-slate-700 pl-[46px]">
+                        Đã lấy 4 cặp Fane 18XS tại kho Quảng Trị về đóng thùng Sub kép. Tiếng bass xuống sâu, lực đánh rất gọn chứ không bị ù đuôi. Đánh show ngoài trời 5 tiếng liên tục từ chỉ hơi ấm nhẹ.
+                    </div>
+                    <div class="mt-2.5 ml-[46px] bg-slate-100 px-4 py-3 rounded-md border-l-[3px] border-primary text-[13px]">
+                        <strong>🎛️ Kỹ Thuật VPA Sound:</strong> Cảm ơn anh Tuấn đã tin tưởng! Khi dùng cho thùng Sub kép, anh nhớ đặt điểm cắt Low-pass khoảng 85Hz - 95Hz (LR24) trên vang số/crossover để đạt hiệu suất tối ưu nhất nhé.
+                    </div>
+                </div>
+
+                <div class="border-b border-line pb-[18px]">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">MP</div>
+                            <div>
+                                <strong>Minh Phương Audio</strong>
+                                <span class="text-xs text-muted"> • 2 ngày trước</span>
+                            </div>
+                        </div>
+                        <span class="text-accent font-bold">★★★★★</span>
+                    </div>
+                    <div class="text-sm text-slate-700 pl-[46px]">
+                        Shop cho hỏi củ loa này ghép với cục đẩy 2 kênh công suất 1600W/kênh ở 8 Ohm có khai thác hết lực không ạ? Mình lấy số lượng 6 cái cho hội trường có chiết khấu không?
+                    </div>
+                    <div class="mt-2.5 ml-[46px] bg-slate-100 px-4 py-3 rounded-md border-l-[3px] border-primary text-[13px]">
+                        <strong>🎛️ Kỹ Thuật VPA Sound:</strong> Chào anh Phương, mức công suất 1600W/kênh ở 8 Ohm cực kỳ lý tưởng để kiểm soát tốt màng loa 1.200W AES này. Với đơn hàng 6 củ loa, VPA Sound có chính sách chiết khấu đại lý rất tốt kèm đầy đủ CO/CQ. Kỹ thuật viên sẽ liên hệ anh qua Zalo ngay ạ!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SẢN PHẨM LIÊN QUAN -->
+        <section class="mb-[50px]">
+            <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Sản Phẩm Liên Quan Cùng Phân Khúc</h3>
+            <div class="grid grid-cols-4 gap-5 max-[992px]:grid-cols-2 max-[576px]:grid-cols-1">
+                <!-- SP 1 -->
+                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
+                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">P.AUDIO</span>
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="P.Audio SD-18ELN" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Sub Rời P.AUDIO SD-18ELN</h4>
+                        <p class="text-xs text-muted mb-3">18 Inch • 1.200W AES • Coil 114mm • 98 dB</p>
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
+                            <span class="font-extrabold text-primary text-[15px]">7.950.000 đ</span>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SP 2 -->
+                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
+                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">FAITAL PRO</span>
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="FaitalPRO 18XL1800" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Sub Italy FaitalPRO 18XL1800</h4>
+                        <p class="text-xs text-muted mb-3">18 Inch • 1.600W AES • Coil 100mm • 97 dB</p>
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
+                            <span class="font-extrabold text-primary text-[15px]">11.400.000 đ</span>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SP 3 -->
+                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
+                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">CELESTION</span>
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Celestion FTR18-4080FD" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Sub UK Celestion FTR18-4080FD</h4>
+                        <p class="text-xs text-muted mb-3">18 Inch • 1.000W AES • Coil 100mm • 97 dB</p>
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
+                            <span class="font-extrabold text-primary text-[15px]">8.200.000 đ</span>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SP 4 -->
+                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
+                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
+                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">P.AUDIO</span>
+                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="P.Audio C18-650EL" class="max-w-full max-h-full object-contain">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Subwoofer P.AUDIO C18-650EL</h4>
+                        <p class="text-xs text-muted mb-3">18 Inch • 1.200W AES • Trầm sâu uy lực • 98 dB</p>
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
+                            <span class="font-extrabold text-primary text-[15px]">6.850.000 đ</span>
+                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white">Chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
     
     <!-- SCRIPT XỬ LÝ SỰ KIỆN GỬI KAFKA -->
     <script th:inline="javascript">
@@ -39,13 +356,66 @@
         document.addEventListener('DOMContentLoaded', function() {
             sendTrackingEvent('PRODUCT_VIEW');
         });
+    </script>
+    
+    <!-- JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        // 1. Đổi ảnh thumbnail (trạng thái active = viền primary, còn lại = viền line)
+        function changeImg(el, src) {
+            document.getElementById('mainProductImg').src = src;
+            document.querySelectorAll('.thumb-item').forEach(item => {
+                item.classList.remove('border-primary');
+                item.classList.add('border-line');
+            });
+            el.classList.remove('border-line');
+            el.classList.add('border-primary');
+        }
 
-        // KỊCH BẢN 2: Chạy khi người dùng click vào vùng đánh giá (REVIEW_VIEW)
-        //const reviewSection = document.getElementById('review-section');
-        //reviewSection.addEventListener('click', function() {
-        //    sendTrackingEvent('REVIEW_VIEW');
-        //    reviewSection.classList.add('border-green-500', 'bg-green-50/10');
-        //});
+        // 2. Tăng giảm số lượng
+        function updateQty(delta) {
+            const input = document.getElementById('qtyInput');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        // 3. Thêm vào giỏ hàng
+        let cartTotal = 0;
+        function addToCart() {
+            const qty = parseInt(document.getElementById('qtyInput').value);
+            cartTotal += qty;
+            document.getElementById('cartCount').innerText = cartTotal;
+            alert(`Đã thêm ${qty} x Củ Loa Fane Colossus Prime 18XS vào giỏ hàng!`);
+        }
+
+        // 4. Gửi bình luận trực tiếp
+        function submitComment(e) {
+            e.preventDefault();
+            const name = document.getElementById('cmtName').value.trim();
+            const rating = document.getElementById('cmtRating').value;
+            const content = document.getElementById('cmtContent').value.trim();
+            const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+
+            const list = document.getElementById('commentList');
+            const newItem = document.createElement('div');
+            newItem.className = 'border-b border-line pb-[18px]';
+            newItem.innerHTML = `
+                <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 bg-sky-600 text-white rounded-full flex items-center justify-center font-bold text-sm">${initials}</div>
+                        <div>
+                            <strong>${name}</strong>
+                            <span class="text-xs text-muted"> • Vừa xong</span>
+                        </div>
+                    </div>
+                    <span class="text-accent font-bold">${rating}</span>
+                </div>
+                <div class="text-sm text-slate-700 pl-[46px]">${content}</div>
+            `;
+            list.prepend(newItem);
+            e.target.reset();
+        }
     </script>
 </body>
 </html>
+    
