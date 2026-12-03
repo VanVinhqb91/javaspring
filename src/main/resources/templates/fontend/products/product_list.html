@@ -60,7 +60,7 @@
                                                 th:value="${cate.id}"
                                                 th:checked="${selectedCategoryIds != null and #lists.contains(selectedCategoryIds, cate.id.intValue())}"
                                                 onchange="applyFilters()"
-                                                class="filter-checkbox rounded text-brand-red focus:ring-brand-red"/>
+                                                class="filter-checkbox accent-black text-brand-red focus:ring-brand-red"/>
                                             <span th:text="${cate.name}">Loa Thùng & Line Array</span>
                                         </span>
                                     </label>
@@ -82,7 +82,7 @@
                                                th:value="${brandIdStr}"
                                                th:checked="${isChecked}"
                                                onchange="applyFilters()"
-                                               class="text-brand-red focus:ring-brand-red">
+                                               class="text-brand-red accent-black focus:ring-brand-red">
                                         
                                         <span class="font-medium truncate" th:text="${brand.name}">Fane Audio</span>
                                     </label>
@@ -245,7 +245,7 @@
                             <!-- Thông tin sản phẩm -->
                             <div class="p-3.5 flex flex-col flex-1">
                                 <div class="flex items-center justify-between gap-1">
-                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider" th:text="${product.brandName}">FANE AUDIO</span>
+                                    <span class="text-[11px] text-slate-500 font-bold uppercase tracking-wider" th:text="${product.brand?.name}">FANE AUDIO</span>
                                     <span class="text-[11px] text-emerald-600 font-medium">● Sẵn kho</span>
                                 </div>
                                 <h3

@@ -11,6 +11,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.PrePersist;
@@ -20,6 +22,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "catalog_products")
@@ -58,10 +61,7 @@ public class ProductEntity {
 	private Integer price;
 	
 	@Column(name = "brand_id")
-	private String brandId;
-	
-	@Column(name = "brand_name")
-	private String brandName;
+	private Integer brandId;
 	
 	@Column(name = "url_video")
 	private String urlVideo;
@@ -104,6 +104,11 @@ public class ProductEntity {
 	@org.hibernate.annotations.BatchSize(size = 20)
 	@OrderBy("id ASC")
 	private List<ProductAttributeValueEntity> attributeValues = new ArrayList<>();
+	
+	@JsonIgnore
+	@ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "brand_id", nullable = true, insertable = false, updatable = false)
+    private BrandEntity brand;
 	
 	@Transient
 	@com.fasterxml.jackson.annotation.JsonIgnore

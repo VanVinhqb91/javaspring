@@ -11,7 +11,7 @@ import lombok.NonNull;
 
 @SpringBootApplication(scanBasePackages = "vpasound.com")
 @EnableKafka
-@EnableCaching
+//@EnableCaching
 public class VpasoundApplication {
 	public static void main(@NonNull String[] args) {
 		TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));

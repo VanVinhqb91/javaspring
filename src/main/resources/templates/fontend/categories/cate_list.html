@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org" xmlns:layout="http://ultraq.net.nz" layout:decorate="~{fontend/layout}">
+
+<head>
+    <title>Trang Danh Muc Category</title>
+    <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
+</head>
+
+<body>
+    <div layout:fragment="content" class="mb-[80px]">
+        <!-- THANH DANH MỤC PHONG CÁCH TỦ MÁY PRO AUDIO RACKMOUNT 19-INCH -->
+        <div class="relative bg-[#111317] text-white mb-7 border-y-2 border-slate-800 shadow-2xl flex items-stretch select-none">
+            <div class="max-w-7xl mx-auto px-4 flex-1 p-3.5">
+                <!-- BREADCRUMB (LCD STYLE) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-2 mb-0 border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-[#071912] py-1.5 shadow-inner flex items-center gap-2.5 flex-wrap">
+                            <!-- Chấm đèn LED đỏ lõi phát sáng -->
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                            <nav class="font-mono text-xs font-bold tracking-widest flex items-center gap-1.5 flex-wrap">
+                                <a th:href="@{/}" class="hover:text-emerald-300 transition">
+                                    Trang Chủ
+                                </a>
+                                <span class="">/</span>
+                                <a th:href="@{/danh-muc}" class="hover:text-emerald-300 transition">Danh Mục</a>
+                                <th:block th:if="${currentCategory == null}">
+                                    <span>/</span>
+                                    <span class="text-white">Tất Cả Danh Mục</span>
+                                </th:block>
+                                <th:block th:if="${currentCategory != null}">
+                                    <!-- Nếu có danh mục cha thì hiện thêm tên danh mục cha -->
+                                    <th:block th:if="${currentCategory.parent != null}">
+                                        <span class="text-emerald-700">/</span>
+                                        <a th:href="@{|/danh-muc/${currentCategory.parent.slug}-sid${currentCategory.parent.id}.html|}"
+                                           th:text="${currentCategory.parent.name}"
+                                           class="hover:text-emerald-300 transition">
+                                            Củ Loa Rời
+                                        </a>
+                                    </th:block>
+                                    <span>/</span>
+                                    <span class="text-white" th:text="${currentCategory.name}">Củ Loa Rời</span>
+                                </th:block>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BÀN PHÍM CƠ HỌC CHỌN DANH MỤC (TACTILE HARDWARE SWITCHES) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                    
+                    <!-- Khối CATE-ALL: Tự động Active sáng đèn đỏ khi currentCategory == null (trang /danh-muc) -->
+                    <div th:classappend="${currentCategory == null} 
+                              ? 'bg-[#261719] border-t-red-500/50 border-x-red-900/60 border-b-brand-red shadow-[0_4px_20px_rgba(220,38,38,0.25)]' 
+                              : 'bg-[#1e2229] hover:bg-[#252a33] border-t-slate-600/40 border-x-slate-800 border-b-black'"
+                         class="group relative flex flex-col justify-between border-t border-x border-b-[3px] p-3.5 transition-all">
+                        
+                        <div>
+                            <!-- Header kênh + Đèn LED -->
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span th:classappend="${currentCategory == null} ? 'text-brand-red bg-black/60 border-red-900/60' : 'text-slate-400 bg-black/40 border-slate-800'"
+                                      class="font-mono text-[10px] font-bold px-1.5 py-0.5 border">
+                                    CATE-ALL
+                                </span>
+                                
+                                <!-- Đèn LED trạng thái -->
+                                <span th:classappend="${currentCategory == null} ? 'w-3 bg-brand-red shadow-[0_0_8px_#dc2626]' : 'w-2.5 bg-slate-700 group-hover:bg-brand-red group-hover:shadow-[0_0_6px_#dc2626]'"
+                                      class="h-1.5 transition"></span>
+                            </div>
+                            
+                            <!-- Link click vào TẤT CẢ DANH MỤC -->
+                            <a th:href="@{/danh-muc}" 
+                               th:classappend="${currentCategory == null} ? 'font-extrabold text-white' : 'font-bold text-slate-200 hover:text-brand-red'"
+                               class="block text-xs sm:text-[13px] mb-2 transition">
+                                Tất Cả Danh Mục
+                            </a>
+                        </div>
+                        
+                        <!-- Nút con bên dưới -->
+                        <div class="flex flex-wrap gap-1.5 pt-2 border-white/10">
+                            <a th:href="@{/san-pham}" 
+                               class="text-[11px] px-2 py-0.5 border transition leading-snug bg-black/40 text-slate-300 border-slate-700/80 hover:border-brand-red hover:text-white">
+                                Toàn Bộ Sản Phẩm
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Lặp qua tất cả danh mục cha (allCategories) -->
+                    <th:block th:each="cate, stat : ${allCategories}">
+                        <!-- Active thẻ Cha khi: đang xem chính nó HOẶC đang xem một danh mục Con của nó -->
+                        <div th:with="isParentActive=${currentCategory != null and (currentCategory.id == cate.id or (currentCategory.parent != null and currentCategory.parent.id == cate.id))}"
+                             th:classappend="${isParentActive} 
+                                  ? 'bg-[#261719] border-t-red-500/50 border-x-red-900/60 border-b-brand-red shadow-[0_4px_20px_rgba(220,38,38,0.25)]' 
+                                  : 'bg-[#1e2229] hover:bg-[#252a33] border-t-slate-600/40 border-x-slate-800 border-b-black'"
+                             class="group relative flex flex-col justify-between border-t border-x border-b-[3px] p-3.5 transition-all">
+                            
+                            <div>
+                                <!-- Header kênh + Đèn LED -->
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span th:text="${'CATE-' + (stat.count < 10 ? '0' + stat.count : stat.count)}"
+                                          th:classappend="${isParentActive} ? 'text-brand-red bg-black/60 border-red-900/60' : 'text-slate-400 bg-black/40 border-slate-800'"
+                                          class="font-mono text-[10px] font-bold px-1.5 py-0.5 border">
+                                        CATE-01
+                                    </span>
+                                    
+                                    <!-- Đèn LED trạng thái của Cha -->
+                                    <span th:classappend="${isParentActive} ? 'w-3 bg-brand-red shadow-[0_0_8px_#dc2626]' : 'w-2.5 bg-slate-700 group-hover:bg-brand-red group-hover:shadow-[0_0_6px_#dc2626]'"
+                                          class="h-1.5 transition"></span>
+                                </div>
+                                
+                                <!-- Link click vào DANH MỤC CHA -->
+                                <a th:href="@{|/danh-muc/${cate.slug}-sid${cate.id}.html|}"
+                                   th:text="${cate.name}"
+                                   th:classappend="${isParentActive} ? 'font-extrabold text-white' : 'font-bold text-slate-200 hover:text-brand-red'"
+                                   class="block text-xs sm:text-[13px] mb-2 transition">
+                                    Cục Đẩy Công Suất
+                                </a>
+                            </div>
+                            
+                            <!-- Danh sách DANH MỤC CON có thể click trực tiếp -->
+                            <div th:if="${cate.children != null and !cate.children.isEmpty()}" 
+                                 class="flex flex-wrap gap-1.5 pt-2 border-white/10">
+                                
+                                <th:block th:each="sub : ${cate.children}">
+                                    <a th:if="${sub.status != null and sub.status == 1}"
+                                       th:with="isSubActive=${currentCategory != null and currentCategory.id == sub.id}"
+                                       th:href="@{|/danh-muc/${sub.slug}-sid${sub.id}.html|}"
+                                       th:text="${sub.name}"
+                                       th:classappend="${isSubActive} 
+                                            ? 'bg-brand-red text-white border-brand-red font-bold shadow-[0_0_8px_rgba(220,38,38,0.6)]' 
+                                            : 'bg-black/40 text-slate-300 border-slate-700/80 hover:border-brand-red hover:text-white'"
+                                       class="text-[11px] px-2 py-0.5 border transition leading-snug">
+                                        Cục Đẩy 2 Kênh
+                                    </a>
+                                </th:block>
+
+                            </div>
+
+                            <!-- Dòng chữ mặc định nếu danh mục cha chưa có danh mục con -->
+                            <span th:if="${cate.children == null or cate.children.isEmpty()}"
+                                  th:classappend="${isParentActive} ? 'text-red-300/90' : 'text-slate-500'"
+                                  class="block text-[11px] mt-1">
+                                Thiết bị chính hãng
+                            </span>
+                        </div>
+                    </th:block>
+
+                </div>
+
+            </div>
+        </div>
+                
+        <!-- THANH CÔNG CỤ SẮP XẾP & ĐẾM SỐ LƯỢNG -->
+        <section class="bg-zinc-50/60">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="bg-white border border-slate-200 p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                    <p class="text-sm text-slate-600">
+                        Hiển thị <strong class="text-slate-900" th:text="${productPage.numberOfElements}">8</strong>
+                        trên <strong class="text-slate-900" th:text="${productPage.totalElements}">124</strong> thiết bị
+                    </p>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label for="sortSelect" class="text-slate-500 hidden sm:inline">Sắp xếp:</label>
+                        <select id="sortSelect" onchange="applySort(this.value)"
+                                class="border border-slate-200 px-3 py-1.5 text-sm text-slate-800 bg-white focus:outline-none focus:border-brand-red">
+                            <option value="newest" th:selected="${currentSort == 'newest'}">Mới nhất</option>
+                            <option value="bestseller" th:selected="${currentSort == 'bestseller'}">Bán chạy nhất</option>
+                            <option value="price_asc" th:selected="${currentSort == 'price_asc'}">Giá: Thấp đến Cao</option>
+                            <option value="price_desc" th:selected="${currentSort == 'price_desc'}">Giá: Cao đến Thấp</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DANH SÁCH SẢN PHẨM (LƯỚI 5 CỘT) -->
+        <section class="bg-zinc-50/60">
+            <!-- Thông báo nếu danh mục chưa có sản phẩm -->
+            <div th:if="${products == null or products.isEmpty()}" class="max-w-7xl mx-auto px-4">
+                <div class="bg-white border border-slate-200 p-12 text-center shadow-sm">
+                    <p class="text-slate-500 text-base">Danh mục này hiện chưa có thiết bị nào.</p>
+                </div>
+            </div>
+
+            <!-- Lưới sản phẩm -->
+            <div th:if="${products != null and !products.isEmpty()}"
+                 class="max-w-7xl mx-auto px-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                
+                <article th:each="product : ${products}"
+                         class="bg-white border border-slate-200 hover:border-brand-red hover:shadow-md transition flex flex-col justify-between group">
+                    <div>
+                        <!-- Ảnh sản phẩm -->
+                        <div class="relative p-3 border-b border-slate-100 bg-white">
+                            <a th:href="@{|/san-pham/${product.slug}-sid${product.id}.html|}" 
+                               class="block aspect-square overflow-hidden flex items-center justify-center bg-slate-50">
+                                <img th:src="${product.urlImage != null and !#strings.isEmpty(product.urlImage) ? product.urlImage : '/images/no-image.png'}"
+                                     th:alt="${product.name}"
+                                     class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            </a>
+                        </div>
+
+                        <!-- Thương hiệu, Tên & Thông số EAV -->
+                        <div class="p-3.5">
+                            <span th:if="${product.brand?.name != null and !#strings.isEmpty(product.brand?.name)}"
+                                  th:text="${product.brand?.name}"
+                                  class="inline-block bg-slate-900 text-white text-[10px] font-bold uppercase px-2 py-0.5 tracking-wider mb-2">
+                                FANE AUDIO
+                            </span>
+                            
+                            <h2 class="text-sm font-bold text-slate-900 line-clamp-2 group-hover:text-brand-red transition min-h-[40px]">
+                                <a th:href="@{|/san-pham/${product.slug}-sid${product.id}.html|}" th:text="${product.name}">
+                                    Củ Loa Sub Rời 18 Inch Fane Colossus Prime 18XS
+                                </a>
+                            </h2>
+
+                            <!-- Lấy tối đa 1 thông số nổi bật đầu tiên từ EAV Attributes -->
+                            <div th:if="${!#strings.isEmpty(product.getAttrValueByOrder(10))}" 
+                                 class="mt-2 flex flex-wrap gap-1">
+                                <span class="bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5"
+                                      th:text="${product.getAttrValueByOrder(10)}">
+                                    1.200W AES / 2.400W
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Giá bán & Nút Giỏ Hàng -->
+                    <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[12px] text-slate-500 block">Giá bán</span>
+                            <span th:if="${product.price != null and product.price > 0}"
+                                  th:text="${#numbers.formatInteger(product.price, 1, 'POINT') + ' đ'}"
+                                  class="block text-sm font-extrabold text-brand-red">
+                                8.650.000 đ
+                            </span>
+                            <span th:if="${product.price == null or product.price == 0}"
+                                  class="block text-sm font-extrabold text-brand-red">
+                                Liên hệ
+                            </span>
+                        </div>
+                        
+                        <button type="button"
+                                th:data-id="${product.id}"
+                                class="btn-add-cart bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                            Giỏ Hàng
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- PHÂN TRANG (PAGINATION) -->
+        <section th:if="${productPage != null and productPage.totalPages > 1}" class="bg-zinc-50/60">
+            <div class="max-w-7xl mx-auto px-4 mt-8 flex items-center justify-center gap-1.5 flex-wrap">
+                
+                <!-- Nút TRƯỚC -->
+                <a th:if="${productPage.hasPrevious()}"
+                   th:href="@{''(page=${productPage.number - 1}, sort=${currentSort})}"
+                   class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                    ❮ Trước
+                </a>
+                <span th:unless="${productPage.hasPrevious()}"
+                      class="px-3 py-2 bg-slate-50 border border-slate-200 text-sm font-medium text-slate-400 cursor-not-allowed select-none">
+                    ❮ Trước
+                </span>
+
+                <!-- Danh sách số trang rút gọn có dấu ... -->
+                <th:block th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}">
+                    <a th:if="${i == 0 or i == productPage.totalPages - 1 or (i >= productPage.number - 2 and i <= productPage.number + 2)}"
+                       th:href="@{''(page=${i}, sort=${currentSort})}"
+                       th:text="${i + 1}"
+                       th:classappend="${i == productPage.number} 
+                            ? 'bg-brand-red text-white border-brand-red pointer-events-none' 
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-brand-dark hover:text-white'"
+                       class="px-3.5 py-2 border text-sm font-bold transition">
+                        1
+                    </a>
+
+                    <span th:if="${(i == 1 and productPage.number > 3) or (i == productPage.totalPages - 2 and productPage.number < productPage.totalPages - 4)}"
+                          class="px-2 py-2 text-slate-400 text-sm font-bold select-none">
+                        ...
+                    </span>
+                </th:block>
+
+                <!-- Nút SAU -->
+                <a th:if="${productPage.hasNext()}"
+                   th:href="@{''(page=${productPage.number + 1}, sort=${currentSort})}"
+                   class="px-3 py-2 bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-brand-dark hover:text-white transition">
+                    Sau ❯
+                </a>
+                <span th:unless="${productPage.hasNext()}"
+                      class="px-3 py-2 bg-slate-50 border border-slate-200 text-sm font-medium text-slate-400 cursor-not-allowed select-none">
+                    Sau ❯
+                </span>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

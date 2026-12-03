@@ -39,4 +39,7 @@ public class BrandEntity {
 
     @Column(name = "status", nullable = false)
     private Integer status;
+    
+    @Column(name = "order_by", nullable = false)
+    private Integer orderBy;
 }

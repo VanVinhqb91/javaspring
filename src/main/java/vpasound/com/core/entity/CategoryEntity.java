@@ -15,6 +15,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -57,4 +58,19 @@ public class CategoryEntity {
 	
 	@Column(name = "meta_keywords")
 	private String metaKeywords;
+	
+	@Transient
+	@com.fasterxml.jackson.annotation.JsonIgnore
+	public String getChildrenNamesSummary() {
+	    if (this.children == null || this.children.isEmpty()) {
+	        return "Thiết bị chính hãng"; // Câu mặc định nếu danh mục cha chưa có danh mục con
+	    }
+	    
+	    String summary = this.children.stream()
+	            .filter(child -> child.getStatus() != null && child.getStatus() == 1)
+	            .map(CategoryEntity::getName)
+	            .collect(java.util.stream.Collectors.joining(" • "));
+	            
+	    return summary.isEmpty() ? "Thiết bị chính hãng" : summary;
+	}
 }

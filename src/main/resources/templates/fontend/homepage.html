@@ -413,8 +413,8 @@
                                   th:text="${#numbers.formatInteger(iterStat.count, 2)}">01</span>
                         </div>
                         <div class="p-3.5 flex flex-col flex-1">
-                            <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">[[${bestProduct.brandName}]]</span>
-                            <a th:href="@{|/san-pham/${bestProduct.slug}-sid${bestProduct.id}.html|}" class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">[[${bestProduct.name}]]</a>
+                            <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">[[${bestProduct.brand?.name}]]</span>
+                            <a th:href="@{|/san-pham/${bestProduct.slug}-sid${bestProduct.id}.html|}" class="text-sm mt-1 line-clamp-2">[[${bestProduct.name}]]</a>
                             <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-100 gap-2">
                                 <div>
                                     <span class="text-[13px] block">Giá bán: </span>
