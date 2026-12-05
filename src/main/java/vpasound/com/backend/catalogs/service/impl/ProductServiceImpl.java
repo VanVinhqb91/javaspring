@@ -114,6 +114,7 @@ public class ProductServiceImpl implements ProductService{
 		productUpdate.setSku(product.getSku());
 		productUpdate.setCategoryId(product.getCategoryId());
 		productUpdate.setPrice(product.getPrice());
+		productUpdate.setOriginalPrice(product.getOriginalPrice());
 		productUpdate.setQty(product.getQty());
 		productUpdate.setQtySold(product.getQtySold());
 		productUpdate.setStatus(product.getStatus());

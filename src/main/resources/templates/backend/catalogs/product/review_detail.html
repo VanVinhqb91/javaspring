@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col pb-0 pr-0">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-[75px] flex-1 bg-[#f5f5f5] overflow-x-auto">
+            <div class="p-6">
+                <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+                
+                <!-- Tiêu đề trang -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-light text-slate-800">
+                            <b>Catalogs / Product Reviews / Detail</b>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- THANH TIÊU ĐỀ & NÚT ĐIỀU KHIỂN NHANH -->
+                <div class="bg-white border border-slate-300 p-4 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <a th:href="@{${urlSecretKey.url('/backend/catalogs/reviews')}}"
+                           class="w-9 h-9 bg-[#f5f5f5] hover:bg-slate-200 text-slate-700 border border-slate-300 flex items-center justify-center transition"
+                           title="Quay lại danh sách">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </a>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-lg font-bold text-slate-900">
+                                    Chi Tiết Đánh Giá & Hỏi Đáp #[[${review.id}]]
+                                </h1>
+                                <span th:if="${review.status == 1}"
+                                      class="px-2 py-0.5 text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 rounded">
+                                    Đang hiển thị
+                                </span>
+                                <span th:if="${review.status != 1}"
+                                      class="px-2 py-0.5 text-[10px] font-bold uppercase bg-red-100 text-red-800 rounded">
+                                    Đang ẩn
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Gửi lúc: <span class="font-mono" th:text="${review.createdAt != null ? #temporals.format(review.createdAt, 'dd/MM/yyyy HH:mm:ss') : ''}"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Cụm nút thao tác trạng thái -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <!-- Bật / Tắt xác minh đã mua hàng -->
+                        <form th:action="@{${urlSecretKey.url('/backend/catalogs/reviews/toggle-verified/' + review.id)}}" method="post">
+                            <button type="submit"
+                                    th:classappend="${review.isVerifiedBuyer} ? 'bg-[#f5f5f5] text-black border-slate-200' : 'bg-[#f5f5f5] text-slate-700 border-slate-300'"
+                                    class="font-semibold px-3.5 py-2 border hover:bg-slate-200 shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>[[${review.isVerifiedBuyer ? 'Đã Xác Minh Mua Hàng' : 'Xác Minh Đã Mua'}]]</span>
+                            </button>
+                        </form>
+
+                        <!-- Ẩn / Hiện bình luận -->
+                        <form th:action="@{${urlSecretKey.url('/backend/catalogs/reviews/toggle-status/' + review.id)}}" method="post">
+                            <button type="submit"
+                                    th:classappend="${review.status == 1} ? 'bg-[#f5f5f5] hover:bg-slate-200 text-black' : 'bg-[#f5f5f5]'"
+                                    class="border-slate-200 border font-semibold px-3.5 py-2 shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid" th:classappend="${review.status == 1} ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                <span>[[${review.status == 1 ? 'Ẩn Bình Luận' : 'Duyệt Hiển Thị'}]]</span>
+                            </button>
+                        </form>
+
+                        <!-- Xóa toàn bộ -->
+                        <form th:action="@{${urlSecretKey.url('/backend/catalogs/reviews/delete/' + review.id)}}" method="post"
+                              onsubmit="return confirm('Xóa bình luận này sẽ xóa luôn toàn bộ phản hồi bên dưới. Bạn chắc chắn chứ?');">
+                            <button type="submit"
+                                    class="bg-red-600 hover:bg-red-700 text-white font-semibold px-3.5 py-2 shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>Xóa</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Thông báo -->
+                <div class="mb-5 p-3.5 bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-semibold flex items-center gap-2"
+                     th:if="${successMessage}">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>[[${successMessage}]]</span>
+                </div>
+
+                <!-- LƯỚI NỘI DUNG 2 CỘT -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- CỘT TRÁI (4 CỘT): THÔNG TIN SẢN PHẨM & KHÁCH HÀNG -->
+                    <div class="lg:col-span-4 space-y-5">
+                        
+                        <!-- Card 1: Thiết bị đang được hỏi -->
+                        <div class="bg-white border border-slate-300 shadow-sm overflow-hidden">
+                            <div class="bg-[#f5f5f5] text-black px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                                Thiết Bị Được Đánh Giá
+                            </div>
+                            <div class="p-4" th:if="${review.product != null}">
+                                <div class="flex gap-3.5 items-center mb-3">
+                                    <img th:src="${review.product.urlImage != null ? review.product.urlImage : '/images/no-image.png'}"
+                                         onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                         class="w-16 h-16 object-contain border border-slate-200 p-1 bg-white shrink-0" alt="Product">
+                                    <div class="min-w-0">
+                                        <span class="inline-block font-mono text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 mb-1"
+                                              th:text="${'SKU: ' + (review.product.sku ?: 'N/A')}">
+                                        </span>
+                                        <a th:href="@{|/san-pham/${review.product.slug}-sid${review.product.id}.html|}"
+                                           target="_blank"
+                                           class="block text-xs font-bold text-slate-900 hover:text-[#eb5202] line-clamp-2">
+                                            [[${review.product.name}]]
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                    <span class="text-slate-500">Giá bán hiện tại:</span>
+                                    <strong class="text-red-600 text-sm"
+                                            th:text="${review.product.price != null and review.product.price > 0 ? #numbers.formatInteger(review.product.price, 1, 'POINT') + ' đ' : 'Liên hệ'}">
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="p-4 text-xs text-slate-500" th:unless="${review.product != null}">
+                                Sản phẩm ID: #[[${review.productId}]]
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Hồ sơ người gửi -->
+                        <div class="bg-white border border-slate-300 shadow-sm overflow-hidden">
+                            <div class="bg-[#f5f5f5] text-black px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+                                Thông Tin Khách Hàng
+                            </div>
+                            <div class="p-4 divide-y divide-slate-100 text-xs">
+                                <div class="py-2.5 flex justify-between items-center">
+                                    <span class="text-slate-500">Họ và tên:</span>
+                                    <strong class="text-slate-900 text-sm">[[${review.customerName}]]</strong>
+                                </div>
+                                <div class="py-2.5 flex justify-between items-center">
+                                    <span class="text-slate-500">Số điện thoại:</span>
+                                    <span class="font-mono font-bold text-slate-800"
+                                          th:text="${review.customerPhone != null and !#strings.isEmpty(review.customerPhone) ? review.customerPhone : 'Không cung cấp'}">
+                                    </span>
+                                </div>
+                                <div class="py-2.5 flex justify-between items-center">
+                                    <span class="text-slate-500">Mức độ hài lòng:</span>
+                                    <span class="text-amber-500 font-bold text-sm">
+                                        [[${#strings.repeat('★', review.rating ?: 5) + #strings.repeat('☆', 5 - (review.rating ?: 5))}]]
+                                    </span>
+                                </div>
+                                <div class="py-2.5 flex justify-between items-center">
+                                    <span class="text-slate-500">Xác minh đơn hàng:</span>
+                                    <span th:if="${review.isVerifiedBuyer}" class="text-emerald-700 font-bold">✓ Đã mua tại VPA Sound</span>
+                                    <span th:unless="${review.isVerifiedBuyer}" class="text-slate-400">Khách vãng lai</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- CỘT PHẢI (8 CỘT): LUỒNG HỘI THOẠI & KHUNG PHẢN HỒI KỸ THUẬT -->
+                    <div class="lg:col-span-8 bg-white border border-slate-300 shadow-sm flex flex-col">
+                        <div class="bg-[#f5f5f5] text-black px-4 py-2.5 text-xs font-bold uppercase tracking-wider justify-between">
+                            <span>Luồng Thảo Luận & Tư Vấn Kỹ Thuật</span>
+                            <span class="font-mono text-[11px] text-black">
+                                ( [[${(review.replies != null ? review.replies.size() : 0) + 1}]] tin nhắn )
+                            </span>
+                        </div>
+
+                        <!-- Khu vực hiển thị hội thoại -->
+                        <div class="p-5 space-y-5 bg-slate-50/60 border-b border-slate-200">
+                            
+                            <!-- Tin nhắn 1: Câu hỏi / Đánh giá gốc của khách hàng -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-[#eb5202] text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                                    [[${review.avatarInitials}]]
+                                </div>
+                                <div class="flex-1 bg-white border border-slate-200 p-4 shadow-sm">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-100">
+                                        <div class="flex items-center gap-2">
+                                            <strong class="text-sm text-slate-900">[[${review.customerName}]]</strong>
+                                            <span th:if="${review.isVerifiedBuyer}"
+                                                  class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded">
+                                                ✓ Đã mua tại VPA Sound
+                                            </span>
+                                        </div>
+                                        <span class="text-amber-500 font-bold text-xs">
+                                            [[${#strings.repeat('★', review.rating ?: 5)}]]
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-slate-800 leading-relaxed whitespace-pre-line">[[${review.content}]]</p>
+                                </div>
+                            </div>
+
+                            <!-- Các tin nhắn trả lời của Kỹ thuật viên VPA Sound -->
+                            <th:block th:if="${review.replies != null and !review.replies.isEmpty()}">
+                                <div th:each="rep : ${review.replies}" class="flex items-start gap-3.5 pl-6 sm:pl-12">
+                                    <div class="w-9 h-9 rounded-full bg-[#f5f5f5] text-black border border-slate-200 font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                                        VPA
+                                    </div>
+                                    <div class="flex-1 bg-[#f5f5f5] border border-slate-200 p-4">
+                                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                                            <div class="flex items-center gap-2">
+                                                <strong class="text-xs font-extrabold text-black uppercase">🎛️ Kỹ Thuật VPA Sound</strong>
+                                                <span class="text-[11px] text-slate-400 font-mono"
+                                                      th:text="${rep.createdAt != null ? #temporals.format(rep.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                                </span>
+                                            </div>
+                                            <form th:action="@{${urlSecretKey.url('/backend/catalogs/reviews/delete/' + rep.id)}}" method="post"
+                                                  onsubmit="return confirm('Xóa câu trả lời này?');">
+                                                <input type="hidden" name="parentId" th:value="${review.id}">
+                                                <button type="submit" class="text-slate-400 hover:text-red-600 text-xs font-bold cursor-pointer" title="Xóa phản hồi">
+                                                    <i class="fa-solid fa-xmark"></i> Xóa
+                                                </button>
+                                            </form>
+                                        </div>
+                                        <p class="text-sm text-slate-800 leading-relaxed whitespace-pre-line">[[${rep.content}]]</p>
+                                    </div>
+                                </div>
+                            </th:block>
+
+                        </div>
+
+                        <!-- Khung soạn phản hồi kỹ thuật + Mẫu câu trả lời nhanh -->
+                        <form th:action="@{${urlSecretKey.url('/backend/catalogs/reviews/reply')}}" method="post" class="p-5 bg-white space-y-3">
+                            <input type="hidden" name="parentId" th:value="${review.id}">
+                            <input type="hidden" name="productId" th:value="${review.productId}">
+
+                            <!-- Nút chèn mẫu câu tư vấn kỹ thuật nhanh -->
+                            <div>
+                                <span class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Chèn mẫu phản hồi nhanh:</span>
+                                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                                    <button type="button" onclick="insertQuickReply('Cảm ơn anh/chị đã tin tưởng sử dụng thiết bị tại VPA Sound! Nếu cần hỗ trợ thêm về thông số kỹ thuật hay setup dàn âm thanh, anh/chị cứ nhắn lại nhé.')"
+                                            class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer">
+                                        + Cảm ơn đánh giá
+                                    </button>
+                                    <button type="button" onclick="insertQuickReply('Chào anh/chị, thiết bị này hiện đang có sẵn hàng chính hãng đầy đủ CO/CQ tại kho VPA Sound. Kỹ thuật viên sẽ liên hệ qua Zalo/SĐT để tư vấn chi tiết và báo giá tốt nhất ạ!')"
+                                            class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer">
+                                        + Báo sẵn hàng & Liên hệ Zalo
+                                    </button>
+                                    <button type="button" onclick="insertQuickReply('Chào anh/chị, với cấu hình này anh/chị nên phối ghép cùng cục đẩy có công suất lớn hơn công suất RMS của loa từ 1.3 - 1.5 lần ở cùng mức trở kháng để khai thác tối đa lực đánh và độ bền côn loa nhé.')"
+                                            class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer">
+                                        + Tư vấn phối ghép công suất
+                                    </button>
+                                </div>
+                            </div>
+
+                            <textarea id="replyTextarea" name="replyContent" rows="4" required
+                                      placeholder="Nhập nội dung phản hồi kỹ thuật tới khách hàng..."
+                                      class="w-full border border-slate-300 p-3.5 text-sm focus:outline-none focus:border-[#eb5202] bg-slate-50/40"></textarea>
+
+                            <div class="flex items-center justify-between pt-1">
+                                <span class="text-[11px] text-slate-400">Phản hồi sẽ hiển thị công khai ngay dưới bình luận của khách trên trang sản phẩm.</span>
+                                <button type="submit"
+                                        class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-6 py-2.5 shadow-sm transition cursor-pointer flex items-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Gửi Phản Hồi</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function insertQuickReply(text) {
+            const textarea = document.getElementById('replyTextarea');
+            textarea.value = text;
+            textarea.focus();
+        }
+    </script>
+</body>
+</html>

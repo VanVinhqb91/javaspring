@@ -11,7 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_media_folders")
+@Table(name = "content_media_folders")
 @Getter
 @Setter
 public class MediaFolderEntity {

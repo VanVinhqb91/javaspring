@@ -50,8 +50,10 @@
                 </div>
 
                 <div class="px-5 py-4 mb-5 flex items-baseline gap-4">
-                    <span class="text-[28px] font-extrabold text-primary text-red-600">8.650.000 đ</span>
-                    <span class="text-base text-muted line-through">9.800.000 đ</span>
+                    <span th:text="${product.price != null && product.price > 0 ? #numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA') + ' đ' : 'Liên hệ'}" 
+                        class="text-[28px] font-extrabold text-primary text-red-600">8.650.000 đ</span>
+                    <span th:text="${product.originalPrice != null && product.originalPrice > 0 ? #numbers.formatDecimal(product.originalPrice, 0, 'POINT', 0, 'COMMA') + ' đ' : ''}"
+                        class="text-base text-muted line-through">9.800.000 đ</span>
                     <span class="text-sm text-muted ml-auto">Giá sỉ đại lý & xưởng thùng loa, Liên hệ: </span>
                 </div>
 
@@ -87,9 +89,9 @@
         </section>
         
         <!-- 2. MÔ TẢ CHI TIẾT & BẢNG THÔNG SỐ KỸ THUẬT -->
-        <section class="grid grid-cols-[1.4fr_1fr] gap-7 mb-9 max-[992px]:grid-cols-1">
+        <section class="bg-white max-w-7xl mx-auto grid grid-cols-[1.4fr_1fr] gap-7 mb-9 max-[992px]:grid-cols-1">
             <!-- Mô tả chi tiết -->
-            <div class="bg-white rounded-vpa p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+            <div class="bg-white border border-slate-200 p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
                 <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Đặc Điểm Kỹ Thuật Nổi Bật</h3>
                 <p class="mb-3 text-slate-700 text-[15px]"><strong>Fane Colossus Prime 18XS</strong> là dòng củ loa Subwoofer 18 inch (5 tấc) đầu bảng đến từ thương hiệu âm thanh huyền thoại Anh Quốc <strong>Fane Audio</strong>, được thiết kế chuyên biệt cho các hệ thống thùng Sub hơi sân khấu ngoài trời, hội trường lớn, bar/club và sự kiện lưu diễn cường độ cao.</p>
 
@@ -105,7 +107,7 @@
             </div>
 
             <!-- Bảng Thông Số Kỹ Thuật -->
-            <div class="bg-white p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+            <div class="bg-white border border-slate-200 p-[26px] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
                 <h3 class="text-[19px] text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Thông Số Kỹ Thuật</h3>
                 <table class="w-full border-collapse text-sm">
                     <tr class="odd:bg-slate-50">
@@ -170,146 +172,248 @@
 
         <!-- 3. BÌNH LUẬN & ĐÁNH GIÁ SẢN PHẨM -->
         <section class="bg-white rounded-vpa p-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] mb-9">
-            <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Đánh Giá & Hỏi Đáp Kỹ Thuật (3)</h3>
+            <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">
+                <span>Đánh Giá & Hỏi Đáp Kỹ Thuật (<span id="reviewCountBadge" th:text="${reviewCount}">0</span>)</span>
+            </h3>
 
+            <!-- Tổng quan điểm đánh giá -->
             <div class="flex items-center gap-8 bg-slate-50 p-5 rounded-lg mb-6 flex-wrap">
                 <div class="text-center pr-7 border-r border-line">
-                    <strong class="text-[42px] text-primary block leading-none">4.9/5</strong>
+                    <strong class="text-[42px] text-primary block leading-none" th:text="${avgRating + '/5'}">4.9/5</strong>
                     <div class="text-accent text-lg my-1">★★★★★</div>
-                    <span class="text-[13px] text-muted">Dựa trên 18 đánh giá thực tế</span>
+                    <span class="text-[13px] text-muted">
+                        Dựa trên <strong th:text="${reviewCount}">0</strong> đánh giá thực tế
+                    </span>
                 </div>
                 <div class="flex-1 text-sm text-slate-700">
                     <p><strong>100% khách hàng là đơn vị làm sự kiện & xưởng đóng thùng loa hài lòng</strong> về độ uy lực dải trầm và độ bền khi đánh sự kiện ngoài trời.</p>
-                    <p class="mt-1.5 text-muted">Bạn cần tư vấn kích thước thùng hoặc điểm cắt Crossover cho củ loa này? Hãy để lại bình luận bên dưới, kỹ sư VPA Sound sẽ phản hồi ngay.</p>
+                    <p class="mt-1.5 text-muted">Bạn cần tư vấn kích thước thùng hoặc điểm cắt Crossover cho thiết bị này? Hãy để lại bình luận bên dưới, kỹ sư VPA Sound sẽ phản hồi ngay.</p>
                 </div>
             </div>
 
             <!-- Form gửi bình luận -->
-            <form class="bg-slate-50 p-5 rounded-lg border border-line mb-7" onsubmit="submitComment(event)">
+            <form class="bg-slate-50 p-5 rounded-lg border border-line mb-7" th:onsubmit="|submitComment(event, ${product.id})|">
                 <div class="grid grid-cols-3 gap-3.5 mb-3.5 max-[576px]:grid-cols-1">
-                    <input type="text" id="cmtName" placeholder="Họ và tên của bạn *" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm">
-                    <input type="tel" id="cmtPhone" placeholder="Số điện thoại (ẩn thông tin)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm">
-                    <select id="cmtRating" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm">
-                        <option value="★★★★★">★★★★★ (5 sao - Tuyệt vời)</option>
-                        <option value="★★★★☆">★★★★☆ (4 sao - Rất tốt)</option>
-                        <option value="★★★☆☆">★★★☆☆ (3 sao - Bình thường)</option>
+                    <input type="text" id="cmtName" placeholder="Họ và tên của bạn *" required
+                           class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm bg-white">
+                    <input type="tel" id="cmtPhone" placeholder="Số điện thoại (ẩn thông tin)"
+                           class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm bg-white">
+                    <select id="cmtRating" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm bg-white">
+                        <option value="5">★★★★★ (5 sao - Tuyệt vời)</option>
+                        <option value="4">★★★★☆ (4 sao - Rất tốt)</option>
+                        <option value="3">★★★☆☆ (3 sao - Bình thường)</option>
+                        <option value="2">★★☆☆☆ (2 sao - Tạm được)</option>
+                        <option value="1">★☆☆☆☆ (1 sao - Chưa hài lòng)</option>
                     </select>
                 </div>
-                <textarea id="cmtContent" placeholder="Nhập đánh giá thực tế hoặc câu hỏi kỹ thuật về sản phẩm..." required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm resize-y min-h-[90px] mb-3"></textarea>
-                <button type="submit" class="bg-dark text-white border-0 px-6 py-[11px] rounded-md cursor-pointer hover:bg-primary">Gửi Đánh Giá / Câu Hỏi</button>
+                <textarea id="cmtContent" placeholder="Nhập đánh giá thực tế hoặc câu hỏi kỹ thuật về sản phẩm..." required
+                          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-md text-sm bg-white resize-y min-h-[90px] mb-3"></textarea>
+                  <button type="submit" id="btnSubmitCmt"
+                          class="bg-slate-900 hover:bg-brand-red text-white font-bold text-sm px-6 py-3 rounded-md cursor-pointer transition shadow-sm inline-flex items-center gap-2">
+                      <span>Gửi Đánh Giá / Câu Hỏi</span>
+                  </button>
             </form>
 
-            <!-- Danh sách bình luận -->
+            <!-- Danh sách bình luận từ MySQL -->
             <div class="flex flex-col gap-[18px]" id="commentList">
-                <div class="border-b border-line pb-[18px]">
-                    <div class="flex items-center justify-between mb-1.5">
+                
+                <p id="emptyCommentMsg" th:if="${reviews == null or reviews.isEmpty()}"
+                   class="text-sm text-slate-500 text-center py-4">
+                    Chưa có đánh giá nào cho thiết bị này. Hãy là người đầu tiên đặt câu hỏi hoặc đánh giá!
+                </p>
+
+                <div th:each="rev : ${reviews}" class="border-b border-line pb-[18px]">
+                    <div class="flex items-center justify-between mb-1.5 flex-wrap gap-2">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 bg-dark text-white rounded-full flex items-center justify-center font-bold text-sm">TH</div>
+                            <div class="w-9 h-9 bg-dark text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0"
+                                 th:text="${rev.avatarInitials}">
+                                TH
+                            </div>
                             <div>
-                                <strong>Anh Tuấn Hoàng (Âm thanh Sự kiện Huế)</strong>
-                                <span class="bg-green-100 text-green-700 text-[11px] px-2 py-0.5 rounded">✓ Đã mua tại VPA Sound</span>
+                                <strong th:text="${rev.customerName}">Anh Tuấn Hoàng</strong>
+                                <span th:if="${rev.isVerifiedBuyer}"
+                                      class="bg-green-100 text-green-700 text-[11px] px-2 py-0.5 rounded ml-1.5">
+                                    ✓ Đã mua tại VPA Sound
+                                </span>
+                                <span th:if="${rev.createdAt != null}"
+                                      th:text="${' • ' + #temporals.format(rev.createdAt, 'dd/MM/yyyy')}"
+                                      class="text-xs text-muted">
+                                </span>
                             </div>
                         </div>
-                        <span class="text-accent font-bold">★★★★★</span>
+
+                        <!-- Hiển thị số sao -->
+                        <span class="text-accent font-bold"
+                              th:text="${#strings.repeat('★', rev.rating ?: 5) + #strings.repeat('☆', 5 - (rev.rating ?: 5))}">
+                            ★★★★★
+                        </span>
                     </div>
-                    <div class="text-sm text-slate-700 pl-[46px]">
-                        Đã lấy 4 cặp Fane 18XS tại kho Quảng Trị về đóng thùng Sub kép. Tiếng bass xuống sâu, lực đánh rất gọn chứ không bị ù đuôi. Đánh show ngoài trời 5 tiếng liên tục từ chỉ hơi ấm nhẹ.
+
+                    <!-- Nội dung bình luận -->
+                    <div class="text-sm text-slate-700 pl-[46px]" th:text="${rev.content}">
+                        Nội dung đánh giá...
                     </div>
-                    <div class="mt-2.5 ml-[46px] bg-slate-100 px-4 py-3 rounded-md border-l-[3px] border-primary text-[13px]">
-                        <strong>🎛️ Kỹ Thuật VPA Sound:</strong> Cảm ơn anh Tuấn đã tin tưởng! Khi dùng cho thùng Sub kép, anh nhớ đặt điểm cắt Low-pass khoảng 85Hz - 95Hz (LR24) trên vang số/crossover để đạt hiệu suất tối ưu nhất nhé.
+
+                    <!-- Danh sách phản hồi của Kỹ Thuật VPA Sound -->
+                    <div th:each="rep : ${rev.replies}"
+                         th:if="${rep.status == 1}"
+                         class="mt-2.5 ml-[46px] bg-slate-100 px-4 py-3 rounded-md border-l-[3px] border-primary text-[13px]">
+                        <strong>🎛️ Kỹ Thuật VPA Sound:</strong>
+                        <span th:text="${rep.content}">Nội dung trả lời...</span>
                     </div>
                 </div>
 
-                <div class="border-b border-line pb-[18px]">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">MP</div>
-                            <div>
-                                <strong>Minh Phương Audio</strong>
-                                <span class="text-xs text-muted"> • 2 ngày trước</span>
-                            </div>
-                        </div>
-                        <span class="text-accent font-bold">★★★★★</span>
-                    </div>
-                    <div class="text-sm text-slate-700 pl-[46px]">
-                        Shop cho hỏi củ loa này ghép với cục đẩy 2 kênh công suất 1600W/kênh ở 8 Ohm có khai thác hết lực không ạ? Mình lấy số lượng 6 cái cho hội trường có chiết khấu không?
-                    </div>
-                    <div class="mt-2.5 ml-[46px] bg-slate-100 px-4 py-3 rounded-md border-l-[3px] border-primary text-[13px]">
-                        <strong>🎛️ Kỹ Thuật VPA Sound:</strong> Chào anh Phương, mức công suất 1600W/kênh ở 8 Ohm cực kỳ lý tưởng để kiểm soát tốt màng loa 1.200W AES này. Với đơn hàng 6 củ loa, VPA Sound có chính sách chiết khấu đại lý rất tốt kèm đầy đủ CO/CQ. Kỹ thuật viên sẽ liên hệ anh qua Zalo ngay ạ!
-                    </div>
-                </div>
             </div>
         </section>
+
+        <script>
+            function submitComment(event, productId) {
+                event.preventDefault();
+
+                const name = document.getElementById('cmtName').value.trim();
+                const phone = document.getElementById('cmtPhone').value.trim();
+                const rating = parseInt(document.getElementById('cmtRating').value, 10);
+                const content = document.getElementById('cmtContent').value.trim();
+                const btn = document.getElementById('btnSubmitCmt');
+
+                if (!name || !content) return;
+
+                btn.disabled = true;
+                btn.textContent = 'Đang gửi...';
+
+                const params = new URLSearchParams({
+                    productId: productId,
+                    customerName: name,
+                    customerPhone: phone,
+                    rating: rating,
+                    content: content
+                });
+
+                fetch('/api/reviews/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: params.toString()
+                })
+                .then(res => res.json())
+                .then(data => {
+                    // Xóa dòng thông báo trống nếu có
+                    document.getElementById('emptyCommentMsg')?.remove();
+
+                    // Tạo chuỗi sao
+                    const stars = '★'.repeat(data.rating) + '☆'.repeat(5 - data.rating);
+
+                    // Chèn bình luận mới lên đầu danh sách ngay lập tức
+                    const newHtml = `
+                        <div class="border-b border-line pb-[18px] animate-fade-in">
+                            <div class="flex items-center justify-between mb-1.5 flex-wrap gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">
+                                        ${data.avatarInitials}
+                                    </div>
+                                    <div>
+                                        <strong>${data.customerName}</strong>
+                                        <span class="text-xs text-muted"> • Vừa xong</span>
+                                    </div>
+                                </div>
+                                <span class="text-accent font-bold">${stars}</span>
+                            </div>
+                            <div class="text-sm text-slate-700 pl-[46px]">${data.content}</div>
+                        </div>
+                    `;
+                    document.getElementById('commentList').insertAdjacentHTML('afterbegin', newHtml);
+
+                    // Tăng số đếm bình luận trên tiêu đề
+                    const badge = document.getElementById('reviewCountBadge');
+                    badge.textContent = parseInt(badge.textContent || '0', 10) + 1;
+
+                    // Reset form
+                    document.getElementById('cmtContent').value = '';
+                })
+                .catch(err => alert('Có lỗi khi gửi đánh giá, vui lòng thử lại!'))
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.textContent = 'Gửi Đánh Giá / Câu Hỏi';
+                });
+            }
+        </script>
+
 
         <!-- 4. SẢN PHẨM LIÊN QUAN -->
-        <section class="mb-[50px]">
-            <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">Sản Phẩm Liên Quan Cùng Phân Khúc</h3>
+        <section th:if="${relatedProducts != null and !relatedProducts.isEmpty()}" class="mb-[50px]">
+            <h3 class="text-[19px] font-extrabold text-slate-900 pb-3.5 mb-[18px] border-b-2 border-slate-100 flex items-center justify-between after:content-[''] after:block after:w-[50px] after:h-0.5 after:bg-primary after:absolute after:mt-11">
+                <span>Sản Phẩm Liên Quan Cùng Phân Khúc</span>
+            </h3>
+
             <div class="grid grid-cols-4 gap-5 max-[992px]:grid-cols-2 max-[576px]:grid-cols-1">
-                <!-- SP 1 -->
-                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
+                
+                <div th:each="relProd : ${relatedProducts}"
+                     class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
+                    
+                    <!-- Ảnh sản phẩm & Nhãn thương hiệu -->
                     <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
-                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">P.AUDIO</span>
-                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="P.Audio SD-18ELN" class="max-w-full max-h-full object-contain">
+                        <span th:if="${relProd.brand != null and !#strings.isEmpty(relProd.brand.name)}"
+                              th:text="${relProd.brand.name}"
+                              class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded uppercase">
+                            P.AUDIO
+                        </span>
+
+                        <a th:href="@{|/san-pham/${relProd.slug}-sid${relProd.id}.html|}"
+                           class="w-full h-full flex items-center justify-center">
+                            <img th:src="${relProd.urlImage != null and !#strings.isEmpty(relProd.urlImage) ? relProd.urlImage : 'https://placehold.co'}"
+                                 th:alt="${relProd.name}"
+                                 onerror="this.onerror=null; this.src='https://placehold.co';"
+                                 class="max-w-full max-h-full object-contain">
+                        </a>
                     </div>
+
+                    <!-- Tên, Thông số kỹ thuật EAV & Giá bán -->
                     <div class="p-4 flex-1 flex flex-col">
-                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Sub Rời P.AUDIO SD-18ELN</h4>
-                        <p class="text-xs text-muted mb-3">18 Inch • 1.200W AES • Coil 114mm • 98 dB</p>
-                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
-                            <span class="font-extrabold text-primary text-[15px]">7.950.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
+                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5 line-clamp-2 hover:text-primary transition">
+                            <a th:href="@{|/san-pham/${relProd.slug}-sid${relProd.id}.html|}" th:text="${relProd.name}">
+                                Củ Loa Sub Rời P.AUDIO SD-18ELN
+                            </a>
+                        </h4>
+
+                        <!-- Nối các thông số nổi bật từ EAV Attributes bằng dấu • -->
+                        <p th:if="${!relProd.highlightAttributes.isEmpty()}" class="text-xs text-muted mb-3">
+                            <th:block th:each="attrItem, iter : ${relProd.highlightAttributes}">
+                                <span th:text="${attrItem.attrValue}">1.200W AES</span><span th:if="${!iter.last}"> • </span>
+                            </th:block>
+                        </p>
+
+                        <!-- Giá & Nút Chi tiết -->
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
+                            <div>
+                                <!-- Giá niêm yết gạch ngang nếu có -->
+                                <span th:if="${relProd.originalPrice != null and relProd.price != null and relProd.originalPrice > relProd.price}"
+                                      th:text="${#numbers.formatInteger(relProd.originalPrice, 1, 'POINT') + ' đ'}"
+                                      class="block text-[11px] text-slate-400 line-through">
+                                    9.200.000 đ
+                                </span>
+
+                                <!-- Giá bán thực tế -->
+                                <span th:if="${relProd.price != null and relProd.price > 0}"
+                                      th:text="${#numbers.formatInteger(relProd.price, 1, 'POINT') + ' đ'}"
+                                      class="font-extrabold text-primary text-[15px]">
+                                    7.950.000 đ
+                                </span>
+                                <span th:if="${relProd.price == null or relProd.price == 0}"
+                                      class="font-extrabold text-primary text-[15px]">
+                                    Liên hệ
+                                </span>
+                            </div>
+
+                            <a th:href="@{|/san-pham/${relProd.slug}-sid${relProd.id}.html|}"
+                               class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary hover:text-white transition whitespace-nowrap">
+                                Chi tiết →
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- SP 2 -->
-                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
-                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
-                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">FAITAL PRO</span>
-                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="FaitalPRO 18XL1800" class="max-w-full max-h-full object-contain">
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col">
-                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Sub Italy FaitalPRO 18XL1800</h4>
-                        <p class="text-xs text-muted mb-3">18 Inch • 1.600W AES • Coil 100mm • 97 dB</p>
-                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
-                            <span class="font-extrabold text-primary text-[15px]">11.400.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SP 3 -->
-                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
-                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
-                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">CELESTION</span>
-                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Celestion FTR18-4080FD" class="max-w-full max-h-full object-contain">
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col">
-                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Sub UK Celestion FTR18-4080FD</h4>
-                        <p class="text-xs text-muted mb-3">18 Inch • 1.000W AES • Coil 100mm • 97 dB</p>
-                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
-                            <span class="font-extrabold text-primary text-[15px]">8.200.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SP 4 -->
-                <div class="bg-white rounded-vpa border border-line overflow-hidden transition-[transform,box-shadow] duration-200 flex flex-col hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.08)]">
-                    <div class="h-[200px] bg-slate-50 flex items-center justify-center p-4 relative">
-                        <span class="absolute top-2.5 left-2.5 bg-slate-900 text-white text-[11px] font-bold px-2 py-[3px] rounded">P.AUDIO</span>
-                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="P.Audio C18-650EL" class="max-w-full max-h-full object-contain">
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col">
-                        <h4 class="text-[15px] font-bold text-slate-900 mb-1.5">Củ Loa Subwoofer P.AUDIO C18-650EL</h4>
-                        <p class="text-xs text-muted mb-3">18 Inch • 1.200W AES • Trầm sâu uy lực • 98 dB</p>
-                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-slate-100">
-                            <span class="font-extrabold text-primary text-[15px]">6.850.000 đ</span>
-                            <a href="#" class="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-md text-xs hover:bg-primary hover:text-white">Chi tiết →</a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
+
     </div>
     
     <!-- SCRIPT XỬ LÝ SỰ KIỆN GỬI KAFKA -->

@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import lombok.RequiredArgsConstructor;
 import vpasound.com.backend.catalogs.service.BrandService;
 import vpasound.com.backend.catalogs.service.CategoryService;
@@ -113,9 +115,14 @@ public class ProductController {
         		e.printStackTrace();
         }
 		
-		String imgFile = file.getOriginalFilename().isEmpty() ? "vanhyaudio.png" : file.getOriginalFilename();
+		if (product.getOriginalPrice() != null && product.getPrice() != null 
+		        && product.getOriginalPrice() > 0 && product.getPrice() >= product.getOriginalPrice()) {
+		    throw new IllegalArgumentException("Giá bán phải nhỏ hơn giá niêm yết!");
+		}
+		
+		String imgFile = file.getOriginalFilename().isEmpty() ? "product_image/product_default.png" : file.getOriginalFilename();
 		int status = product.getStatus() == null ? 0 : 1;
-		product.setUrlImage(imgFile);
+		product.setUrlImage("product_image/" + imgFile);
 		product.setStatus(status);
 		productService.createProduct(product);
 		
@@ -175,25 +182,34 @@ public class ProductController {
 	@PostMapping("/update/{id}")
 	public String postUpdateProduct(
 			@PathVariable Long id,
-			@RequestParam(name="image-file") MultipartFile file,
+			@RequestParam(name = "image-file", required = false) MultipartFile file,
 			@RequestParam(value = "action", required = true) String action,
 			@ModelAttribute("updateProduct") ProductEntity product,
-			@RequestParam(name="status-product", defaultValue = "0") String statusProduct
+			@RequestParam(name = "status-product", defaultValue = "0") String statusProduct,
+			RedirectAttributes redirectAttributes
 	) throws IOException {
-		try {
-			// Upload image of product
-			StringBuilder fileNames = new StringBuilder();
-	        Path fileNameAndPath = Paths.get(uploadDirProduct, file.getOriginalFilename());
-	        fileNames.append(file.getOriginalFilename());
-	        Files.write(fileNameAndPath, file.getBytes());
-		} catch (Exception e) {
-			e.printStackTrace();
+		
+		// 1. Kiểm tra điều kiện Giá bán < Giá niêm yết (trả thông báo đẹp về form thay vì lỗi 500)
+		if (product.getOriginalPrice() != null && product.getPrice() != null 
+				&& product.getOriginalPrice() > 0 && product.getPrice() >= product.getOriginalPrice()) {
+			redirectAttributes.addFlashAttribute("errorMessage", "Giá bán phải nhỏ hơn giá niêm yết.");
+			return "redirect:" + secretUrlKeyAdmin.url("/backend/catalogs/product/update/" + id);
 		}
 
-		String imgFile = file.getOriginalFilename().isEmpty() ? product.getUrlImage() : file.getOriginalFilename();
-		product.setUrlImage(imgFile);
+		// 2. Chỉ upload và cập nhật đường dẫn ảnh khi Admin có chọn file mới
+		if (file != null && !file.isEmpty() && file.getOriginalFilename() != null && !file.getOriginalFilename().isBlank()) {
+			try {
+				Path fileNameAndPath = Paths.get(uploadDirProduct, file.getOriginalFilename());
+				Files.write(fileNameAndPath, file.getBytes());
+				product.setUrlImage("product_image/" + file.getOriginalFilename());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
 		product.setStatus("1".equals(statusProduct) ? 1 : 0);
 		productService.updateProduct(id, product);
+		redirectAttributes.addFlashAttribute("successMessage", "Cập nhật sản phẩm thành công!");
 		
 		if ("updateAndClose".equals(action)) {
 			return "redirect:" + secretUrlKeyAdmin.url("/backend/catalogs/product");

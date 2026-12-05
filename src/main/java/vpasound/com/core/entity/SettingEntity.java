@@ -12,7 +12,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "vha_settings")
+@Table(name = "system_settings")
 public class SettingEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

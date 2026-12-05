@@ -236,8 +236,8 @@
                         <article th:each="product: ${products}" class="bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col group">
                             <a href=""
                                 class="relative aspect-square bg-white p-4 flex items-center justify-center overflow-hidden border-b border-slate-100">
-                                <img src="/media/gallery/products/h1.png"
-                                    th:alt="${product.name}"
+                                <img th:src="${product.urlImage != null and !#strings.isEmpty(product.urlImage) ? product.urlImage : '/product_image/product_default.png'}"
+                                    th:alt="${product.slug}"
                                     class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
                                 <span class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[11px] font-bold px-1.5 py-0.5">01</span>
                             </a>
@@ -275,7 +275,8 @@
                                         </span>
                                     </div>
                                     <button type="button"
-                                        class="bg-brand-dark text-white text-xs px-2.5 py-2 transition whitespace-nowrap">
+                                        th:data-id="${product.id}"
+                                        class="btn-add-cart bg-brand-dark text-white text-xs px-2.5 py-2 transition whitespace-nowrap">
                                         Giỏ Hàng
                                     </button>
                                 </div>

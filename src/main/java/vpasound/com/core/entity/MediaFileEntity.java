@@ -14,7 +14,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_media_files")
+@Table(name = "content_media_files")
 @Getter
 @Setter
 public class MediaFileEntity {

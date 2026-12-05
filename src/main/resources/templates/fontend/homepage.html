@@ -407,7 +407,8 @@
                     <article th:each="bestProduct, iterStat: ${bestProducts}"
                         class="flex-none w-[80%] sm:w-[calc(50%-8px)] md:w-[calc(33.333%-10.67px)] lg:w-[calc(20%-12.8px)] snap-start bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
                         <div class="relative aspect-square bg-white p-5 flex items-center justify-center overflow-hidden">
-                            <img src="/media/gallery/products/h1.png" alt="Loa Line Array Đôi Proel Axiom AX2010P"
+                            <img th:src="${bestProduct.urlImage != null and !#strings.isEmpty(bestProduct.urlImage) ? bestProduct.urlImage : '/product_image/product_default.png'}"
+                                th:alt="${bestProduct.slug}"
                                 class="w-full h-full object-contain hover:scale-105 transition duration-300">
                             <span class="absolute top-2.5 left-2.5 bg-red-600 text-white text-xs font-bold px-1.5 py-0.5"
                                   th:text="${#numbers.formatInteger(iterStat.count, 2)}">01</span>
@@ -423,10 +424,11 @@
                                         12.500.000 đ
                                     </span>
                                 </div>
-                                <a href="#"
-                                    class="bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold px-2.5 py-1.5 transition whitespace-nowrap">Giỏ
-                                    Hàng
-                                </a>
+                                <button type="button"
+                                        th:data-id="${bestProduct.id}"
+                                        class="btn-add-cart bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold px-2.5 py-1.5 transition whitespace-nowrap">
+                                    Giỏ Hàng
+                                </button>
                             </div>
                         </div>
                     </article>

@@ -60,6 +60,20 @@ public class ProductEntity {
 	@Column(name = "price")
 	private Integer price;
 	
+	@Column(name = "original_price")
+	private Integer originalPrice;
+	
+	// Hàm tự động tính % giảm giá nếu giá bán < giá niêm yết
+	@Transient
+	@JsonIgnore
+	public Integer getDiscountPercent() {
+	    if (this.originalPrice != null && this.price != null 
+	            && this.originalPrice > this.price && this.price > 0) {
+	        return (int) Math.round(((double) (this.originalPrice - this.price) / this.originalPrice) * 100);
+	    }
+	    return 0;
+	}
+	
 	@Column(name = "brand_id")
 	private Integer brandId;
 	

@@ -10,11 +10,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_order_items")
+@Table(name = "sale_order_items")
 @Getter
 @Setter
 public class OrderItemEntity {
-	// id	order_id	product_id	product_sku		combo_id	quantity	price	subtotal
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id")
@@ -40,4 +39,14 @@ public class OrderItemEntity {
 	
 	@Column(name = "subtotal")
 	private Long subtotal;
+	
+	// Thêm vào bên trong OrderItemEntity.java
+	@jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.EAGER)
+	@jakarta.persistence.JoinColumn(name = "product_id", insertable = false, updatable = false)
+	private ProductEntity product;
+
+	@jakarta.persistence.Transient
+	public String getProductName() {
+	    return this.product != null ? this.product.getName() : "";
+	}
 }

@@ -26,6 +26,8 @@
                     </div>
                 </div>
 
+                <div th:if="${errorMessage}" class="mb-4 p-3 bg-red-50 border border-red-300 text-red-700 text-sm font-medium" th:text="${errorMessage}"></div>
+                
                 <form id="update_product" th:action="@{${urlSecretKey.url('/backend/catalogs/product/update/' + id)}}"
                     th:object="${updateProduct}" enctype="multipart/form-data" method="POST"
                     class="bg-white border-slate-300 rounded-t shadow-sm">
@@ -57,7 +59,12 @@
                                 </div>
 
                                 <div class="form-group required">
-                                    <label for="price">Price ($)</label> <input type="number" th:field="*{price}"
+                                    <label for="price">Original Price (VND)</label>
+                                    <input type="number" th:field="*{originalPrice}" class="form-control">
+                                </div>
+                                
+                                <div class="form-group required">
+                                    <label for="price">Price (VND)</label> <input type="number" th:field="*{price}"
                                         class="form-control" required>
                                 </div>
 

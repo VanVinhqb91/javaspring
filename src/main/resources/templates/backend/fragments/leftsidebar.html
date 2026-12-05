@@ -35,6 +35,13 @@
 						    Products
 						</a>
 		            </li>
+                    <li>
+                        <a th:if="${urlSecretKey != null}" 
+                           th:href="@{${urlSecretKey.url('/backend/catalogs/reviews')}}"  
+                           class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            Product Reviews
+                        </a>
+                    </li>
 		            <li>
 						<a th:if="${urlSecretKey != null}" 
 						   th:href="@{${urlSecretKey.url('/backend/catalogs/brand')}}" 

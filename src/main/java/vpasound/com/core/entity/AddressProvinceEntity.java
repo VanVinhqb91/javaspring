@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vpa_province")
+@Table(name = "address_province")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -35,6 +35,6 @@ public class AddressProvinceEntity {
     @Column(name = "name", nullable = false, length = 255)
     private String name;
     
-    @OneToMany(mappedBy = "vpa_province", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "address_province", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<AddressDistrictEntity> districtEntities;
 }

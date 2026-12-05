@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "vha_user_product_activities")
+@Table(name = "customer_user_product_activities")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col pb-0 pr-0">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-[75px] flex-1 bg-[#f5f5f5] overflow-x-auto">
+            <div class="p-6">
+                <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+                <!-- Tiêu đề trang -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-light text-slate-800">
+                            <b>Catalogs / Product Reviews - ([[${reviewPage.totalElements}]] records)</b>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Thông báo -->
+                <div class="success-message mb-4 p-3 bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-semibold"
+                     th:if="${successMessage}">
+                    <span>[[${successMessage}]]</span>
+                </div>
+
+                <!-- Bảng danh sách chuẩn m2-grid-table -->
+                <div class="bg-white border border-slate-300 rounded-t shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                            <thead class="h-[50px]">
+                                <tr class="border-b border-slate-300 text-slate-200 font-semibold tracking-wider">
+                                    <th class="p-3 w-10 text-center bg-[#413c38]">
+                                        <input type="checkbox" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                                    </th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">ID</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Product</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Customer</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Rating</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Content</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Reply</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Status</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Created At</th>
+                                    <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr th:each="rev : ${reviews}" class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3 text-center">
+                                        <input type="checkbox" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                                    </td>
+                                    <td class="p-3 font-medium text-slate-800">[[${rev.id}]]</td>
+                                    <td class="p-3 font-semibold text-slate-800 max-w-[200px] truncate">
+                                        <a th:if="${rev.product != null}"
+                                           th:href="@{${urlSecretKey.url('/backend/catalogs/reviews/detail/' + rev.id)}}"
+                                           class="hover:text-orange-600">
+                                            [[${rev.product.name}]]
+                                        </a>
+                                        <span th:unless="${rev.product != null}">Product #[[${rev.productId}]]</span>
+                                    </td>
+                                    <td class="p-3">
+                                        <div class="font-bold text-slate-800">[[${rev.customerName}]]</div>
+                                        <div class="text-[11px] text-slate-500 font-mono" th:if="${rev.customerPhone}">[[${rev.customerPhone}]]</div>
+                                        <span th:if="${rev.isVerifiedBuyer}"
+                                              class="inline-block mt-0.5 px-1.5 py-0.2 text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                            ✓ Đã mua
+                                        </span>
+                                    </td>
+                                    <td class="p-3 text-amber-500 font-bold whitespace-nowrap">
+                                        [[${#strings.repeat('★', rev.rating ?: 5)}]]
+                                    </td>
+                                    <td class="p-3 text-slate-600 max-w-[260px] truncate">
+                                        [[${rev.content}]]
+                                    </td>
+                                    <td class="p-3 whitespace-nowrap">
+                                        <span th:if="${rev.replies != null and !rev.replies.isEmpty()}"
+                                              class="inline-block px-2 py-0.5 text-[10px] font-bold bg-[#f5f5f5] text-black">
+                                            Đã trả lời ([[${rev.replies.size()}]])
+                                        </span>
+                                        <span th:if="${rev.replies == null or rev.replies.isEmpty()}"
+                                              class="inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800">
+                                            Chờ phản hồi
+                                        </span>
+                                    </td>
+                                    <td class="p-3">
+                                        <span th:if="${rev.status == 1}"
+                                              class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">
+                                            Enabled
+                                        </span>
+                                        <span th:if="${rev.status != 1}"
+                                              class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase bg-red-100 text-red-800">
+                                            Disabled
+                                        </span>
+                                    </td>
+                                    <td class="p-3 text-slate-500 font-mono whitespace-nowrap"
+                                        th:text="${rev.createdAt != null ? #temporals.format(rev.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                    </td>
+                                    <td class="p-3 text-center whitespace-nowrap">
+                                        <a th:href="@{${urlSecretKey.url('/backend/catalogs/reviews/detail/' + rev.id)}}"
+                                           class="text-blue-600 hover:underline font-semibold">Detail / Reply</a>
+                                        <span> | </span>
+                                        <form th:action="@{${urlSecretKey.url('/backend/catalogs/reviews/delete/' + rev.id)}}"
+                                              method="post" class="inline"
+                                              onsubmit="return confirm('Bạn có muốn xóa đánh giá này không?');">
+                                            <button type="submit" class="text-red-600 hover:underline font-semibold cursor-pointer">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <tr th:if="${reviews.empty}">
+                                    <td colspan="10" class="p-6 text-center text-slate-500">Không có dữ liệu đánh giá nào.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Phân trang -->
+                    <div th:if="${reviewPage.totalPages > 1}" class="p-4 border-t border-slate-200 flex items-center justify-end gap-1.5 text-xs">
+                        <th:block th:each="i : ${#numbers.sequence(0, reviewPage.totalPages - 1)}">
+                            <a th:href="@{''(page=${i})}"
+                               th:text="${i + 1}"
+                               th:classappend="${i == reviewPage.number} ? 'bg-[#eb5202] text-white border-[#eb5202]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'"
+                               class="px-3 py-1.5 border font-bold">
+                                1
+                            </a>
+                        </th:block>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

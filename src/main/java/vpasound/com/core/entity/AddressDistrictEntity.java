@@ -22,7 +22,7 @@ import lombok.Setter;
 
 @Entity
 @Table(
-	name = "vpa_district",
+	name = "address_district",
 	indexes = {
 	        @Index(name = "idx_district_province_id", columnList = "province_id")
     }
@@ -46,8 +46,8 @@ public class AddressDistrictEntity {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "province_id", nullable = true)
-    private AddressProvinceEntity vpa_province;
+    private AddressProvinceEntity address_province;
     
-    @OneToMany(mappedBy = "vpa_district", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "address_district", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<AddressWardEntity> wardEntities;
 }

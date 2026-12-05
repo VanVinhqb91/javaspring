@@ -30,8 +30,10 @@ import vpasound.com.core.dto.response.fontend.ProductViewKafkaResponseDto;
 import vpasound.com.core.entity.BrandEntity;
 import vpasound.com.core.entity.CategoryEntity;
 import vpasound.com.core.entity.ProductEntity;
+import vpasound.com.core.entity.ProductReviewEntity;
 import vpasound.com.core.repository.CategoryRepository;
 import vpasound.com.core.repository.ProductRepository;
+import vpasound.com.core.repository.ProductReviewRepository;
 import vpasound.com.core.service.KafkaService;
 import vpasound.com.fontend.product.service.ProductService;
 
@@ -45,6 +47,7 @@ public class ProductController {
 	public final ProductRepository productRepository;
 	public final CategoryRepository categoryRepository;
 	public final BrandService brandService;
+	public final ProductReviewRepository productReviewRepository;
 	
 	@GetMapping("/san-pham")
 	public String listProducts(
@@ -130,9 +133,24 @@ public class ProductController {
 			@PathVariable Long id,
 			Model model
 	) {
+		// Trong hàm getProductDetail(@PathVariable Long id, Model model)
+		List<ProductReviewEntity> reviews = productReviewRepository
+		        .findAllByProductIdAndParentIdIsNullAndStatusOrderByCreatedAtDesc(id, 1);
+		
+		Double avgRating = productReviewRepository.getAverageRatingByProductId(id);
+
+		model.addAttribute("reviews", reviews);
+		model.addAttribute("reviewCount", reviews.size());
+		model.addAttribute("avgRating", avgRating != null ? String.format("%.1f", avgRating) : "5.0");
+
+		
 		ProductEntity product = productService.getProductById(id);
+		
+		List<ProductEntity> relatedProducts = productRepository
+		        .findTop5ByCategoryIdAndIdNotAndStatus(product.getCategoryId(), id, 1);
+		model.addAttribute("relatedProducts", relatedProducts);
+		
 		model.addAttribute("product", product);
-		model.addAttribute("currentUser", "user_003");
 		
 		return "fontend/products/product_detail";
 	}

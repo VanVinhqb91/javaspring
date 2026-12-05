@@ -36,6 +36,9 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
 	List<ProductEntity> findTop10ByOrderByQtySoldDesc();
     
     @EntityGraph(attributePaths = {"brand"})
+    List<ProductEntity> findTop5ByCategoryIdAndIdNotAndStatus(Integer categoryId, Long id, Integer status);
+
+    @EntityGraph(attributePaths = {"brand"})
     Page<ProductEntity> findAll(Specification<ProductEntity> spec, Pageable pageable);
     
     @EntityGraph(attributePaths = {"brand"})

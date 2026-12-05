@@ -191,8 +191,8 @@
                         <div class="relative p-3 border-b border-slate-100 bg-white">
                             <a th:href="@{|/san-pham/${product.slug}-sid${product.id}.html|}" 
                                class="block aspect-square overflow-hidden flex items-center justify-center bg-slate-50">
-                                <img th:src="${product.urlImage != null and !#strings.isEmpty(product.urlImage) ? product.urlImage : '/images/no-image.png'}"
-                                     th:alt="${product.name}"
+                                <img th:src="${product.urlImage != null and !#strings.isEmpty(product.urlImage) ? product.urlImage : '/product_image/product_default.png'}"
+                                     th:alt="${product.slug}"
                                      class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
                             </a>
                         </div>

@@ -215,7 +215,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                     </svg>
                     <span id="cartBadge"
-                        class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center bg-brand-red text-white text-[11px] font-bold rounded-full shadow-sm">
+                          th:text="${session.VPA_CART != null ? #aggregates.sum(session.VPA_CART.values().![qty]) : 0}"
+                          class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center bg-brand-red text-white text-[11px] font-bold rounded-full shadow-sm">
                         0
                     </span>
                 </button>
@@ -535,6 +536,184 @@
             </div>
         </div>
     </div>
+    
+    <!-- POPUP GIỎ HÀNG TRƯỢT TỪ BÊN PHẢI (CART DRAWER) -->
+    <div id="cart-drawer-overlay" onclick="toggleCart(false)"
+         class="fixed inset-0 bg-black/60 z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer"
+           class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Header của Popup -->
+        <div class="bg-brand-white text-black px-5 py-4 flex items-center justify-between border-slate-800">
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+                </span>
+                <h3 class="text-sm font-extrabold tracking-wider">
+                    Giỏ Hàng Thiết Bị (<span id="drawer-cart-count">0</span>)
+                </h3>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-xl leading-none px-2 cursor-pointer">
+                ✕
+            </button>
+        </div>
+
+        <!-- Danh sách sản phẩm trong giỏ -->
+        <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
+            <p class="text-center text-sm text-slate-500 py-10">Giỏ hàng của bạn đang trống.</p>
+        </div>
+
+        <!-- Footer Tổng tiền & Nút Thanh toán -->
+        <div class="p-4 bg-white border-t border-slate-200 space-y-3">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 font-medium">Tạm tính:</span>
+                <span id="drawer-cart-total" class="text-lg font-extrabold text-brand-red">0 đ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="toggleCart(false)"
+                        class="py-2.5 px-4 border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 uppercase tracking-wider transition cursor-pointer">
+                    Mua thêm
+                </button>
+                <a th:href="@{/thanh-toan}"
+                   class="py-2.5 px-4 bg-brand-red hover:bg-red-700 text-white text-xs font-bold text-center uppercase tracking-wider transition">
+                    Đặt Hàng Ngay →
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- JAVASCRIPT XỬ LÝ GIỎ HÀNG -->
+    <script>
+        const cartOverlay = document.getElementById('cart-drawer-overlay');
+        const cartDrawer = document.getElementById('cart-drawer');
+
+        // Hàm mở/đóng Popup khớp với onclick="toggleCart(true)" trên Header
+        function toggleCart(show) {
+            if (show) {
+                cartOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    cartOverlay.classList.remove('opacity-0');
+                    cartDrawer.classList.remove('-translate-x-full');
+                }, 10);
+            } else {
+                cartOverlay.classList.add('opacity-0');
+                cartDrawer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    cartOverlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function formatVND(amount) {
+            if (!amount || amount <= 0) return 'Liên hệ';
+            return Number(amount).toLocaleString('vi-VN') + ' đ';
+        }
+
+        // Cập nhật số lượng trên #cartBadge + Render danh sách sản phẩm trong Popup (Có nút + / -)
+        function updateCartUI(data) {
+            document.getElementById('cartBadge').textContent = data.totalQuantity;
+            document.getElementById('drawer-cart-count').textContent = data.totalQuantity;
+            document.getElementById('drawer-cart-total').textContent = formatVND(data.totalAmount);
+
+            const container = document.getElementById('cart-drawer-items');
+            if (!data.items || data.items.length === 0) {
+                container.innerHTML = '<p class="text-center text-sm text-slate-500 py-10">Giỏ hàng của bạn đang trống.</p>';
+                return;
+            }
+
+            container.innerHTML = data.items.map(item => `
+                <div class="flex gap-3 bg-white p-3 border border-slate-200 shadow-sm">
+                    <img src="${item.urlImage || '/product_image/product_default.png'}" alt="${item.name}"
+                         class="w-16 h-16 object-contain border border-slate-100 shrink-0 bg-white p-1">
+                    <div class="flex-1 min-w-0">
+                        <a href="/san-pham/${item.slug}-sid${item.productId}.html"
+                           class="block text-xs font-bold text-slate-900 hover:text-brand-red line-clamp-2">
+                            ${item.name}
+                        </a>
+                        <div class="mt-2 flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-brand-red">${formatVND(item.price)}</span>
+                            
+                            <!-- Bộ nút Tăng / Giảm số lượng -->
+                            <div class="flex items-center border border-slate-300 bg-slate-50">
+                                <button type="button" onclick="changeCartQty(${item.productId}, ${item.qty - 1})"
+                                        class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-brand-dark hover:text-white font-bold text-xs transition cursor-pointer">
+                                    −
+                                </button>
+                                <span class="w-8 text-center font-mono text-xs font-bold text-slate-900 bg-white border-x border-slate-300 py-0.5">
+                                    ${item.qty}
+                                </span>
+                                <button type="button" onclick="changeCartQty(${item.productId}, ${item.qty + 1})"
+                                        class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-brand-dark hover:text-white font-bold text-xs transition cursor-pointer">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="removeCartItem(${item.productId})" title="Xóa khỏi giỏ"
+                            class="text-slate-400 hover:text-brand-red text-xs self-start px-1 cursor-pointer">
+                        ✕
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Hàm gọi API khi bấm nút + hoặc -
+        function changeCartQty(productId, newQty) {
+            fetch(`/api/cart/update?productId=${productId}&qty=${newQty}`, {
+                method: 'POST'
+            })
+            .then(res => res.json())
+            .then(data => updateCartUI(data))
+            .catch(err => console.error('Lỗi cập nhật số lượng:', err));
+        }
+
+
+        // Bắt sự kiện click tất cả các nút .btn-add-cart
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('.btn-add-cart');
+            if (!btn) return;
+
+            const productId = btn.getAttribute('data-id');
+            if (!productId) return;
+
+            const originalText = btn.textContent;
+            btn.textContent = 'Đang thêm...';
+            btn.disabled = true;
+
+            fetch(`/api/cart/add?productId=${productId}&qty=1`, {
+                method: 'POST'
+            })
+            .then(res => res.json())
+            .then(data => {
+                updateCartUI(data);
+                toggleCart(true); // Tự động trượt mở Popup giỏ hàng bên phải
+            })
+            .catch(err => console.error('Lỗi thêm giỏ hàng:', err))
+            .finally(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            });
+        });
+
+        // Xóa sản phẩm trong Popup
+        function removeCartItem(productId) {
+            fetch(`/api/cart/remove?productId=${productId}`, {
+                method: 'POST'
+            })
+            .then(res => res.json())
+            .then(data => updateCartUI(data));
+        }
+
+        // Load dữ liệu giỏ hàng hiện tại khi tải trang
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('/api/cart')
+                .then(res => res.json())
+                .then(data => updateCartUI(data));
+        });
+    </script>
+
     <!-- PHẦN KHUNG HỘP CHAT CHÍNH ('footer_block_chat_online') -->
     <th:block th:if="${cmsBlock != null}" 
               th:utext="${cmsBlock.getBlock('footer_block_chat_online')}">

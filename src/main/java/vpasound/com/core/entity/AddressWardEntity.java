@@ -18,7 +18,7 @@ import lombok.Setter;
 
 @Entity
 @Table(
-	name = "vpa_ward",
+	name = "address_ward",
 	indexes = {
 	        @Index(name = "idx_ward_district_id", columnList = "district_id")
     }
@@ -42,5 +42,5 @@ public class AddressWardEntity {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "district_id", nullable = true)
-    private AddressDistrictEntity vpa_district;
+    private AddressDistrictEntity address_district;
 }

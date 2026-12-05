@@ -20,7 +20,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vha_users")
+@Table(name = "customer_users")
 @Getter
 @Setter
 @NoArgsConstructor

@@ -17,13 +17,13 @@ public class WebConfig implements WebMvcConfigurer{
 	
 	@Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/image_product/**")
-                .addResourceLocations("classpath:/static/images/products");
+		registry.addResourceHandler("/product_image/**")
+        .addResourceLocations("file:public/uploads/product_images/");
         
-        registry.addResourceHandler("/image_brand/**")
+        registry.addResourceHandler("/brand_image/**")
         .addResourceLocations("classpath:/static/images/brands");
         
-        registry.addResourceHandler("/image_user/**")
+        registry.addResourceHandler("/user_image/**")
         .addResourceLocations("classpath:/static/images/users");
     }
 	

@@ -16,7 +16,7 @@ import vpasound.com.core.helper.AddressSnapshot;
 @Entity
 @Getter
 @Setter
-@Table(name = "vha_orders")
+@Table(name = "sale_orders")
 public class OrderEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -69,4 +69,10 @@ public class OrderEntity {
 	
 	@Column(name = "receiver_name")
 	public String receiverName;
+	
+	@Column(name = "receiver_phone")
+	public String receiverPhone;
+	
+	@Column(name = "receiver_email")
+	public String receiverEmail;
 }
