@@ -17,7 +17,7 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <a th:href="@{${urlSecretKey.url('/backend/contents/news/create')}}"
-                       class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-4 py-2.5 rounded shadow-sm transition flex items-center gap-2">
+                       class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-4 py-2.5 shadow-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i>
                         <span>Add New Post</span>
                     </a>
@@ -26,10 +26,10 @@
 
             <!-- Thanh lọc & Tìm kiếm -->
             <form th:action="@{${urlSecretKey.url('/backend/contents/news')}}" method="get"
-                  class="bg-white border border-slate-300 p-3 mb-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  class="bg-white border border-slate-300 p-3 pl-[0px] mb-4 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div class="flex items-center gap-3 flex-wrap">
                     <select name="category" onchange="this.form.submit()"
-                            class="bg-white border text-slate-700 rounded px-3 py-1.5 focus:outline-none">
+                            class="bg-white border text-slate-700 px-3 py-1.5 focus:outline-none">
                         <option value="" th:selected="${currentCategory == ''}">-- Tất cả chuyên mục --</option>
                         <option value="TIN_TUC" th:selected="${currentCategory == 'TIN_TUC'}">Tin tức & Sự kiện</option>
                         <option value="DU_AN" th:selected="${currentCategory == 'DU_AN'}">Dự án lắp đặt âm thanh</option>
@@ -38,7 +38,7 @@
 
                     <div class="relative w-64">
                         <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm tiêu đề bài viết..."
-                               class="w-full pl-3 pr-8 py-1.5 border rounded text-xs focus:outline-none focus:border-orange-500">
+                               class="w-full pl-3 pr-8 py-1.5 border text-xs focus:outline-none focus:border-orange-500">
                         <button type="submit" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-orange-600">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>

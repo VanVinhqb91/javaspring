@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import jakarta.transaction.Transactional;
 import vpasound.com.core.entity.ProductEntity;
@@ -47,4 +48,14 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
     @EntityGraph(attributePaths = {"brand"})
     Page<ProductEntity> findAllByStatus(Integer status, Pageable pageable);
 
+    @EntityGraph(attributePaths = {"brand", "attributeValues", "attributeValues.attribute"})
+    @Query("SELECT p FROM ProductEntity p WHERE p.brandId = :brandId AND p.status = 1 " +
+           "AND (:minPrice IS NULL OR p.price >= :minPrice) " +
+           "AND (:maxPrice IS NULL OR p.price <= :maxPrice)")
+    Page<ProductEntity> findProductsByBrandFilter(
+            @Param("brandId") Integer brandId,
+            @Param("minPrice") Integer minPrice,
+            @Param("maxPrice") Integer maxPrice,
+            Pageable pageable
+    );
 }

@@ -3,135 +3,302 @@
 
 <head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
 
-<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col bg-[#f1f3f5]">
     <div class="flex flex-1">
         <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
-        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+
+        <main class="ml-24 flex-1 flex flex-col min-w-0">
             <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
 
             <form th:action="@{${urlSecretKey.url('/backend/contents/news/save')}}"
                   th:object="${news}"
                   method="post"
-                  enctype="multipart/form-data">
+                  enctype="multipart/form-data"
+                  class="flex-1 flex flex-col">
 
                 <input type="hidden" th:field="*{id}">
                 <input type="hidden" th:field="*{thumbnail}">
 
-                <!-- Thanh Action Bar trên cùng -->
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                    <h1 class="text-2xl font-light text-slate-800">
-                        <b th:text="${news.id == null ? 'New Post (Thêm Bài Viết)' : 'Edit Post: ' + news.title}"></b>
-                    </h1>
-                    <div class="flex items-center gap-2 text-xs">
+                <!-- 1. TOP TOOLBAR CỐ ĐỊNH -->
+                <div class="bg-white border-b border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
+                    <div class="flex items-center gap-3">
                         <a th:href="@{${urlSecretKey.url('/backend/contents/news')}}"
-                           class="bg-[#e3e3e3] hover:bg-[#d5d5d5] text-slate-700 font-semibold px-4 py-2.5 border border-slate-300">
-                            ← Back
+                           class="w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
                         </a>
-                        <button type="submit" name="action" value="saveAndContinue"
-                                class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-4 py-2.5 cursor-pointer">
-                            Save & Continue Edit
+                        <div>
+                            <h1 class="text-sm font-bold text-slate-900">
+                                [[${news.id == null ? 'Soạn bài viết mới' : 'Chỉnh sửa bài viết #' + news.id}]]
+                            </h1>
+                            <span class="text-[11px] text-slate-400 font-mono">Chế độ xem trước trực tiếp (Split-Screen)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 text-xs">
+                        <!-- Nút bật/tắt khung xem trước trên màn hình nhỏ -->
+                        <button type="button" onclick="togglePreviewPane()"
+                                class="px-3 py-2 border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer hidden xl:inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-columns"></i>
+                            <span id="togglePreviewText">Ẩn xem trước</span>
                         </button>
+
+                        <button type="submit" name="action" value="saveAndContinue"
+                                class="px-4 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold cursor-pointer">
+                            Lưu nháp
+                        </button>
+
                         <button type="submit" name="action" value="saveAndClose"
-                                class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold px-5 py-2.5 cursor-pointer">
-                            Save Post
+                                class="px-5 py-2 bg-[#eb5202] hover:bg-[#ba4102] text-white font-bold uppercase tracking-wider shadow-sm cursor-pointer">
+                            Xuất bản ngay
                         </button>
                     </div>
                 </div>
 
-                <!-- Lưới nhập liệu 2 cột -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start text-xs">
-                    
-                    <!-- Cột trái (8 cột): Nội dung bài viết -->
-                    <div class="lg:col-span-8 bg-white border border-slate-300 p-6 shadow-sm space-y-4">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Tiêu đề bài viết <span class="text-red-600">*</span></label>
-                            <input type="text" th:field="*{title}" required
-                                   placeholder="VD: Bàn giao hệ thống âm thanh Line Array sân khấu ngoài trời tại Quảng Trị..."
-                                   class="w-full border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-[#eb5202]">
-                        </div>
+                <!-- 2. KHÔNG GIAN CHIA ĐÔI (TRÁI: NHẬP LIỆU | PHẢI: LIVE PREVIEW) -->
+                <div class="flex-1 grid grid-cols-1 xl:grid-cols-5 gap-0">
 
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Đường dẫn tĩnh (Slug - Tự động tạo nếu để trống)</label>
-                            <input type="text" th:field="*{slug}"
-                                   placeholder="ban-giao-he-thong-am-thanh-line-array..."
-                                   class="w-full border border-slate-300 px-3.5 py-2 text-xs font-mono bg-slate-50 focus:outline-none focus:border-[#eb5202]">
-                        </div>
-
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Mô tả ngắn (Summary)</label>
-                            <textarea th:field="*{summary}" rows="3"
-                                      placeholder="Đoạn tóm tắt ngắn hiển thị ở danh sách tin tức..."
-                                      class="w-full border border-slate-300 p-3 text-sm focus:outline-none focus:border-[#eb5202]"></textarea>
-                        </div>
-
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nội dung chi tiết bài viết <span class="text-red-600">*</span></label>
-                            <textarea id="newsContentEditor" th:field="*{content}" rows="16" required
-                                      placeholder="Nhập nội dung bài viết (Hỗ trợ HTML / trình soạn thảo)..."
-                                      class="w-full border border-slate-300 p-3 text-sm focus:outline-none focus:border-[#eb5202]"></textarea>
-                        </div>
-                    </div>
-
-                    <!-- Cột phải (4 cột): Cấu hình chuyên mục, Ảnh đại diện & SEO -->
-                    <div class="lg:col-span-4 space-y-5">
+                    <!-- ===================================================== -->
+                    <!-- CỘT TRÁI (6 CỘT): KHU VỰC BIÊN TẬP & CẤU HÌNH NHANH   -->
+                    <!-- ===================================================== -->
+                    <div id="editorLeftPane" class="xl:col-span-3 p-6 space-y-5 overflow-y-auto border-r border-slate-200 bg-white">
                         
-                        <div class="bg-white border border-slate-300 p-5 shadow-sm space-y-4">
-                            <h3 class="font-bold text-sm text-slate-800 pb-2 border-b border-slate-200 uppercase">Phân Loại & Trạng Thái</h3>
-
+                        <!-- Hàng chọn nhanh Chuyên mục, Trạng thái, Tác giả -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 border border-slate-200 text-xs">
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1">Chuyên mục</label>
-                                <select th:field="*{category}" class="w-full border border-slate-300 px-3 py-2 text-sm bg-white">
+                                <label class="block font-bold text-slate-500 uppercase text-[10px] mb-1">Chuyên mục</label>
+                                <select id="categorySelect" th:field="*{category}"
+                                        class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 font-semibold text-slate-800">
                                     <option value="TIN_TUC">Tin tức & Sự kiện</option>
-                                    <option value="DU_AN">Dự án lắp đặt âm thanh</option>
-                                    <option value="KY_THUAT">Kiến thức & Kỹ thuật Audio</option>
+                                    <option value="DU_AN">Dự án lắp đặt</option>
+                                    <option value="KY_THUAT">Kỹ thuật Audio</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block font-bold text-slate-700 mb-1">Tác giả</label>
-                                <input type="text" th:field="*{author}" class="w-full border border-slate-300 px-3 py-2 text-sm">
-                            </div>
-
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Trạng thái hiển thị</label>
-                                <select th:field="*{status}" class="w-full border border-slate-300 px-3 py-2 text-sm bg-white">
-                                    <option value="1">Enabled (Công khai)</option>
-                                    <option value="0">Disabled (Bản nháp / Ẩn)</option>
+                                <label class="block font-bold text-slate-500 uppercase text-[10px] mb-1">Trạng thái</label>
+                                <select th:field="*{status}"
+                                        class="w-full bg-white border border-slate-300 px-2.5 py-1.5 font-semibold text-slate-800">
+                                    <option value="1">Công khai</option>
+                                    <option value="0">Bản nháp / Ẩn</option>
                                 </select>
                             </div>
 
-                            <label class="inline-flex items-center cursor-pointer pt-1">
-                                <input type="checkbox" th:field="*{isFeatured}" class="w-4 h-4 accent-[#eb5202]">
-                                <span class="ml-2 font-bold text-slate-700">Ghim bài viết nổi bật (Featured)</span>
+                            <div>
+                                <label class="block font-bold text-slate-500 uppercase text-[10px] mb-1">Tác giả</label>
+                                <input type="text" id="authorInput" th:field="*{author}"
+                                       class="w-full bg-white border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Tiêu đề & Slug -->
+                        <div class="space-y-2">
+                            <div class="flex flex-col gap-1.5 text-xs font-mono text-slate-500">
+                                <span class="font-bold text-slate-700">Title:</span>
+                                <input type="text" id="titleInput" th:field="*{title}" required
+                                       placeholder="Nhập tiêu đề bài viết..."
+                                       class="w-full text-sm bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2 focus:outline-none">
+                            </div>
+                            
+                            <div class="flex flex-col gap-1.5 text-xs font-mono text-slate-500">
+                                <span class="font-bold text-slate-700">Slug:</span>
+                                <input type="text" id="slugInput" th:field="*{slug}"
+                                       placeholder="tu-dong-tao-slug"
+                                       class="w-full text-sm bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Chọn ảnh Cover gọn gàng -->
+                        <div class="flex items-center justify-between gap-4 p-3 border border-dashed border-slate-300 bg-slate-50/60 text-xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-slate-200 flex items-center justify-center text-slate-600 shrink-0">
+                                    <i class="fa-regular fa-image text-base"></i>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-slate-800">Ảnh đại diện bài viết</span>
+                                    <span class="text-[11px] text-slate-500">Hiển thị ngay ở khung xem trước bên phải</span>
+                                </div>
+                            </div>
+                            <label class="px-3.5 py-2 bg-slate-900 hover:bg-[#eb5202] text-white font-semibold cursor-pointer transition shrink-0">
+                                Chọn ảnh
+                                <input type="file" id="imageInput" name="imageFile" accept="image/*" class="hidden">
                             </label>
                         </div>
 
-                        <!-- Ảnh đại diện -->
-                        <div class="bg-white border border-slate-300 p-5 shadow-sm space-y-3">
-                            <h3 class="font-bold text-sm text-slate-800 pb-2 border-b border-slate-200 uppercase">Ảnh Đại Diện (Thumbnail)</h3>
-                            <div th:if="${news.thumbnail != null}" class="border border-slate-200 p-2 bg-slate-50">
-                                <img th:src="${news.thumbnail}" class="w-full h-40 object-cover" alt="Preview">
-                            </div>
-                            <input type="file" name="imageFile" accept="image/*"
-                                   class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:border-0 file:bg-slate-800 file:text-white file:font-semibold hover:file:bg-[#eb5202] cursor-pointer">
+                        <!-- Tóm tắt -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tóm tắt ngắn (Sapo)</label>
+                            <textarea id="summaryInput" th:field="*{summary}" rows="2"
+                                      placeholder="Đoạn mở đầu tóm tắt bài viết..."
+                                      class="w-full border-solid !border !border-slate-300 bg-white  p-3 text-sm focus:outline-none"></textarea>
                         </div>
 
-                        <!-- Cấu hình SEO -->
-                        <div class="bg-white border border-slate-300 p-5 shadow-sm space-y-3">
-                            <h3 class="font-bold text-sm text-slate-800 pb-2 border-b border-slate-200 uppercase">Tối Ưu SEO</h3>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Meta Title</label>
-                                <input type="text" th:field="*{seoMetaTitle}" class="w-full border border-slate-300 px-3 py-1.5 text-xs">
+                        <!-- Nội dung chính -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-slate-700 uppercase">Nội dung bài viết (Hỗ trợ HTML) *</label>
+                                <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer text-amber-700 font-semibold">
+                                    <input type="checkbox" th:field="*{isFeatured}" class="accent-[#eb5202]">
+                                    <span>Ghim nổi bật</span>
+                                </label>
                             </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Meta Description</label>
-                                <textarea th:field="*{seoMetaDescription}" rows="3" class="w-full border border-slate-300 p-2 text-xs"></textarea>
+                            <textarea id="contentInput" th:field="*{content}" rows="14" required
+                                      placeholder="<p>Nhập nội dung bài viết tại đây...</p>"
+                                      class="w-full border border-solid !border !border-slate-300 p-3.5 text-sm font-mono leading-relaxed focus:outline-none focus:border-[#eb5202]"></textarea>
+                        </div>
+
+                        <!-- Accordion SEO thu gọn (Bấm mới mở ra để không rối mắt) -->
+                        <details class="border border-slate-200 bg-slate-50/70" open>
+                            <summary class="px-4 py-3 text-xs font-bold text-slate-800 cursor-pointer select-none flex items-center justify-between">
+                                <span><i class="fa-brands fa-google text-[#eb5202] mr-1.5"></i> Cấu hình thẻ SEO (Meta Title & Description)</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                            </summary>
+                            <div class="p-4 pt-1 space-y-3 text-xs border-t border-slate-200 bg-white">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Meta Title</label>
+                                    <input type="text" th:field="*{seoMetaTitle}" class="w-full border border-solid !border !border-slate-300 px-3 py-1.5 !rounded-none focus:!outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Meta Description</label>
+                                    <textarea th:field="*{seoMetaDescription}" rows="2" class="w-full border border-solid !border !border-slate-300 p-2 !rounded-none focus:!outline-none"></textarea>
+                                </div>
                             </div>
+                        </details>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- CỘT PHẢI (6 CỘT): XEM TRƯỚC BÀI VIẾT NHƯ WEB THẬT     -->
+                    <!-- ===================================================== -->
+                    <div id="previewRightPane" class="xl:col-span-2 p-6 sm:p-8 bg-[#f8f9fa] overflow-y-auto">
+                        <div class="max-w-2xl mx-auto">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                                    ● Live Preview — Giao diện khách hàng xem
+                                </span>
+                            </div>
+
+                            <!-- Khung giả lập trang bài viết ngoài website VPA Sound -->
+                            <article class="bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+                                <!-- Badge chuyên mục -->
+                                <span id="previewCategoryBadge"
+                                      class="inline-block px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white mb-3">
+                                    TIN TỨC & SỰ KIỆN
+                                </span>
+
+                                <!-- Tiêu đề bài viết -->
+                                <h2 id="previewTitle" class="text-2xl font-extrabold text-slate-900 leading-snug mb-3"
+                                    th:text="${!#strings.isEmpty(news.title) ? news.title : 'Tiêu đề bài viết sẽ hiển thị nổi bật tại đây...'}">
+                                </h2>
+
+                                <!-- Thông tin tác giả & ngày đăng -->
+                                <div class="flex items-center gap-3 text-xs text-slate-500 pb-4 mb-5 border-b border-slate-100">
+                                    <span>Đăng bởi: <strong id="previewAuthor" class="text-slate-800" th:text="${news.author ?: 'Kỹ Thuật VPA Sound'}"></strong></span>
+                                    <span>•</span>
+                                    <span>Hôm nay</span>
+                                </div>
+
+                                <!-- Ảnh đại diện -->
+                                <div id="previewImageWrapper"
+                                     th:classappend="${news.thumbnail == null or #strings.isEmpty(news.thumbnail)} ? 'hidden' : ''"
+                                     class="mb-5 border border-slate-100 overflow-hidden">
+                                    <img id="previewImage"
+                                         th:src="${news.thumbnail != null ? news.thumbnail : ''}"
+                                         class="w-full max-h-80 object-cover" alt="Cover">
+                                </div>
+
+                                <!-- Đoạn Sapo in đậm -->
+                                <p id="previewSummary"
+                                   th:classappend="${#strings.isEmpty(news.summary)} ? 'hidden' : ''"
+                                   th:text="${news.summary}"
+                                   class="text-sm font-semibold text-slate-700 bg-slate-50 p-3.5 border-l-4 border-red-600 mb-5 leading-relaxed">
+                                </p>
+
+                                <!-- Nội dung bài viết -->
+                                <div id="previewContent"
+                                     class="prose prose-sm max-w-none text-slate-700 leading-relaxed space-y-3">
+                                    <th:block th:if="${!#strings.isEmpty(news.content)}" th:utext="${news.content}"></th:block>
+                                    <p th:if="${#strings.isEmpty(news.content)}" class="text-slate-400 italic">
+                                        Nội dung bài viết bạn soạn bên trái sẽ tự động hiển thị định dạng tại đây...
+                                    </p>
+                                </div>
+                            </article>
                         </div>
                     </div>
+
                 </div>
             </form>
         </main>
     </div>
+
+    <script>
+        const titleInput = document.getElementById('titleInput');
+        const slugInput = document.getElementById('slugInput');
+        const categorySelect = document.getElementById('categorySelect');
+        const authorInput = document.getElementById('authorInput');
+        const summaryInput = document.getElementById('summaryInput');
+        const contentInput = document.getElementById('contentInput');
+
+        function toSlug(str) {
+            return str.toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/[^a-z0-9\s-]/g, '')
+                .trim().replace(/\s+/g, '-').replace(/-+/g, '-');
+        }
+
+        // Đồng bộ dữ liệu sang khung Live Preview bên phải
+        titleInput.addEventListener('input', function () {
+            if (!slugInput.dataset.manual) slugInput.value = toSlug(this.value);
+            document.getElementById('previewTitle').textContent = this.value.trim() || 'Tiêu đề bài viết sẽ hiển thị nổi bật tại đây...';
+        });
+
+        slugInput.addEventListener('input', () => slugInput.dataset.manual = 'true');
+
+        categorySelect.addEventListener('change', function () {
+            const labels = { 'TIN_TUC': 'TIN TỨC & SỰ KIỆN', 'DU_AN': 'DỰ ÁN LẮP ĐẶT', 'KY_THUAT': 'KỸ THUẬT AUDIO' };
+            document.getElementById('previewCategoryBadge').textContent = labels[this.value] || 'TIN TỨC';
+        });
+
+        authorInput.addEventListener('input', function () {
+            document.getElementById('previewAuthor').textContent = this.value.trim() || 'Kỹ Thuật VPA Sound';
+        });
+
+        summaryInput.addEventListener('input', function () {
+            const el = document.getElementById('previewSummary');
+            if (this.value.trim()) {
+                el.textContent = this.value;
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        });
+
+        contentInput.addEventListener('input', function () {
+            const el = document.getElementById('previewContent');
+            el.innerHTML = this.value.trim() || '<p class="text-slate-400 italic">Nội dung bài viết bạn soạn bên trái sẽ tự động hiển thị định dạng tại đây...</p>';
+        });
+
+        // Preview ảnh khi chọn file
+        document.getElementById('imageInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                document.getElementById('previewImage').src = ev.target.result;
+                document.getElementById('previewImageWrapper').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Ẩn/Hiện cột xem trước khi cần mở rộng khung viết
+        function togglePreviewPane() {
+            const left = document.getElementById('editorLeftPane');
+            const right = document.getElementById('previewRightPane');
+            const label = document.getElementById('togglePreviewText');
+            const isHidden = right.classList.toggle('hidden');
+            
+            left.classList.toggle('xl:col-span-3', !isHidden);
+            left.classList.toggle('xl:col-span-5', isHidden);
+            label.textContent = isHidden ? 'Hiện xem trước' : 'Ẩn xem trước';
+        }
+    </script>
 </body>
 </html>

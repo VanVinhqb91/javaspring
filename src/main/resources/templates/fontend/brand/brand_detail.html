@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://ultraq.net.nz"
+      layout:decorate="~{fontend/layout}">
+<head>
+    <title th:text="${brand.name + ' Chính Hãng - Thiết Bị Âm Thanh VPA Sound'}">Thương Hiệu - VPA Sound</title>
+</head>
+<body>
+<div layout:fragment="content" class="bg-[#f8f9fa] min-h-screen pb-16 text-slate-800">
+
+    <div class="max-w-7xl mx-auto px-4 pt-6">
+
+        <!-- 2. KHỐI THÔNG TIN THƯƠNG HIỆU (CLEAN EDITORIAL CARD) -->
+        <section class="bg-white border border-slate-200 border-l-4 border-l-brand-red p-6 sm:p-8 mb-6 shadow-2xs">
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-8">
+                
+                <!-- Khung Logo Hãng -->
+                <div th:if="${brand.urlLogo != null and !#strings.isEmpty(brand.urlLogo)}"
+                     class="w-44 h-28 bg-slate-50/70 border border-slate-200 p-4 flex items-center justify-center shrink-0">
+                    <img th:src="${brand.urlLogo}" th:alt="${brand.name}" class="max-w-full max-h-full object-contain">
+                </div>
+                <div th:if="${brand.urlLogo == null or #strings.isEmpty(brand.urlLogo)}"
+                     class="w-44 h-28 bg-slate-900 text-white flex items-center justify-center font-black text-2xl uppercase tracking-wider shrink-0 px-4 text-center">
+                    <span th:text="${brand.name}">FAITAL PRO</span>
+                </div>
+
+                <!-- Nội dung giới thiệu hãng -->
+                <div class="flex-1 min-w-0 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="bg-red-50 text-brand-red border border-red-200 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5">
+                            Đại Lý Ủy Quyền Chính Hãng
+                        </span>
+                        <span class="text-xs text-slate-400">
+                            • <strong class="text-slate-800" th:text="${productPage.totalElements}">0</strong> sản phẩm đang phân phối
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"
+                        th:text="${'Thiết Bị Âm Thanh ' + brand.name}">
+                        Thiết Bị Âm Thanh FaitalPRO
+                    </h1>
+
+                    <div th:if="${brand.description != null and !#strings.isEmpty(brand.description)}"
+                         th:utext="${brand.description}"
+                         class="text-sm text-slate-600 leading-relaxed max-w-4xl">
+                    </div>
+                    <p th:if="${brand.description == null or #strings.isEmpty(brand.description)}"
+                       class="text-sm text-slate-600 leading-relaxed max-w-4xl">
+                        Danh mục thiết bị âm thanh chuyên nghiệp mang thương hiệu <strong class="text-slate-900" th:text="${brand.name}"></strong> tại VPA Sound & Lighting — cam kết hàng nhập khẩu chính ngạch, đầy đủ chứng từ CO/CQ và hỗ trợ kỹ thuật phối ghép chuyên sâu.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. THANH LỌC KHOẢNG GIÁ & SẮP XẾP THỐNG NHẤT -->
+        <div class="bg-white border border-slate-200 px-4 py-3 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs shadow-2xs">
+            
+            <!-- Các nút chọn nhanh khoảng giá -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-500 uppercase tracking-wider mr-1">Mức giá:</span>
+
+                <a th:href="@{|/brand/${brand.slug}|(sort=${currentSort})}"
+                   th:classappend="${minPrice == null and maxPrice == null} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    Tất cả
+                </a>
+
+                <a th:href="@{|/brand/${brand.slug}|(maxPrice=5000000, sort=${currentSort})}"
+                   th:classappend="${maxPrice == 5000000} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    Dưới 5 triệu
+                </a>
+
+                <a th:href="@{|/brand/${brand.slug}|(minPrice=5000000, maxPrice=10000000, sort=${currentSort})}"
+                   th:classappend="${minPrice == 5000000 and maxPrice == 10000000} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    5 – 10 triệu
+                </a>
+
+                <a th:href="@{|/brand/${brand.slug}|(minPrice=10000000, maxPrice=20000000, sort=${currentSort})}"
+                   th:classappend="${minPrice == 10000000 and maxPrice == 20000000} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    10 – 20 triệu
+                </a>
+
+                <a th:href="@{|/brand/${brand.slug}|(minPrice=20000000, sort=${currentSort})}"
+                   th:classappend="${minPrice == 20000000 and maxPrice == null} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    Trên 20 triệu
+                </a>
+            </div>
+
+            <!-- Sắp xếp -->
+            <form th:action="@{|/brand/${brand.slug}|}" method="get" class="flex items-center justify-between lg:justify-end gap-2.5">
+                <input type="hidden" name="minPrice" th:if="${minPrice != null}" th:value="${minPrice}">
+                <input type="hidden" name="maxPrice" th:if="${maxPrice != null}" th:value="${maxPrice}">
+                <label class="font-bold text-slate-500 uppercase tracking-wider">Sắp xếp:</label>
+                <select name="sort" onchange="this.form.submit()"
+                        class="border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 focus:outline-none focus:border-brand-red cursor-pointer">
+                    <option value="newest" th:selected="${currentSort == 'newest'}">Mới nhất</option>
+                    <option value="bestseller" th:selected="${currentSort == 'bestseller'}">Bán chạy nhất</option>
+                    <option value="price_asc" th:selected="${currentSort == 'price_asc'}">Giá thấp đến cao</option>
+                    <option value="price_desc" th:selected="${currentSort == 'price_desc'}">Giá cao đến thấp</option>
+                </select>
+            </form>
+        </div>
+
+        <!-- 4. LƯỚI SẢN PHẨM 4 CỘT CÂN ĐỐI -->
+        <div th:if="${products == null or products.isEmpty()}"
+             class="bg-white border border-slate-200 p-14 text-center">
+            <p class="text-base font-bold text-slate-900">Không tìm thấy thiết bị nào thuộc thương hiệu này theo khoảng giá đã chọn.</p>
+            <a th:href="@{|/brand/${brand.slug}|}"
+               class="inline-block mt-4 px-5 py-2.5 bg-brand-red text-white text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition">
+                Xem tất cả thiết bị [[${brand.name}]]
+            </a>
+        </div>
+
+        <div th:if="${products != null and !products.isEmpty()}"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+            <article th:each="prod : ${products}"
+                     class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all duration-200 flex flex-col group">
+                
+                <!-- Khung ảnh sản phẩm -->
+                <div class="relative h-60 bg-white p-5 flex items-center justify-center border-b border-slate-100">
+                    <!-- Nhãn Thương hiệu tinh gọn -->
+                    <span class="absolute top-3 left-3 bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-extrabold px-2 py-0.5 uppercase tracking-wider"
+                          th:text="${brand.name}">
+                        FAITAL PRO
+                    </span>
+
+                    <!-- Nhãn % Giảm giá -->
+                    <span th:if="${prod.originalPrice != null and prod.price != null and prod.originalPrice > prod.price}"
+                          th:text="${'-' + T(java.lang.Math).round((prod.originalPrice - prod.price) * 100.0 / prod.originalPrice) + '%'}"
+                          class="absolute top-3 right-3 bg-brand-red text-white text-[11px] font-bold px-2 py-0.5">
+                        -15%
+                    </span>
+
+                    <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                       class="w-full h-full flex items-center justify-center">
+                        <img th:src="${prod.urlImage != null and !#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/images/no-image.png'}"
+                             th:alt="${prod.name}"
+                             onerror="this.onerror=null; this.src='/images/no-image.png';"
+                             class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                    </a>
+                </div>
+
+                <!-- Nội dung thẻ sản phẩm -->
+                <div class="p-4 flex-1 flex flex-col">
+                    <!-- Tên thiết bị -->
+                    <h2 class="text-[15px] font-bold text-slate-900 line-clamp-2 mb-2 group-hover:text-brand-red transition leading-snug">
+                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}" th:text="${prod.name}">
+                            Tên thiết bị âm thanh
+                        </a>
+                    </h2>
+
+                    <!-- Dòng thông số kỹ thuật EAV nối nhau bằng dấu chấm • -->
+                    <p th:if="${!prod.highlightAttributes.isEmpty()}"
+                       class="text-xs text-slate-500 mb-3 line-clamp-1">
+                        <th:block th:each="attr, iter : ${prod.highlightAttributes}">
+                            <span th:text="${attr.attrValue}">1.200W</span><span th:if="${!iter.last}" class="mx-1.5 text-slate-300">•</span>
+                        </th:block>
+                    </p>
+
+                    <!-- Giá & Nút thao tác -->
+                    <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span th:if="${prod.originalPrice != null and prod.price != null and prod.originalPrice > prod.price}"
+                                  th:text="${#numbers.formatInteger(prod.originalPrice, 1, 'POINT') + ' đ'}"
+                                  class="block text-[11px] text-slate-400 line-through">
+                            </span>
+                            <span th:if="${prod.price != null and prod.price > 0}"
+                                  th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                  class="text-base font-extrabold text-brand-red">
+                            </span>
+                            <span th:if="${prod.price == null or prod.price == 0}"
+                                  class="text-sm font-extrabold text-brand-red">
+                                Liên hệ
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <button type="button"
+                                    th:onclick="|addToCartQuick(${prod.id})|"
+                                    title="Thêm nhanh vào giỏ"
+                                    class="px-2.5 py-2 bg-slate-100 hover:bg-slate-800 text-slate-700 hover:text-white text-xs font-bold transition cursor-pointer">
+                                + Giỏ
+                            </button>
+                            <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                               class="px-3 py-2 bg-slate-900 group-hover:bg-brand-red text-white text-xs font-bold transition">
+                                Chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- 5. PHÂN TRANG -->
+        <div th:if="${productPage.totalPages > 1}" class="mt-10 flex items-center justify-center gap-1.5 text-xs">
+            <th:block th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}">
+                <a th:href="@{|/brand/${brand.slug}|(page=${i}, minPrice=${minPrice}, maxPrice=${maxPrice}, sort=${currentSort})}"
+                   th:text="${i + 1}"
+                   th:classappend="${i == productPage.number} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="w-9 h-9 border flex items-center justify-center transition">
+                    1
+                </a>
+            </th:block>
+        </div>
+
+    </div>
+
+    <script>
+        function addToCartQuick(productId) {
+            fetch('/api/cart/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `productId=${productId}&qty=1`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (typeof updateCartBadge === 'function' && data.totalQuantity !== undefined) {
+                    updateCartBadge(data.totalQuantity);
+                }
+                alert('Đã thêm thiết bị vào giỏ hàng!');
+            })
+            .catch(() => {
+                window.location.href = '/gio-hang';
+            });
+        }
+    </script>
+</div>
+</body>
+</html>

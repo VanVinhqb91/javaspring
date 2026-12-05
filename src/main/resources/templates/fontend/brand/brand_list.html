@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://ultraq.net.nz"
+      layout:decorate="~{fontend/layout}">
+<head>
+    <title>Thương Hiệu Phân Phối Chính Hãng - VPA Sound & Lighting</title>
+</head>
+<body>
+<div layout:fragment="content" class="bg-[#f8f9fa] min-h-screen pb-16 text-slate-800">
+
+    <!-- 1. BREADCRUMB -->
+    <div class="bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-xs text-slate-500">
+            <nav class="flex items-center gap-2">
+                <a th:href="@{/}" class="hover:text-brand-red transition">Trang chủ</a>
+                <span class="text-slate-300">/</span>
+                <span class="font-bold text-slate-900">Thương hiệu phân phối</span>
+            </nav>
+            <span class="hidden sm:inline font-mono text-[11px] text-slate-400">
+                OFFICIAL AUTHORIZED DEALER • CO/CQ CERTIFIED
+            </span>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 pt-6">
+
+        <!-- 2. HEADER GIỚI THIỆU HỆ THỐNG THƯƠNG HIỆU -->
+        <section class="bg-white border border-slate-200 border-l-4 border-l-brand-red p-6 sm:p-8 mb-6 shadow-2xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-3xl">
+                    <span class="inline-block bg-red-50 text-brand-red border border-red-200 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 mb-2">
+                        Đối Tác Toàn Cầu
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
+                        Thương Hiệu Thiết Bị Âm Thanh & Ánh Sáng
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        VPA Sound & Lighting tự hào là đối tác phân phối chính hãng của <strong class="text-slate-900" th:text="${brands != null ? brands.size() : 0}">0</strong> thương hiệu âm thanh, ánh sáng sân khấu và củ loa rời hàng đầu thế giới tại Việt Nam.
+                    </p>
+                </div>
+
+                <!-- Ô tìm nhanh tên thương hiệu -->
+                <div class="w-full lg:w-80 shrink-0">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Tìm kiếm nhanh thương hiệu:
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="brandSearchInput"
+                               placeholder="Nhập tên hãng (VD: FaitalPRO, Fane, P.Audio...)"
+                               class="w-full border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:bg-white focus:outline-none focus:border-brand-red">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THANH LỌC NHANH THEO CHỮ CÁI A - Z -->
+        <div class="bg-white border border-slate-200 p-3 mb-6 flex flex-wrap items-center gap-1.5 text-xs font-mono">
+            <span class="font-sans font-bold text-slate-500 uppercase px-2">Lọc A–Z:</span>
+            <button type="button" onclick="filterByLetter('ALL', this)"
+                    class="letter-btn active px-3 py-1.5 border border-brand-red bg-brand-red text-white font-bold cursor-pointer transition">
+                Tất cả
+            </button>
+            <th:block th:each="ch : ${#strings.arraySplit('A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z', ',')}">
+                <button type="button"
+                        th:data-letter="${ch}"
+                        onclick="filterByLetter(this.dataset.letter, this)"
+                        class="letter-btn w-8 py-1.5 border border-slate-200 bg-white hover:border-slate-900 text-slate-700 font-bold cursor-pointer transition">
+                    [[${ch}]]
+                </button>
+            </th:block>
+        </div>
+
+        <!-- 4. LƯỚI HIỂN THỊ TẤT CẢ THƯƠNG HIỆU -->
+        <div th:if="${brands == null or brands.isEmpty()}"
+             class="bg-white border border-slate-200 p-12 text-center text-sm text-slate-500">
+            Hiện chưa có thương hiệu nào được cập nhật.
+        </div>
+
+        <!-- 3. LƯỚI TRƯNG BÀY THƯƠNG HIỆU (ARCHITECTURAL SHOWCASE GRID) -->
+        <section class="max-w-7xl mx-auto py-10 sm:py-0">
+
+            <div th:if="${brands == null or brands.isEmpty()}"
+                 class="border border-slate-200 p-16 text-center bg-slate-50">
+                <p class="text-base font-bold text-slate-800 uppercase">Hiện chưa có thương hiệu nào được kích hoạt.</p>
+            </div>
+
+            <div th:if="${brands != null and !brands.isEmpty()}"
+                 id="brandGridContainer"
+                 class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                
+                <a th:each="b : ${brands}"
+                   th:href="@{|/thuong-hieu/${b.slug}|}"
+                   th:data-name="${#strings.toLowerCase(b.name)}"
+                   th:data-first="${#strings.toUpperCase(#strings.substring(b.name, 0, 1))}"
+                   class="brand-card bg-white mb-[20px] border border-slate-200 flex flex-col justify-between group relative hover:z-10 hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] transition-all duration-300">
+                    
+                    <!-- Thanh nhấn đỏ chạy ngang đỉnh thẻ khi hover -->
+                    <span class="absolute top-0 left-0 w-0 h-1 bg-brand-red group-hover:w-full transition-all duration-300"></span>
+
+                    <!-- Khu vực Logo Hãng -->
+                    <div class="p-7 pb-4">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-4">
+                            <span>OFFICIAL BRAND</span>
+                            <span class="text-emerald-700 font-bold">● CO/CQ</span>
+                        </div>
+
+                        <div class="h-28 flex items-center justify-center p-3 bg-white">
+                            <img th:if="${b.urlLogo != null and !#strings.isEmpty(b.urlLogo)}"
+                                 th:src="${b.urlLogo}"
+                                 th:alt="${b.name}"
+                                 class="max-w-full max-h-full object-contain filter grayscale-[25%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300">
+
+                            <div th:if="${b.urlLogo == null or #strings.isEmpty(b.urlLogo)}"
+                                 class="w-full h-full bg-slate-950 text-white flex items-center justify-center font-black text-xl uppercase tracking-widest px-3 text-center">
+                                <span th:text="${b.name}">BRAND</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khu vực Tên & Giới thiệu -->
+                    <div class="px-7 pb-6 flex-1 flex flex-col">
+                        <h2 class="text-lg font-black text-slate-950 uppercase tracking-tight group-hover:text-brand-red transition mb-2"
+                            th:text="${b.name}">
+                            FAITAL PRO
+                        </h2>
+
+                        <p th:if="${b.description != null and !#strings.isEmpty(b.description)}"
+                           th:text="${#strings.abbreviate(b.description.replaceAll('<[^>]*>', ''), 115)}"
+                           class="text-xs text-slate-500 line-clamp-3 leading-relaxed">
+                        </p>
+                        <p th:if="${b.description == null or #strings.isEmpty(b.description)}"
+                           class="text-xs text-slate-500 line-clamp-3 leading-relaxed">
+                            Thiết bị âm thanh chuyên nghiệp chính hãng <span th:text="${b.name}"></span> nhập khẩu trực tiếp tại VPA Sound & Lighting.
+                        </p>
+                    </div>
+
+                    <!-- Chân thẻ thao tác -->
+                    <div class="px-7 py-3.5 bg-slate-50 group-hover:bg-slate-950 border-t border-slate-200 group-hover:border-slate-950 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-800 group-hover:text-white transition-colors">
+                        <span>Khám phá thiết bị</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Thông báo khi không tìm thấy -->
+            <div id="noBrandMatchMsg" class="hidden border border-slate-200 bg-slate-50 p-14 text-center">
+                <p class="text-base font-extrabold text-slate-900 uppercase">Không tìm thấy thương hiệu phù hợp</p>
+                <p class="text-xs text-slate-500 mt-1">Vui lòng thử từ khóa khác hoặc bấm chọn "Tất cả" trên thanh chữ cái.</p>
+            </div>
+
+        </section>
+        
+        <!-- 4. BANNER CAM KẾT TIÊU CHUẨN KỸ THUẬT CUỐI TRANG -->
+        <section class="bg-[#f8f9fa]">
+            <div class="max-w-7xl mx-auto py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 border border-slate-200 bg-white divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                    <div class="p-6 sm:p-8">
+                        <span class="font-mono text-xs font-bold text-brand-red uppercase">01 / NGUỒN GỐC RÕ RÀNG</span>
+                        <h3 class="text-base font-black text-slate-950 uppercase mt-1.5 mb-2">100% Nhập Khẩu Chính Ngạch</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Cung cấp đầy đủ giấy chứng nhận xuất xứ (CO), chứng nhận chất lượng (CQ) và hóa đơn VAT phục vụ các dự án nhà nước, hội trường, sân khấu chuyên nghiệp.
+                        </p>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <span class="font-mono text-xs font-bold text-brand-red uppercase">02 / HỖ TRỢ KỸ THUẬT SÂU</span>
+                        <h3 class="text-base font-black text-slate-950 uppercase mt-1.5 mb-2">Tư Vấn Cấu Hình & Đóng Thùng</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Đội ngũ kỹ sư VPA Sound hỗ trợ tính toán thể tích thùng loa, điểm cắt Crossover và cấu hình DSP chuẩn xác theo thông số từng model của hãng.
+                        </p>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <span class="font-mono text-xs font-bold text-brand-red uppercase">03 / CHÍNH SÁCH ĐẠI LÝ</span>
+                        <h3 class="text-base font-black text-slate-950 uppercase mt-1.5 mb-2">Chiết Khấu Tốt Cho Xưởng & Sự Kiện</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Chính sách giá sỉ ưu đãi dành riêng cho đơn vị tổ chức sự kiện, xưởng đóng thùng loa và đại lý âm thanh trên toàn quốc. Hotline: <strong>0901 139 401</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let currentLetter = 'ALL';
+        const searchInput = document.getElementById('brandSearchInput');
+        const brandCards = document.querySelectorAll('.brand-card');
+        const noMatchMsg = document.getElementById('noBrandMatchMsg');
+
+        function applyBrandFilter() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            brandCards.forEach(card => {
+                const name = card.dataset.name || '';
+                const firstLetter = card.dataset.first || '';
+
+                const matchLetter = (currentLetter === 'ALL') || (firstLetter === currentLetter);
+                const matchKeyword = (!keyword) || name.includes(keyword);
+
+                if (matchLetter && matchKeyword) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (noMatchMsg) {
+                noMatchMsg.classList.toggle('hidden', visibleCount > 0);
+            }
+        }
+
+        function filterByLetter(letter, btn) {
+            currentLetter = letter;
+            document.querySelectorAll('.letter-btn').forEach(b => {
+                b.classList.remove('border-brand-red', 'bg-brand-red', 'text-white');
+                b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+            });
+            btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            btn.classList.add('border-brand-red', 'bg-brand-red', 'text-white');
+            applyBrandFilter();
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyBrandFilter);
+        }
+    </script>
+</div>
+</body>
+</html>
