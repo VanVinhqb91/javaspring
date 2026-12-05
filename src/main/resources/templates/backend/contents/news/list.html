@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-light text-slate-800">
+                        <b>CMS / News & Projects - ([[${newsPage.totalElements}]] posts)</b>
+                    </h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a th:href="@{${urlSecretKey.url('/backend/contents/news/create')}}"
+                       class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-4 py-2.5 rounded shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add New Post</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thanh lọc & Tìm kiếm -->
+            <form th:action="@{${urlSecretKey.url('/backend/contents/news')}}" method="get"
+                  class="bg-white border border-slate-300 p-3 mb-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <select name="category" onchange="this.form.submit()"
+                            class="bg-white border text-slate-700 rounded px-3 py-1.5 focus:outline-none">
+                        <option value="" th:selected="${currentCategory == ''}">-- Tất cả chuyên mục --</option>
+                        <option value="TIN_TUC" th:selected="${currentCategory == 'TIN_TUC'}">Tin tức & Sự kiện</option>
+                        <option value="DU_AN" th:selected="${currentCategory == 'DU_AN'}">Dự án lắp đặt âm thanh</option>
+                        <option value="KY_THUAT" th:selected="${currentCategory == 'KY_THUAT'}">Kiến thức & Kỹ thuật Audio</option>
+                    </select>
+
+                    <div class="relative w-64">
+                        <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm tiêu đề bài viết..."
+                               class="w-full pl-3 pr-8 py-1.5 border rounded text-xs focus:outline-none focus:border-orange-500">
+                        <button type="submit" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-orange-600">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Bảng danh sách -->
+            <div class="bg-white border border-slate-300 rounded-t shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                        <thead class="h-[50px]">
+                            <tr class="border-b border-slate-300 text-slate-200 font-semibold tracking-wider">
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">ID</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Thumbnail</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Title</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Category</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Views</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Status</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Created At</th>
+                                <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr th:each="item : ${newsList}" class="hover:bg-amber-50/50 transition">
+                                <td class="p-3 font-medium text-slate-800">[[${item.id}]]</td>
+                                <td class="p-3">
+                                    <img th:src="${item.thumbnail != null ? item.thumbnail : '/images/no-image.png'}"
+                                         onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                         class="w-14 h-10 object-cover border border-slate-200 rounded" alt="Thumb">
+                                </td>
+                                <td class="p-3 font-semibold text-slate-800 max-w-[320px]">
+                                    <a th:href="@{${urlSecretKey.url('/backend/contents/news/update/' + item.id)}}"
+                                       class="hover:text-[#eb5202]">
+                                        [[${item.title}]]
+                                    </a>
+                                    <span th:if="${item.isFeatured}"
+                                          class="ml-1.5 px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded">
+                                        Nổi bật
+                                    </span>
+                                </td>
+                                <td class="p-3 font-mono text-slate-600">
+                                    <span th:switch="${item.category}">
+                                        <span th:case="'DU_AN'" class="text-blue-700 font-bold">Dự án lắp đặt</span>
+                                        <span th:case="'KY_THUAT'" class="text-purple-700 font-bold">Kỹ thuật Audio</span>
+                                        <span th:case="*">Tin tức</span>
+                                    </span>
+                                </td>
+                                <td class="p-3 text-center font-mono">[[${item.views ?: 0}]]</td>
+                                <td class="p-3">
+                                    <span th:if="${item.status == 1}"
+                                          class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-emerald-100 text-emerald-800">Enabled</span>
+                                    <span th:if="${item.status != 1}"
+                                          class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-red-100 text-red-800">Disabled</span>
+                                </td>
+                                <td class="p-3 text-slate-500 font-mono"
+                                    th:text="${item.createdAt != null ? #temporals.format(item.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                </td>
+                                <td class="p-3 text-center whitespace-nowrap">
+                                    <a th:href="@{${urlSecretKey.url('/backend/contents/news/update/' + item.id)}}"
+                                       class="text-blue-600 hover:underline font-semibold">Edit</a>
+                                    <span> | </span>
+                                    <a th:href="@{${urlSecretKey.url('/backend/contents/news/delete/' + item.id)}}"
+                                       onclick="return confirm('Bạn chắc chắn muốn xóa bài viết này?');"
+                                       class="text-red-600 hover:underline font-semibold">Delete</a>
+                                </td>
+                            </tr>
+                            <tr th:if="${newsList == null or newsList.isEmpty()}">
+                                <td colspan="8" class="p-6 text-center text-slate-500">Chưa có bài viết nào.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Phân trang -->
+                <div th:if="${newsPage.totalPages > 1}" class="p-3 border-t border-slate-200 flex items-center justify-end gap-1.5 text-xs">
+                    <th:block th:each="i : ${#numbers.sequence(0, newsPage.totalPages - 1)}">
+                        <a th:href="@{''(page=${i}, category=${currentCategory}, keyword=${keyword})}"
+                           th:text="${i + 1}"
+                           th:classappend="${i == newsPage.number} ? 'bg-[#eb5202] text-white border-[#eb5202]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'"
+                           class="px-3 py-1 border font-bold">
+                            1
+                        </a>
+                    </th:block>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

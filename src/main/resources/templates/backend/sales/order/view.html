@@ -19,60 +19,107 @@
 				</div>
 			</div>
 			
-			<div class="success-message" th:if="${successMessage}">
-			    <span>[[${successMessage}]]</span>
-			</div>
-			<div class="error-message" th:if="${errorMessage}">
-			    <span>[[${errorMessage}]]</span>
-			</div>
+            <!-- Thông báo Thành Công (Success Message) -->
+            <div class="messages" th:if="${successMessage != null or errorMessage != null}">
+                <!-- Thông báo Thành Công (Magento 2 Success) -->
+                <div class="message message-success success" th:if="${successMessage}">
+                    <div data-ui-id="messages-message-success">
+                        <span th:text="${successMessage}">You saved the order.</span>
+                    </div>
+                    <button type="button" class="message-close" onclick="this.parentElement.remove()" title="Close">✕</button>
+                </div>
+
+                <!-- Thông báo Lỗi (Magento 2 Error) -->
+                <div class="message message-error error" th:if="${errorMessage}">
+                    <div data-ui-id="messages-message-error">
+                        <span th:text="${errorMessage}">Something went wrong.</span>
+                    </div>
+                    <button type="button" class="message-close" onclick="this.parentElement.remove()" title="Close">✕</button>
+                </div>
+            </div>
 			
-			<div class="page-main-actions actions-scrollable">
-				<div class="page-actions-placeholder">Order ID: #[[${orderId}]]</div>
-				<div class="page-actions" data-ui-id="page-actions-toolbar-content-header">
-					<div class="page-actions-inner">
-						<div class="page-actions-buttons">
-							<a th:href="@{/backend/sales/order}">
-								<button id="back" title="Back" type="button" class="action-default scalable back"
-									backend-button-widget-hook-id="buttonIdoDFtGu6a7f"
-									data-ui-id="sales-order-ready-for-pickup-back-button">
-									<span>Back</span>
-								</button>
-							</a>
-							<button id="guest_to_customer" title="Login as Customer" type="button"
-								class="action-default scalable reset" backend-button-widget-hook-id="buttonIdlP46gCht5g"
-								data-ui-id="sales-order-ready-for-pickup-guest-to-customer-button">
-								<span>Login as Customer</span>
-							</button>
-							<a th:href="@{/backend/sales/order/email/{id}(id=${orderId})}">
-								<button id="send_notification" title="Send Email" type="button"
-									class="action-default scalable send-email"
-									backend-button-widget-hook-id="buttonIdsYEb7JDGwK"
-									data-ui-id="sales-order-ready-for-pickup-send-notification-button">
-									<span>Send Email</span>
-								</button>
-							</a>
-							<button id="order_creditmemo" title="Credit Memo" type="button"
-								class="action-default scalable credit-memo"
-								backend-button-widget-hook-id="buttonIdcYmRSc2LuS"
-								data-ui-id="sales-order-ready-for-pickup-order-creditmemo-button">
-								<span>Credit Memo</span>
-							</button>
-							<button id="order-view-hold-button" title="Hold" type="button"
-								class="action-default scalable hold" backend-button-widget-hook-id="buttonIdgnJm1icAyg"
-								data-url="https://magento2-demo.magebit.com/admin/sales/order/hold/order_id/1/key/ad2dcf51dc867988115f40fbf69642b1854e858e57e63f211b2bd3653dad8a3c/"
-								data-ui-id="sales-order-ready-for-pickup-order-view-hold-button-button">
-								<span>Hold</span>
-							</button>
-							<button id="order_reorder" title="Reorder" type="button"
-								class="action-default scalable reorder"
-								backend-button-widget-hook-id="buttonIdhEPkjIyMp6"
-								data-ui-id="sales-order-ready-for-pickup-order-reorder-button">
-								<span>Reorder</span>
-							</button>
-						</div>
-					</div>
-				</div>
-			</div>
+            <div class="page-main-actions actions-scrollable">
+                <div class="page-actions-placeholder">
+                    Order ID: #[[${order.orderCode ?: orderId}]]
+                    <span th:if="${#strings.equalsIgnoreCase(order.status, 'ON_HOLD')}"
+                          style="margin-left: 8px; padding: 2px 6px; font-size: 11px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 2px;">
+                        ON HOLD
+                    </span>
+                </div>
+                <div class="page-actions" data-ui-id="page-actions-toolbar-content-header">
+                    <div class="page-actions-inner">
+                        <div class="page-actions-buttons">
+                            
+                            <!-- 1. Back -->
+                            <a th:href="@{${urlSecretKey.url('/backend/sales/order')}}">
+                                <button id="back" title="Back" type="button" class="action-default scalable back"
+                                    backend-button-widget-hook-id="buttonIdoDFtGu6a7f"
+                                    data-ui-id="sales-order-ready-for-pickup-back-button">
+                                    <span>Back</span>
+                                </button>
+                            </a>
+
+                            <!-- 2. Login as Customer -->
+                            <a th:href="@{${urlSecretKey.url('/backend/sales/order/login-as-customer/' + orderId)}}"
+                               target="_blank"
+                               onclick="return confirm('Mở trang thanh toán ngoài website với giỏ hàng của khách hàng này?');">
+                                <button id="guest_to_customer" title="Login as Customer" type="button"
+                                    class="action-default scalable reset" backend-button-widget-hook-id="buttonIdlP46gCht5g"
+                                    data-ui-id="sales-order-ready-for-pickup-guest-to-customer-button">
+                                    <span>Login as Customer</span>
+                                </button>
+                            </a>
+
+                            <!-- 3. Send Email -->
+                            <a th:href="@{/backend/sales/order/email/{id}(id=${orderId})}">
+                                <button id="send_notification" title="Send Email" type="button"
+                                    class="action-default scalable send-email"
+                                    backend-button-widget-hook-id="buttonIdsYEb7JDGwK"
+                                    data-ui-id="sales-order-ready-for-pickup-send-notification-button">
+                                    <span>Send Email</span>
+                                </button>
+                            </a>
+
+                            <!-- 4. Credit Memo (Chỉ hiện khi đã thanh toán và chưa hoàn hết tiền) -->
+                            <button id="order_creditmemo" title="Credit Memo" type="button"
+                                th:if="${order.paymentStatus == 1 and (totalRefunded ?: 0) < (order.finalPrice ?: 0)}"
+                                onclick="document.querySelector('[data-tab=\'credit-memos\']')?.click()"
+                                class="action-default scalable credit-memo"
+                                backend-button-widget-hook-id="buttonIdcYmRSc2LuS"
+                                data-ui-id="sales-order-ready-for-pickup-order-creditmemo-button">
+                                <span>Credit Memo</span>
+                            </button>
+
+                            <!-- 5. Hold / Unhold -->
+                            <form th:if="${!#strings.equalsIgnoreCase(order.status, 'COMPLETE') and !#strings.equalsIgnoreCase(order.status, 'CLOSED')}"
+                                  th:action="@{${urlSecretKey.url('/backend/sales/order/hold/' + orderId)}}"
+                                  method="post" class="inline">
+                                <button id="order-view-hold-button"
+                                    th:title="${#strings.equalsIgnoreCase(order.status, 'ON_HOLD') ? 'Unhold' : 'Hold'}"
+                                    type="submit"
+                                    class="action-default scalable hold" backend-button-widget-hook-id="buttonIdgnJm1icAyg"
+                                    data-ui-id="sales-order-ready-for-pickup-order-view-hold-button-button">
+                                    <span th:text="${#strings.equalsIgnoreCase(order.status, 'ON_HOLD') ? 'Unhold' : 'Hold'}">Hold</span>
+                                </button>
+                            </form>
+
+                            <!-- 6. Reorder -->
+                            <form th:action="@{${urlSecretKey.url('/backend/sales/order/reorder/' + orderId)}}"
+                                  method="post" class="inline"
+                                  onsubmit="return confirm('Tạo một đơn hàng mới giống hệt đơn hàng này?');">
+                                <button id="order_reorder" title="Reorder" type="submit"
+                                    class="action-default scalable reorder"
+                                    backend-button-widget-hook-id="buttonIdhEPkjIyMp6"
+                                    data-ui-id="sales-order-ready-for-pickup-order-reorder-button">
+                                    <span>Reorder</span>
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
 			
 			<div class="order-view-container">
 			    
@@ -92,37 +139,45 @@
 			    <main class="main-content">
 					<div id="tab-information" class="tab-content active">
 						
-				        <h1 class="page-title">Order & Account Information</h1>
-				        <!-- KHỐI THÔNG TIN ĐƠN HÀNG & TÀI KHOẢN -->
-				        <section class="info-grid">
-				            <!-- Cột trái: Order Information -->
-				            <div class="info-box">
-				                <h2 class="box-title">Order # [[${orderId}]] (The order confirmation email is not sent)</h2>
-				                <table class="info-table">
-				                    <tr>
-				                        <td>Order Date</td>
-				                        <td th:text="${order.createdAt}"></td>
-				                    </tr>
-				                    <tr>
-				                        <td>Order Status</td>
-				                        <td><span class="status-badge" th:text="${order.status}"></span></td>
-				                    </tr>
-				                </table>
-				            </div>
-				            <!-- Cột phải: Account Information -->
-				            <div class="info-box">
-				                <h2 class="box-title">Account Information <a href="#" class="edit-link">Edit Customer</a></h2>
-				                <table class="info-table">
-				                    <tr>
-				                        <td>Customer Name</td>
-				                        <td><a href="#" class="user-link">Veronica Costello</a></td>
-				                    </tr>
-				                    <tr>
-				                        <td>Email</td>
-				                        <td><a href="mailto:roni_cost@example.com" class="user-link">roni_cost@example.com</a></td>
-				                    </tr>
-				                </table>
-				            </div>
+                        <h1 class="page-title">Order & Account Information</h1>
+                        <!-- KHỐI THÔNG TIN ĐƠN HÀNG & TÀI KHOẢN -->
+                        <section class="info-grid">
+                            <!-- Cột trái: Order Information -->
+                            <div class="info-box">
+                                <h2 class="box-title">Order Code: #[[${order.orderCode ?: orderId}]]</h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <td>Order Date</td>
+                                        <td th:text="${order.createdAt != null ? #dates.format(order.createdAt, 'dd/MM/yyyy HH:mm:ss') : ''}"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Order Status</td>
+                                        <td><span class="status-badge" th:text="${order.status}"></span></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- Cột phải: Account Information -->
+                            <div class="info-box">
+                                <h2 class="box-title">
+                                    Account Information 
+                                    <button type="button" onclick="openEditCustomerModal()" class="edit-link cursor-pointer bg-transparent border-0">
+                                        Edit Customer
+                                    </button>
+                                </h2>
+                                <table class="info-table">
+                                    <tr>
+                                        <td>Customer Name</td>
+                                        <td class="p-3 text-slate-600" 
+                                            th:text="|${order?.receiverName ?: '-'} - ${order?.receiverPhone ?: '-'}|">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Email</td>
+                                        <td th:text="${order?.receiverEmail != null and !#strings.isEmpty(order.receiverEmail) ? order.receiverEmail : 'Chưa cung cấp'}"></td>
+                                    </tr>
+                                </table>
+                            </div>
 				        </section>
 	
 				        <h1 class="page-title section-break">Address Information</h1>
@@ -150,251 +205,617 @@
 				            </div>
 				        </section>
 						
-						<!-- KHỐI PHƯƠNG THỨC THANH TOÁN & VẬN CHUYỂN -->
-						<h1 class="page-title section-break">Payment & Shipping Method</h1>
-						<section class="info-grid">
-						    <!-- Cột trái: Payment Information -->
-						    <div class="info-box clear-bg">
-						        <h2 class="box-title line-style">Payment Information</h2>
-						        <div class="method-text">
-						            <p class="method-primary">Check / Money order</p>
-						            <p class="method-sub">The order was placed using EUR.</p>
-						        </div>
-						    </div>
-						    <!-- Cột phải: Shipping & Handling Information -->
-						    <div class="info-box clear-bg">
-						        <h2 class="box-title line-style">Shipping & Handling Information</h2>
-						        <div class="method-text">
-						            <p class="method-primary">Flat Rate - Fixed €5.00</p>
-						        </div>
-						    </div>
-						</section>
+                        <!-- KHỐI PHƯƠNG THỨC THANH TOÁN & VẬN CHUYỂN -->
+                        <section class="info-grid page-title section-break">
+                            <!-- Cột trái: Payment Information -->
+                            <div class="info-box clear-bg">
+                                <h2 class="box-title line-style">Payment Information</h2>
+                                <div class="method-text">
+                                    <p class="method-primary"
+                                       th:text="${order.paymentMethod == 1 ? 'Thanh toán khi nhận hàng (COD)' : (order.paymentMethod == 2 ? 'Chuyển khoản ngân hàng (QR 24/7)' : 'Thanh toán trực tiếp')}">
+                                        Thanh toán khi nhận hàng (COD)
+                                    </p>
+                                    <p class="method-sub">
+                                        The order was placed using <strong>VND</strong>.
+                                        <span class="ml-2">
+                                            — Trạng thái:
+                                            <strong th:if="${order.paymentStatus == 1}" class="text-emerald-600">Đã thanh toán</strong>
+                                            <strong th:unless="${order.paymentStatus == 1}" class="text-amber-600">Chưa thanh toán</strong>
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
 	
-						<!-- KHỐI DANH SÁCH SẢN PHẨM ĐÃ ĐẶT (ITEMS ORDERED) -->
-						<h1 class="page-title section-break">Items Ordered</h1>
-						<section class="table-responsive">
-						    <table class="items-table">
-						        <thead>
-						            <tr>
-						                <th>Product</th>
-						                <th>Item Status</th>
-						                <th>Original Price</th>
-						                <th>Price</th>
-						                <th>Qty</th>
-						                <th>Subtotal</th>
-						                <th>Tax Amount</th>
-						                <th>Tax Percent</th>
-						                <th>Discount Amount</th>
-						                <th>Row Total</th>
-						            </tr>
-						        </thead>
-						        <tbody>
-						            <tr>
-						                <!-- Thông tin sản phẩm -->
-						                <td class="product-info-cell">
-						                    <span class="product-name">Iris Workout Top</span>
-						                    <div class="product-meta">
-						                        <span><strong>SKU:</strong> WS03-XS-Red</span>
-						                        <span><strong>Size:</strong> XS</span>
-						                        <span><strong>Color:</strong> Red</span>
-						                    </div>
-						                </td>
-						                <!-- Trạng thái -->
-						                <td>Shipped</td>
-						                <!-- Giá gốc -->
-						                <td>€29.00</td>
-						                <!-- Giá bán -->
-						                <td>€29.00</td>
-						                <!-- Số lượng chi tiết -->
-						                <td class="qty-cell">
-						                    <div><span>Ordered</span> <span>1</span></div>
-						                    <div><span>Invoiced</span> <span>1</span></div>
-						                    <div><span>Shipped</span> <span>1</span></div>
-						                </td>
-						                <!-- Thành tiền trước thuế -->
-						                <td>€29.00</td>
-						                <!-- Tiền thuế -->
-						                <td>€2.39</td>
-						                <!-- Phần trăm thuế -->
-						                <td>8.25%</td>
-						                <!-- Tiền giảm giá -->
-						                <td>€0.00</td>
-						                <!-- Tổng cộng dòng -->
-						                <td class="row-total-cell">€31.39</td>
-						            </tr>
-						        </tbody>
-						    </table>
-						</section>
+                        <!-- KHỐI DANH SÁCH SẢN PHẨM ĐÃ ĐẶT (ITEMS ORDERED) -->
+                        <h1 class="page-title section-break">Items Ordered</h1>
+                        <section class="table-responsive">
+                            <table class="items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Item Status</th>
+                                        <th>Original Price</th>
+                                        <th>Price</th>
+                                        <th>Qty</th>
+                                        <th>Subtotal</th>
+                                        <th>Tax Amount</th>
+                                        <th>Tax Percent</th>
+                                        <th>Discount Amount</th>
+                                        <th>Row Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="item : ${orderItems}">
+                                        <!-- Thông tin sản phẩm -->
+                                        <td class="product-info-cell">
+                                            <span class="product-name"
+                                                  th:text="${item.product != null ? item.product.name : 'Thiết bị #' + item.productId}">
+                                                Củ Loa Sub Rời 18 Inch Fane
+                                            </span>
+                                            <div class="product-meta">
+                                                <span>
+                                                    <strong>SKU:</strong> 
+                                                    <span th:text="${!#strings.isEmpty(item.productSku) ? item.productSku : (item.product?.sku ?: 'N/A')}">SKU-01</span>
+                                                </span>
+                                                <span th:if="${item.comboId != null}">
+                                                    <strong>Combo ID:</strong> <span th:text="${item.comboId}"></span>
+                                                </span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Trạng thái (Lấy theo trạng thái đơn hàng hiện tại) -->
+                                        <td>
+                                            <span th:switch="${order.status}">
+                                                <span th:case="'pending'">Ordered</span>
+                                                <span th:case="'confirmed'">Confirmed</span>
+                                                <span th:case="'shipping'">Shipping</span>
+                                                <span th:case="'completed'">Delivered</span>
+                                                <span th:case="'cancelled'">Cancelled</span>
+                                                <span th:case="*" th:text="${order.status}">Ordered</span>
+                                            </span>
+                                        </td>
+
+                                        <!-- Giá gốc (Original Price) -->
+                                        <td th:text="${item.product != null and item.product.originalPrice != null and item.product.originalPrice > 0 
+                                                      ? #numbers.formatInteger(item.product.originalPrice, 1, 'POINT') + ' đ' 
+                                                      : (item.price != null and item.price > 0 ? #numbers.formatInteger(item.price, 1, 'POINT') + ' đ' : '0 đ')}">
+                                            0 đ
+                                        </td>
+
+                                        <!-- Giá bán (Price) -->
+                                        <td th:text="${item.price != null and item.price > 0 ? #numbers.formatInteger(item.price, 1, 'POINT') + ' đ' : 'Liên hệ'}">
+                                            0 đ
+                                        </td>
+
+                                        <!-- Số lượng chi tiết -->
+                                        <td class="qty-cell">
+                                            <div><span>Ordered</span> <span th:text="${item.quantity}">1</span></div>
+                                            <div th:if="${order.paymentStatus == 1}"><span>Invoiced</span> <span th:text="${item.quantity}">1</span></div>
+                                            <div th:if="${order.status == 'shipping' or order.status == 'completed'}"><span>Shipped</span> <span th:text="${item.quantity}">1</span></div>
+                                        </td>
+
+                                        <!-- Thành tiền trước thuế (Subtotal) -->
+                                        <td th:text="${item.subtotal != null and item.subtotal > 0 ? #numbers.formatInteger(item.subtotal, 1, 'POINT') + ' đ' : '0 đ'}">
+                                            0 đ
+                                        </td>
+
+                                        <!-- Tiền thuế -->
+                                        <td>0 đ</td>
+
+                                        <!-- Phần trăm thuế -->
+                                        <td>0%</td>
+
+                                        <!-- Tiền giảm giá -->
+                                        <td>0 đ</td>
+
+                                        <!-- Tổng cộng dòng (Row Total) -->
+                                        <td class="row-total-cell"
+                                            th:text="${item.subtotal != null and item.subtotal > 0 ? #numbers.formatInteger(item.subtotal, 1, 'POINT') + ' đ' : '0 đ'}">
+                                            0 đ
+                                        </td>
+                                    </tr>
+
+                                    <tr th:if="${orderItems == null or orderItems.isEmpty()}">
+                                        <td colspan="10" class="text-center py-4 text-slate-500">Không có sản phẩm nào trong đơn hàng này.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
 						
-						<!-- KHỐI TỔNG KẾT ĐƠN HÀNG (ORDER TOTAL) -->
-						<h1 class="text-xl font-normal text-[#222222] mt-9 border-t border-[#dfdfdf] pt-6 mb-4">Order Total</h1>
-						<section class="grid grid-cols-2 gap-8 items-start mb-10 text-sm">
-						    <!-- Cột trái: Notes for this Order -->
-						    <div class="text-[#333333]">
-						        <h2 class="text-base font-semibold mb-4 text-[#222222]">Notes for this Order</h2>
-						        <!-- Trạng thái đơn hàng (Status) -->
-								<form id="update-status" th:action="@{/backend/sales/order/view/{id}(id=${orderId})}" method="POST">
-							        <div class="mb-4">
-							            <label for="order-status" class="block font-semibold mb-1.5">Status</label>
-							            <div class="relative w-48">
-							                <select id="order-status" name="status" class="w-full bg-[#ffffff] border border-[#adadad] rounded-sm p-1.5 px-3 pr-8 appearance-none cursor-pointer outline-none focus:border-gray-500">
-							                    <option value="PROCESSING" th:selected="${order.status == 'PROCESSING'}">Processing</option>
-							                    <option value="PENDING" th:selected="${order.status == 'PENDING'}">Pending</option>
-							                    <option value="COMPLETE" th:selected="${order.status == 'COMPLETE'}">Complete</option>
-							                    <option value="CLOSED" th:selected="${order.status == 'CLOSED'}">Closed</option>
-							                </select>
-							                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 border-l border-[#adadad] bg-[#e3e3e3]">
-							                    <i class="fa-solid fa-caret-down text-gray-600 text-xs"></i>
-							                </div>
-							            </div>
-							        </div>
-							        <!-- Khung nhập bình luận (Comment) -->
-							        <div class="mb-2">
-							            <label for="order-comment" class="block font-semibold mb-1.5">Admin Note</label>
-							            <textarea id="order-comment" name="note" rows="4" class="w-full max-w-lg border border-[#adadad] rounded-sm p-2 outline-none focus:border-gray-500 resize-y" th:text="${order.note}"></textarea>
-							        </div>
-							        <p class="text-xs text-[#666666] italic mb-4">A status change or comment text is required to submit a comment.</p>
-		
-							        <!-- Các tùy chọn Checkbox -->
-							        <div class="flex flex-col gap-2 mb-5">
-							            <label class="inline-flex items-center cursor-pointer">
-							                <input type="checkbox" name="notifyCustomer" class="w-3.5 h-3.5 border-[#adadad] rounded-sm accent-[#41362f]">
-							                <span class="ml-2 text-[#333333]">Notify Customer by Email</span>
-							            </label>
-							            <label class="inline-flex items-center cursor-pointer">
-							                <input type="checkbox" name="visibleOnStorefront" class="w-3.5 h-3.5 border-[#adadad] rounded-sm accent-[#41362f]">
-							                <span class="ml-2 text-[#333333]">Visible on Storefront</span>
-							            </label>
-							        </div>
-									
-							        <!-- Nút bấm Cập nhật -->
-							        <button type="submit" id="btn-update-status" class="bg-[#514943] text-white font-semibold p-2 px-5 rounded-sm hover:bg-[#41362f] transition-colors shadow-sm">
-							            Update
-							        </button>
-								</form>
-						    </div>
-	
-						    <!-- Cột phải: Order Totals (Bảng tính tiền) -->
-						    <div class="text-[#333333]">
-						        <h2 class="text-base font-semibold mb-4 text-[#222222]">Order Totals</h2>
-						        
-						        <div class="border border-[#e3e3e3] rounded-sm overflow-hidden bg-white">
-						            <table class="w-full border-collapse">
-						                <!-- Subtotal -->
-						                <tr class="bg-[#f5f5f5] border-b border-[#e3e3e3]">
-						                    <td class="p-2.5 px-4 text-[#555555]">Subtotal</td>
-						                    <td class="p-2.5 px-4 text-right font-normal">€29.00</td>
-						                </tr>
-						                <!-- Shipping & Handling -->
-						                <tr class="border-b border-[#e3e3e3]">
-						                    <td class="p-2.5 px-4 text-[#555555]">Shipping & Handling</td>
-						                    <td class="p-2.5 px-4 text-right font-normal">€5.00</td>
-						                </tr>
-						                <!-- Tax -->
-						                <tr class="bg-[#f5f5f5] border-b border-[#e3e3e3]">
-						                    <td class="p-2.5 px-4 text-[#555555]">Tax</td>
-						                    <td class="p-2.5 px-4 text-right font-normal">€2.39</td>
-						                </tr>
-						                <!-- Grand Total -->
-						                <tr class="border-b border-[#e3e3e3] text-base">
-						                    <td class="p-2.5 px-4 font-bold text-[#222222]">Grand Total</td>
-						                    <td class="p-2.5 px-4 text-right font-bold text-[#222222]">€36.39</td>
-						                </tr>
-						                <!-- Total Paid -->
-						                <tr class="border-b border-[#e3e3e3]">
-						                    <td class="p-2.5 px-4 font-bold text-[#222222]">Total Paid</td>
-						                    <td class="p-2.5 px-4 text-right font-bold text-[#222222]">€36.39</td>
-						                </tr>
-						                <!-- Total Refunded -->
-						                <tr class="border-b border-[#e3e3e3]">
-						                    <td class="p-2.5 px-4 font-semibold text-[#555555]">Total Refunded</td>
-						                    <td class="p-2.5 px-4 text-right font-semibold text-[#555555]">€0.00</td>
-						                </tr>
-						                <!-- Total Due -->
-						                <tr>
-						                    <td class="p-2.5 px-4 font-bold text-[#222222]">Total Due</td>
-						                    <td class="p-2.5 px-4 text-right font-bold text-[#222222]">€0.00</td>
-						                </tr>
-						            </table>
-						        </div>
-						    </div>
-						</section>
+                        <!-- KHỐI TỔNG KẾT ĐƠN HÀNG (ORDER TOTAL) -->
+                        <h1 class="text-xl font-normal text-[#222222] mt-9 border-t border-[#dfdfdf] pt-6 mb-4">Order Total</h1>
+                        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-10 text-sm">
+                            
+                            <!-- Cột trái: Notes for this Order -->
+                            <div class="text-[#333333]">
+                                <h2 class="text-base font-semibold mb-4 text-[#222222]">Notes for this Order</h2>
+                                
+                                <form id="update-status" th:action="@{${urlSecretKey.url('/backend/sales/order/view/' + orderId)}}" method="POST">
+                                    
+                                    <div class="flex flex-wrap gap-4 mb-4">
+                                        <!-- Trạng thái đơn hàng (Status) -->
+                                        <div>
+                                            <label for="order-status" class="block font-semibold mb-1.5">Order Status</label>
+                                            <div class="relative w-48">
+                                                <select id="order-status" name="status" class="w-full bg-[#ffffff] border border-[#adadad] rounded-sm p-1.5 px-3 pr-8 appearance-none cursor-pointer outline-none focus:border-gray-500">
+                                                    <option value="PENDING" th:selected="${#strings.equalsIgnoreCase(order.status, 'PENDING')}">Pending (Chờ xác nhận)</option>
+                                                    <option value="PROCESSING" th:selected="${#strings.equalsIgnoreCase(order.status, 'PROCESSING') or #strings.equalsIgnoreCase(order.status, 'CONFIRMED')}">Processing (Đang xử lý)</option>
+                                                    <option value="SHIPPING" th:selected="${#strings.equalsIgnoreCase(order.status, 'SHIPPING')}">Shipping (Đang giao)</option>
+                                                    <option value="COMPLETE" th:selected="${#strings.equalsIgnoreCase(order.status, 'COMPLETE') or #strings.equalsIgnoreCase(order.status, 'COMPLETED')}">Complete (Hoàn thành)</option>
+                                                    <option value="CLOSED" th:selected="${#strings.equalsIgnoreCase(order.status, 'CLOSED') or #strings.equalsIgnoreCase(order.status, 'CANCELLED')}">Closed / Cancelled (Đã hủy)</option>
+                                                </select>
+                                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 border-l border-[#adadad] bg-[#e3e3e3]">
+                                                    <i class="fa-solid fa-caret-down text-gray-600 text-xs"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Trạng thái thanh toán (Payment Status) -->
+                                        <div>
+                                            <label for="payment-status" class="block font-semibold mb-1.5">Payment Status</label>
+                                            <div class="relative w-48">
+                                                <select id="payment-status" name="paymentStatus" class="w-full bg-[#ffffff] border border-[#adadad] rounded-sm p-1.5 px-3 pr-8 appearance-none cursor-pointer outline-none focus:border-gray-500">
+                                                    <option value="0" th:selected="${order.paymentStatus == null or order.paymentStatus == 0}">Unpaid (Chưa thanh toán)</option>
+                                                    <option value="1" th:selected="${order.paymentStatus == 1}">Paid (Đã thanh toán)</option>
+                                                </select>
+                                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 border-l border-[#adadad] bg-[#e3e3e3]">
+                                                    <i class="fa-solid fa-caret-down text-gray-600 text-xs"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phí vận chuyển & Giảm giá -->
+                                    <div class="grid grid-cols-2 gap-4 max-w-lg mb-4">
+                                        <div>
+                                            <label for="shipping-fee" class="block font-semibold mb-1.5">Shipping Fee (VNĐ)</label>
+                                            <input type="number" id="shipping-fee" name="shippingFee" min="0"
+                                                   th:value="${order.shippingFee ?: 0}"
+                                                   class="w-full bg-[#ffffff] border border-[#adadad] rounded-sm p-1.5 px-3 outline-none focus:border-gray-500">
+                                        </div>
+                                        <div>
+                                            <label for="discount-amount" class="block font-semibold mb-1.5">Discount (VNĐ)</label>
+                                            <input type="number" id="discount-amount" name="discountAmount" min="0"
+                                                   th:value="${order.discountAmount ?: 0}"
+                                                   class="w-full bg-[#ffffff] border border-[#adadad] rounded-sm p-1.5 px-3 outline-none focus:border-gray-500">
+                                        </div>
+                                    </div>
+
+                                    <!-- Khung nhập bình luận (Admin Note) -->
+                                    <div class="mb-2">
+                                        <label for="order-comment" class="block font-semibold mb-1.5">Admin Note</label>
+                                        <textarea id="order-comment" name="note" rows="4" class="w-full max-w-lg border border-[#adadad] rounded-sm p-2 outline-none focus:border-gray-500 resize-y" th:text="${order.note}"></textarea>
+                                    </div>
+                                    <p class="text-xs text-[#666666] italic mb-4">A status change or comment text is required to submit a comment.</p>
+
+                                    <!-- Các tùy chọn Checkbox -->
+                                    <div class="flex flex-col gap-2 mb-5">
+                                        <label class="inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" name="notifyCustomer" class="w-3.5 h-3.5 border-[#adadad] rounded-sm accent-[#41362f]">
+                                            <span class="ml-2 text-[#333333]">Notify Customer by Email</span>
+                                        </label>
+                                        <label class="inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" name="visibleOnStorefront" class="w-3.5 h-3.5 border-[#adadad] rounded-sm accent-[#41362f]">
+                                            <span class="ml-2 text-[#333333]">Visible on Storefront</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- Nút bấm Cập nhật -->
+                                    <button type="submit" id="btn-update-status" class="bg-[#514943] text-white font-semibold p-2 px-5 rounded-sm hover:bg-[#41362f] transition-colors shadow-sm cursor-pointer">
+                                        Update
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Cột phải: Order Totals (Bảng tính tiền) -->
+                            <div class="text-[#333333]">
+                                <h2 class="text-base font-semibold mb-4 text-[#222222]">Order Totals</h2>
+                                
+                                <div class="border border-[#e3e3e3] rounded-sm overflow-hidden bg-white">
+                                    <table class="w-full border-collapse">
+                                        <!-- Subtotal -->
+                                        <tr class="bg-[#f5f5f5] border-b border-[#e3e3e3]">
+                                            <td class="p-2.5 px-4 text-[#555555]">Subtotal</td>
+                                            <td class="p-2.5 px-4 text-right font-normal"
+                                                th:text="${order.totalPrice != null ? #numbers.formatInteger(order.totalPrice, 1, 'POINT') + ' đ' : '0 đ'}">
+                                                0 đ
+                                            </td>
+                                        </tr>
+                                        <!-- Shipping & Handling -->
+                                        <tr class="border-b border-[#e3e3e3]">
+                                            <td class="p-2.5 px-4 text-[#555555]">Shipping & Handling</td>
+                                            <td class="p-2.5 px-4 text-right font-normal"
+                                                th:text="${#numbers.formatInteger(order.shippingFee ?: 0, 1, 'POINT') + ' đ'}">
+                                                0 đ
+                                            </td>
+                                        </tr>
+                                        <!-- Discount -->
+                                        <tr class="bg-[#f5f5f5] border-b border-[#e3e3e3]">
+                                            <td class="p-2.5 px-4 text-[#555555]">Discount</td>
+                                            <td class="p-2.5 px-4 text-right font-normal text-emerald-700"
+                                                th:text="${'-' + #numbers.formatInteger(order.discountAmount ?: 0, 1, 'POINT') + ' đ'}">
+                                                -0 đ
+                                            </td>
+                                        </tr>
+                                        <!-- Grand Total -->
+                                        <tr class="border-b border-[#e3e3e3] text-base">
+                                            <td class="p-2.5 px-4 font-bold text-[#222222]">Grand Total</td>
+                                            <td class="p-2.5 px-4 text-right font-bold text-[#eb5202]"
+                                                th:text="${order.finalPrice != null ? #numbers.formatInteger(order.finalPrice, 1, 'POINT') + ' đ' : '0 đ'}">
+                                                0 đ
+                                            </td>
+                                        </tr>
+                                        <!-- Total Paid -->
+                                        <tr class="border-b border-[#e3e3e3]">
+                                            <td class="p-2.5 px-4 font-bold text-[#222222]">Total Paid</td>
+                                            <td class="p-2.5 px-4 text-right font-bold text-emerald-700"
+                                                th:text="${order.paymentStatus == 1 and order.finalPrice != null ? #numbers.formatInteger(order.finalPrice, 1, 'POINT') + ' đ' : '0 đ'}">
+                                                0 đ
+                                            </td>
+                                        </tr>
+                                        <!-- Total Refunded -->
+                                        <tr class="border-b border-[#e3e3e3]">
+                                            <td class="p-2.5 px-4 font-semibold text-[#555555]">Total Refunded</td>
+                                            <td class="p-2.5 px-4 text-right font-semibold text-[#555555]">0 đ</td>
+                                        </tr>
+                                        <!-- Total Due (Số tiền còn phải thu) -->
+                                        <tr>
+                                            <td class="p-2.5 px-4 font-bold text-[#222222]">Total Due</td>
+                                            <td class="p-2.5 px-4 text-right font-bold text-[#222222]"
+                                                th:text="${order.paymentStatus == 1 ? '0 đ' : (order.finalPrice != null ? #numbers.formatInteger(order.finalPrice, 1, 'POINT') + ' đ' : '0 đ')}">
+                                                0 đ
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
 					</div>
 					
 					<!-- ================= TAB 2: INVOICES ================= -->
 					<div id="tab-invoices" class="tab-content">
-					    <!-- Bảng dữ liệu Grid của Invoices -->
-					    <div class="grid-table-container">
-					        <table class="data-grid-table">
-					            <thead>
-					                <tr>
-					                    <th class="col-checkbox"><div class="checkbox-dropdown"><input type="checkbox"><i class="fa-solid fa-caret-down"></i></div></th>
-					                    <th>Invoice <i class="fa-solid fa-arrow-down-long"></i></th>
-					                    <th>Invoice Date</th>
-					                    <th>Order #</th>
-					                    <th>Order Date</th>
-					                    <th>Bill-to Name</th>
-					                    <th>Status</th>
-					                    <th>Amount</th>
-					                    <th class="col-action">Action</th>
-					                </tr>
-					            </thead>
-					            <tbody>
-					                <tr>
-					                    <td class="col-checkbox"><input type="checkbox"></td>
-					                    <td>000000001</td>
-					                    <td>gfn</td>
-					                    <td>000000001</td>
-					                    <td>dgdgd</td>
-					                    <td>Veronica Costello</td>
-					                    <td>Paid</td>
-					                    <td class="col-amount">€36.39</td>
-					                    <td class="col-action"><a href="#" class="view-link">View</a></td>
-					                </tr>
-					            </tbody>
-					        </table>
-					    </div>
+                        <!-- NỘI DUNG TAB: INVOICES -->
+                        <div class="bg-white border border-[#dfdfdf] p-6 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-5 border-b border-[#dfdfdf]">
+                                <h2 class="text-base font-semibold text-[#222222]">Invoices</h2>
+
+                                <!-- Chỉ hiện nút Create Invoice nếu đơn chưa xuất hóa đơn (paymentStatus != 1) -->
+                                <form th:if="${order.paymentStatus == null or order.paymentStatus != 1}"
+                                      th:action="@{${urlSecretKey.url('/backend/sales/invoice/create/' + order.id)}}"
+                                      method="post"
+                                      onsubmit="return confirm('Xác nhận đã thu đủ tiền và xuất hóa đơn cho đơn hàng này?');">
+                                    <button type="submit"
+                                            class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-4 py-2 rounded-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                                        <span>Create Invoice (Xác Nhận Thanh Toán)</span>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Bảng danh sách hóa đơn chuẩn Magento 2 -->
+                            <div class="overflow-x-auto border border-[#e3e3e3]">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="bg-[#f5f5f5] border-b border-[#d6d6d6] text-[#333333] font-bold">
+                                        <tr>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Invoice #</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Invoice Date</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Order Code</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Order Date</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Bill-to Name</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Status</th>
+                                            <th class="p-3 border-r border-[#e3e3e3] text-right">Amount</th>
+                                            <th class="p-3 text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#e3e3e3] bg-white">
+                                        <tr th:each="inv : ${invoices}" class="hover:bg-amber-50/50 transition">
+                                            <td class="p-3 font-mono font-bold text-[#222222]" th:text="${inv.invoiceCode}">INV-000001</td>
+                                            <td class="p-3 font-mono text-slate-600"
+                                                th:text="${inv.createdAt != null ? #temporals.format(inv.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                            </td>
+                                            <td class="p-3 font-mono text-slate-700" th:text="${'#' + inv.orderCode}">#VPA-100001</td>
+                                            <td class="p-3 font-mono text-slate-600"
+                                                th:text="${order.createdAt != null ? #dates.format(order.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                            </td>
+                                            <td class="p-3 font-semibold text-slate-800" th:text="${inv.billToName}">Khách hàng</td>
+                                            <td class="p-3">
+                                                <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 rounded-sm">
+                                                    [[${inv.status}]]
+                                                </span>
+                                            </td>
+                                            <td class="p-3 text-right font-bold text-[#222222]"
+                                                th:text="${inv.grandTotal != null ? #numbers.formatInteger(inv.grandTotal, 1, 'POINT') + ' đ' : '0 đ'}">
+                                                0 đ
+                                            </td>
+                                            <td class="p-3 text-center">
+                                                <a th:href="@{${urlSecretKey.url('/backend/sales/invoice/view/' + inv.id)}}"
+                                                   class="text-blue-600 hover:underline font-semibold">
+                                                    View / Print
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr th:if="${invoices == null or invoices.isEmpty()}">
+                                            <td colspan="8" class="p-6 text-center text-slate-500">
+                                                Chưa có hóa đơn nào được tạo cho đơn hàng này.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 					</div>
+                    
+                    <!-- ================= TAB 3: CREDIT MEMOS ================= -->
+                    <div id="tab-creditmemos" class="tab-content">
+                        <!-- NỘI DUNG TAB: CREDIT MEMOS -->
+                        <div class="bg-white border border-[#dfdfdf] p-6 shadow-sm space-y-6">
+                            <div class="flex items-center justify-between pb-3 border-b border-[#dfdfdf]">
+                                <h2 class="text-base font-semibold text-[#222222]">Credit Memos (Phiếu Hoàn Tiền / Trả Hàng)</h2>
+                                <span class="text-xs font-mono text-slate-500">
+                                    Đã hoàn: <strong class="text-red-600" th:text="${#numbers.formatInteger(totalRefunded ?: 0, 1, 'POINT') + ' đ'}">0 đ</strong>
+                                </span>
+                            </div>
+
+                            <!-- Form Tạo Credit Memo (Chỉ hiện khi đơn đã thanh toán và số tiền hoàn chưa vượt tổng đơn) -->
+                            <form th:if="${order.paymentStatus == 1 and (totalRefunded ?: 0) < (order.finalPrice ?: 0)}"
+                                  th:action="@{${urlSecretKey.url('/backend/sales/credit-memo/create/' + order.id)}}"
+                                  method="post"
+                                  onsubmit="return confirm('Xác nhận tạo phiếu hoàn tiền cho đơn hàng này?');"
+                                  class="bg-[#fafafa] border border-[#e3e3e3] p-4 text-xs space-y-3">
+                                
+                                <h3 class="font-bold text-[#222222] uppercase tracking-wider">+ Tạo Phiếu Hoàn Tiền Mới</h3>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block font-semibold text-slate-700 mb-1">Số tiền hoàn trả (VNĐ) <span class="text-red-600">*</span></label>
+                                        <input type="number" name="refundAmount" required min="1000"
+                                               th:max="${(order.finalPrice ?: 0) - (totalRefunded ?: 0)}"
+                                               th:value="${#numbers.formatInteger((order.finalPrice ?: 0) - (totalRefunded ?: 0), 1)}"
+                                               class="w-full bg-white border border-[#adadad] px-3 py-1.5 text-sm font-bold text-red-600">
+                                    </div>
+
+                                    <div class="sm:col-span-2">
+                                        <label class="block font-semibold text-slate-700 mb-1">Lý do hoàn tiền / Đổi trả thiết bị</label>
+                                        <input type="text" name="reason" placeholder="VD: Khách đổi sang model công suất lớn hơn, hủy bớt số lượng..."
+                                               class="w-full bg-white border border-[#adadad] px-3 py-1.5 text-sm">
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" name="returnToStock" value="true" checked class="w-3.5 h-3.5 accent-[#eb5202]">
+                                        <span class="ml-2 font-semibold text-slate-700">Cộng trả lại số lượng thiết bị vào tồn kho (Return to Stock)</span>
+                                    </label>
+
+                                    <button type="submit"
+                                            class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold px-4 py-2 rounded-sm shadow-sm transition cursor-pointer">
+                                        Refund / Create Credit Memo
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Bảng danh sách Credit Memos chuẩn Magento 2 -->
+                            <div class="overflow-x-auto border border-[#e3e3e3]">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="bg-[#f5f5f5] border-b border-[#d6d6d6] text-[#333333] font-bold">
+                                        <tr>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Credit Memo #</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Created</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Order #</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Bill-to Name</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Status</th>
+                                            <th class="p-3 border-r border-[#e3e3e3] text-right">Refunded</th>
+                                            <th class="p-3 text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#e3e3e3] bg-white">
+                                        <tr th:each="cm : ${creditMemos}" class="hover:bg-amber-50/50 transition">
+                                            <td class="p-3 font-mono font-bold text-[#222222]" th:text="${cm.creditMemoCode}">CM-000001</td>
+                                            <td class="p-3 font-mono text-slate-600"
+                                                th:text="${cm.createdAt != null ? #temporals.format(cm.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                            </td>
+                                            <td class="p-3 font-mono text-slate-700" th:text="${'#' + cm.orderCode}">#VPA-100001</td>
+                                            <td class="p-3 font-semibold text-slate-800" th:text="${cm.billToName}">Khách hàng</td>
+                                            <td class="p-3">
+                                                <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-red-100 text-red-800 rounded-sm">
+                                                    [[${cm.status}]]
+                                                </span>
+                                            </td>
+                                            <td class="p-3 text-right font-bold"
+                                                th:text="${cm.refundAmount != null ? #numbers.formatInteger(cm.refundAmount, 1, 'POINT') + ' đ' : '0 đ'}">
+                                                0 đ
+                                            </td>
+                                            <td class="p-3 text-center">
+                                                <a th:href="@{${urlSecretKey.url('/backend/sales/credit-memo/view/' + cm.id)}}"
+                                                   class="text-blue-600 hover:underline font-semibold">
+                                                    View / Print
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr th:if="${creditMemos == null or creditMemos.isEmpty()}">
+                                            <td colspan="7" class="p-6 text-center text-slate-500">
+                                                Chưa có phiếu hoàn tiền (Credit Memo) nào cho đơn hàng này.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ================= TAB 3: Shipments ================= -->
+                    <div id="tab-shipments" class="tab-content">
+                        <!-- NỘI DUNG TAB: SHIPMENTS -->
+                        <div class="bg-white border border-[#dfdfdf] p-6 shadow-sm space-y-6">
+                            <div class="flex items-center justify-between pb-3 border-b border-[#dfdfdf]">
+                                <h2 class="text-base font-semibold text-[#222222]">Shipments (Xuất Kho & Vận Chuyển)</h2>
+                                <span class="text-xs font-mono text-slate-500"
+                                      th:text="${shipments != null ? shipments.size() + ' phiếu xuất kho' : '0 phiếu xuất kho'}">
+                                </span>
+                            </div>
+
+                            <!-- Form Tạo Phiếu Xuất Kho (Hiện khi đơn chưa tạo Shipment và chưa bị hủy) -->
+                            <form th:if="${(shipments == null or shipments.isEmpty()) and !#strings.equalsIgnoreCase(order.status, 'CLOSED')}"
+                                  th:action="@{${urlSecretKey.url('/backend/sales/shipment/create/' + order.id)}}"
+                                  method="post"
+                                  onsubmit="return confirm('Xác nhận xuất kho và giao đơn hàng này cho đơn vị vận chuyển?');"
+                                  class="bg-[#fafafa] border border-[#e3e3e3] p-4 text-xs space-y-3">
+                                
+                                <h3 class="font-bold text-[#222222] uppercase tracking-wider">+ Tạo Phiếu Xuất Kho & Nhập Mã Vận Đơn</h3>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block font-semibold text-slate-700 mb-1">Đơn vị vận chuyển <span class="text-red-600">*</span></label>
+                                        <select name="carrierName" required class="w-full bg-white border border-[#adadad] px-3 py-1.5 text-sm">
+                                            <option value="Viettel Post">Viettel Post</option>
+                                            <option value="Giao Hàng Tiết Kiệm (GHTK)">Giao Hàng Tiết Kiệm (GHTK)</option>
+                                            <option value="Giao Hàng Nhanh (GHN)">Giao Hàng Nhanh (GHN)</option>
+                                            <option value="Gửi Chành Xe / Xe Khách">Gửi Chành Xe / Xe Khách</option>
+                                            <option value="Kỹ Thuật VPA Giao Tận Nơi">Kỹ Thuật VPA Giao Tận Nơi</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block font-semibold text-slate-700 mb-1">Mã vận đơn / Biển số & SĐT nhà xe</label>
+                                        <input type="text" name="trackingNumber" placeholder="VD: VTP8923412 hoặc Xe Phương Trang - 0905..."
+                                               class="w-full bg-white border border-[#adadad] px-3 py-1.5 text-sm font-mono">
+                                    </div>
+
+                                    <div>
+                                        <label class="block font-semibold text-slate-700 mb-1">Ghi chú đóng gói / Kiện hàng</label>
+                                        <input type="text" name="shipmentNote" placeholder="VD: 2 kiện thùng gỗ, dán tem hàng dễ vỡ..."
+                                               class="w-full bg-white border border-[#adadad] px-3 py-1.5 text-sm">
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" name="deductStock" value="true" checked class="w-3.5 h-3.5 accent-[#eb5202]">
+                                        <span class="ml-2 font-semibold text-slate-700">Tự động trừ số lượng tồn kho & cộng lượt bán sản phẩm</span>
+                                    </label>
+
+                                    <button type="submit"
+                                            class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold px-4 py-2 rounded-sm shadow-sm transition cursor-pointer">
+                                        Submit Shipment (Xuất Kho)
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Bảng danh sách Shipments chuẩn Magento 2 -->
+                            <div class="overflow-x-auto border border-[#e3e3e3]">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="bg-[#f5f5f5] border-b border-[#d6d6d6] text-[#333333] font-bold">
+                                        <tr>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Shipment #</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Ship Date</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Order #</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Ship-to Name</th>
+                                            <th class="p-3 border-r border-[#e3e3e3]">Carrier & Tracking</th>
+                                            <th class="p-3 border-r border-[#e3e3e3] text-center">Total Qty</th>
+                                            <th class="p-3 text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#e3e3e3] bg-white">
+                                        <tr th:each="shp : ${shipments}" class="hover:bg-amber-50/50 transition">
+                                            <td class="p-3 font-mono font-bold text-[#222222]" th:text="${shp.shipmentCode}">SHP-000001</td>
+                                            <td class="p-3 font-mono text-slate-600"
+                                                th:text="${shp.createdAt != null ? #temporals.format(shp.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                            </td>
+                                            <td class="p-3 font-mono text-slate-700" th:text="${'#' + shp.orderCode}">#VPA-100001</td>
+                                            <td class="p-3 font-semibold text-slate-800" th:text="${shp.shipToName}">Khách hàng</td>
+                                            <td class="p-3">
+                                                <span class="font-bold text-slate-800 block" th:text="${shp.carrierName}">Viettel Post</span>
+                                                <span class="font-mono text-[11px] text-blue-600"
+                                                      th:if="${shp.trackingNumber != null and !#strings.isEmpty(shp.trackingNumber)}"
+                                                      th:text="${'Tracking: ' + shp.trackingNumber}">
+                                                </span>
+                                            </td>
+                                            <td class="p-3 text-center font-mono font-bold" th:text="${shp.totalQty}">1</td>
+                                            <td class="p-3 text-center">
+                                                <a th:href="@{${urlSecretKey.url('/backend/sales/shipment/view/' + shp.id)}}"
+                                                   class="text-blue-600 hover:underline font-semibold">
+                                                    View / Print
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr th:if="${shipments == null or shipments.isEmpty()}">
+                                            <td colspan="7" class="p-6 text-center text-slate-500">
+                                                Chưa có phiếu xuất kho (Shipment) nào được tạo cho đơn hàng này.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
 					
-					<!-- ================= TAB 3: creditmemos ================= -->
-					<div id="tab-creditmemos" class="tab-content">
-					    <!-- Bảng dữ liệu Grid của Invoices -->
-					    <div class="grid-table-container">
-					        <table class="data-grid-table">
-					            <thead>
-					                <tr>
-					                    <th class="col-checkbox">
-											<div class="checkbox-dropdown">
-												<input type="checkbox"><i class="fa-solid fa-caret-down"></i>
-											</div>
-										</th>
-					                    <th>creditmemos <i class="fa-solid fa-arrow-down-long"></i></th>
-					                    <th>creditmemos Date</th>
-					                    <th>Order #</th>
-					                    <th>Order Date</th>
-					                    <th>Bill-to Name</th>
-					                    <th>Status</th>
-					                    <th>Amount</th>
-					                    <th class="col-action">Action</th>
-					                </tr>
-					            </thead>
-					            <tbody>
-					                <tr>
-					                    <td class="col-checkbox"><input type="checkbox"></td>
-					                    <td>000000001</td>
-					                    <td>gfn</td>
-					                    <td>000000001</td>
-					                    <td>dgdgd</td>
-					                    <td>Veronica Costello</td>
-					                    <td>Paid</td>
-					                    <td class="col-amount">€36.39</td>
-					                    <td class="col-action">
-											<a href="#" class="view-link">View</a>
-										</td>
-					                </tr>
-					            </tbody>
-					        </table>
-					    </div>
+					<!-- ================= TAB 4: comments history ================= -->
+					<div id="tab-comments" class="tab-content">
+                        <div class="bg-white border border-[#dfdfdf] p-6 shadow-sm">
+                            <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#dfdfdf]">
+                                <h2 class="text-base font-semibold text-[#222222]">Comments History</h2>
+                                <span class="text-xs font-mono text-slate-500"
+                                      th:text="${histories != null ? histories.size() + ' bản ghi' : '0 bản ghi'}">
+                                    0 bản ghi
+                                </span>
+                            </div>
+
+                            <!-- Thông báo nếu chưa có lịch sử -->
+                            <div th:if="${histories == null or histories.isEmpty()}"
+                                 class="p-6 text-center text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-300">
+                                Chưa có lịch sử cập nhật nào cho đơn hàng này. Hãy cập nhật trạng thái hoặc ghi chú ở tab <strong>Information</strong>.
+                            </div>
+
+                            <!-- Danh sách Timeline lịch sử -->
+                            <ul th:if="${histories != null and !histories.isEmpty()}" class="space-y-4">
+                                <li th:each="his : ${histories}"
+                                    class="border-l-4 border-[#eb5202] bg-[#fafafa] border-y border-r border-[#e3e3e3] p-4 text-xs">
+                                    
+                                    <!-- Hàng 1: Thời gian | Trạng thái | Trạng thái thông báo khách -->
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#e8e8e8]">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="font-mono font-bold text-[#222222]"
+                                                  th:text="${his.createdAt != null ? #temporals.format(his.createdAt, 'dd/MM/yyyy HH:mm:ss') : ''}">
+                                                05/12/2026 12:05:00
+                                            </span>
+                                            <span class="text-slate-300">|</span>
+                                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-[#41362f] text-white"
+                                                  th:text="${his.status}">
+                                                PROCESSING
+                                            </span>
+                                            <span class="text-slate-500">bởi <strong class="text-slate-700" th:text="${his.createdBy}">Admin</strong></span>
+                                        </div>
+
+                                        <!-- Nhãn Customer Notified chuẩn Magento 2 -->
+                                        <div class="flex items-center gap-3 text-[11px]">
+                                            <span th:if="${his.isCustomerNotified}" class="text-emerald-700 font-semibold flex items-center gap-1">
+                                                <i class="fa-solid fa-envelope-circle-check"></i> Customer Notified
+                                            </span>
+                                            <span th:unless="${his.isCustomerNotified}" class="text-slate-400 flex items-center gap-1">
+                                                <i class="fa-regular fa-envelope"></i> Customer Not Notified
+                                            </span>
+
+                                            <span th:if="${his.isVisibleOnFront}" class="text-blue-600 font-semibold">
+                                                • Visible on Storefront
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Hàng 2: Nội dung ghi chú -->
+                                    <div class="text-sm text-[#333333] leading-relaxed whitespace-pre-line"
+                                         th:if="${his.comment != null and !#strings.isEmpty(his.comment)}"
+                                         th:text="${his.comment}">
+                                        Nội dung ghi chú đơn hàng...
+                                    </div>
+                                    <div class="text-xs text-slate-400 italic"
+                                         th:if="${his.comment == null or #strings.isEmpty(his.comment)}">
+                                        (Chỉ thay đổi trạng thái đơn hàng, không kèm ghi chú)
+                                    </div>
+
+                                </li>
+                            </ul>
+                        </div>
 					</div>
 			    </main>
 			</div>
@@ -453,6 +874,69 @@
             </div>
         </div>
     </div>
+    
+    <!-- POPUP MODAL: EDIT CUSTOMER INFORMATION -->
+    <div id="editCustomerModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 w-full max-w-md shadow-xl">
+            
+            <!-- Header Modal chuẩn Magento Admin -->
+            <div class="bg-[#413c38] text-white px-5 py-3 flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider">Edit Customer Information</h3>
+                <button type="button" onclick="closeEditCustomerModal()" class="text-slate-300 hover:text-white text-lg leading-none cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Form cập nhật -->
+            <form th:action="@{${urlSecretKey.url('/backend/sales/order/update-customer/' + order.id)}}" method="post" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Customer / Receiver Name <span class="text-red-600">*</span></label>
+                    <input type="text" name="receiverName" required th:value="${order?.receiverName}"
+                           class="w-full border border-[#adadad] px-3 py-2 text-sm focus:outline-none focus:border-[#eb5202]">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Phone Number <span class="text-red-600">*</span></label>
+                    <input type="tel" name="receiverPhone" required th:value="${order?.receiverPhone}"
+                           class="w-full border border-[#adadad] px-3 py-2 text-sm font-mono focus:outline-none focus:border-[#eb5202]">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Email</label>
+                    <input type="email" name="receiverEmail" th:value="${order?.receiverEmail}"
+                           placeholder="customer@example.com"
+                           class="w-full border border-[#adadad] px-3 py-2 text-sm focus:outline-none focus:border-[#eb5202]">
+                </div>
+
+                <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeEditCustomerModal()"
+                            class="px-4 py-2 bg-[#e3e3e3] hover:bg-[#d5d5d5] text-slate-700 font-semibold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2 bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold shadow-sm cursor-pointer">
+                        Save Customer
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        function openEditCustomerModal() {
+            const modal = document.getElementById('editCustomerModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditCustomerModal() {
+            const modal = document.getElementById('editCustomerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+
 
 	<script type="text/javascript" th:src="@{/js/admin_view_order.js}"></script>
 </body>

@@ -14,5 +14,7 @@ public class OrderResponseDto {
 		private String status;
 		private Integer paymentMethod;
 		private String finalPriceFormated;
+		private String receiverName;
+		private String receiverPhone;
 	}
 }

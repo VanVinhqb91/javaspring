@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${'Hóa Đơn ' + invoice.invoiceCode + ' - VPA Sound & Lighting'}">Hóa Đơn Thanh Toán</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased py-8">
+
+    <!-- Thanh công cụ trên cùng (Ẩn khi in) -->
+    <div class="max-w-4xl mx-auto px-4 mb-4 flex items-center justify-between no-print">
+        <a th:href="@{${urlSecretKey.url('/backend/sales/order/view/' + order.id)}}"
+           class="bg-white border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            ← Quay lại Đơn hàng #VPA-[[${order.orderCode}]]
+        </a>
+        <button type="button" onclick="window.print()"
+                class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer">
+            🖨️ In Hóa Đơn / Xuất PDF
+        </button>
+    </div>
+
+    <!-- Khung Hóa Đơn Chuẩn A4 -->
+    <div class="max-w-4xl mx-auto bg-white border border-slate-300 p-8 sm:p-10 shadow-md">
+        
+        <!-- Header Công Ty & Mã Hóa Đơn -->
+        <div class="flex flex-wrap items-start justify-between gap-6 pb-6 border-b-2 border-slate-900">
+            <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="bg-red-600 text-white font-black text-lg px-2.5 py-0.5 tracking-wider">VPA</span>
+                    <span class="text-xl font-extrabold text-slate-900 uppercase">VPA Sound & Lighting</span>
+                </div>
+                <p class="text-xs text-slate-600">Địa chỉ: Thôn Nhân Quang, Xã Nam Trạch, Tỉnh Quảng Trị</p>
+                <p class="text-xs text-slate-600">Hotline: <strong>0901 139 401</strong> • Email: sales@vpasound.com</p>
+            </div>
+
+            <div class="text-left sm:text-right">
+                <h1 class="text-2xl font-black text-slate-900 uppercase tracking-wide">HÓA ĐƠN BÁN HÀNG</h1>
+                <p class="text-xs font-mono mt-1">Số hóa đơn: <strong class="text-red-600">[[${invoice.invoiceCode}]]</strong></p>
+                <p class="text-xs font-mono">Mã đơn hàng: <strong>#VPA-[[${order.orderCode}]]</strong></p>
+                <p class="text-xs font-mono">Ngày xuất: <span th:text="${#temporals.format(invoice.createdAt, 'dd/MM/yyyy HH:mm')}"></span></p>
+            </div>
+        </div>
+
+        <!-- Thông tin Khách hàng -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-b border-slate-200 text-xs">
+            <div>
+                <span class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Khách hàng / Người nhận:</span>
+                <p class="text-sm font-bold text-slate-900">[[${invoice.billToName}]]</p>
+                <p class="text-slate-600 mt-1" th:if="${order.shippingAddress != null}">
+                    Địa chỉ: [[${order.shippingAddress.fullAddress}]]
+                </p>
+            </div>
+            <div class="sm:text-right">
+                <span class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Thanh toán:</span>
+                <p class="font-bold text-slate-800"
+                   th:text="${order.paymentMethod == 1 ? 'Tiền mặt khi nhận hàng (COD)' : 'Chuyển khoản ngân hàng'}"></p>
+                <span class="inline-block mt-1 px-2.5 py-0.5 bg-emerald-100 text-emerald-800 font-bold uppercase text-[11px]">
+                    ✓ ĐÃ THANH TOÁN (PAID)
+                </span>
+            </div>
+        </div>
+
+        <!-- Bảng chi tiết thiết bị -->
+        <table class="w-full text-left border-collapse text-xs my-6">
+            <thead>
+                <tr class="bg-slate-900 text-white uppercase">
+                    <th class="p-3">STT</th>
+                    <th class="p-3">Tên thiết bị âm thanh</th>
+                    <th class="p-3">SKU</th>
+                    <th class="p-3 text-center">SL</th>
+                    <th class="p-3 text-right">Đơn giá</th>
+                    <th class="p-3 text-right">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border-b border-slate-300">
+                <tr th:each="item, stat : ${orderItems}">
+                    <td class="p-3 font-mono">[[${stat.count}]]</td>
+                    <td class="p-3 font-bold text-slate-900"
+                        th:text="${item.product != null ? item.product.name : 'Thiết bị #' + item.productId}"></td>
+                    <td class="p-3 font-mono text-slate-500">[[${item.productSku}]]</td>
+                    <td class="p-3 text-center font-mono font-bold">[[${item.quantity}]]</td>
+                    <td class="p-3 text-right font-mono"
+                        th:text="${#numbers.formatInteger(item.price ?: 0, 1, 'POINT') + ' đ'}"></td>
+                    <td class="p-3 text-right font-bold text-slate-900"
+                        th:text="${#numbers.formatInteger(item.subtotal ?: 0, 1, 'POINT') + ' đ'}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Tổng kết tiền -->
+        <div class="flex justify-end">
+            <div class="w-full sm:w-72 space-y-2 text-xs">
+                <div class="flex justify-between text-slate-600">
+                    <span>Tạm tính:</span>
+                    <strong th:text="${#numbers.formatInteger(order.totalPrice ?: 0, 1, 'POINT') + ' đ'}"></strong>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Phí vận chuyển:</span>
+                    <span th:text="${#numbers.formatInteger(order.shippingFee ?: 0, 1, 'POINT') + ' đ'}"></span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Chiết khấu:</span>
+                    <span th:text="${'-' + #numbers.formatInteger(order.discountAmount ?: 0, 1, 'POINT') + ' đ'}"></span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t-2 border-slate-900 text-sm">
+                    <span class="font-extrabold uppercase">Tổng thanh toán:</span>
+                    <span class="text-lg font-black text-red-600"
+                          th:text="${#numbers.formatInteger(invoice.grandTotal ?: 0, 1, 'POINT') + ' đ'}"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chữ ký -->
+        <div class="grid grid-cols-2 gap-8 mt-12 pt-6 text-center text-xs">
+            <div>
+                <p class="font-bold uppercase">Người mua hàng</p>
+                <p class="text-slate-400 italic mt-1">(Ký và ghi rõ họ tên)</p>
+            </div>
+            <div>
+                <p class="font-bold uppercase">Đại diện VPA Sound & Lighting</p>
+                <p class="text-slate-400 italic mt-1">(Ký và đóng dấu)</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

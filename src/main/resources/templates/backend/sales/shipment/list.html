@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <!-- Tiêu đề trang -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-light text-slate-800">
+                        <b>Sales / Shipments - ([[${shipmentPage != null ? shipmentPage.totalElements : 0}]] records)</b>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Bảng danh sách Phiếu xuất kho -->
+            <div class="bg-white border border-slate-300 rounded-t shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                        <thead class="h-[50px]">
+                            <tr class="border-b border-slate-300 text-slate-200 font-semibold tracking-wider">
+                                <th class="p-3 w-10 text-center bg-[#413c38]">
+                                    <input type="checkbox" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                                </th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Shipment #</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Ship Date</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Order #</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Ship-to Name</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Carrier & Tracking</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Total Qty</th>
+                                <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr th:each="shp : ${shipments}" class="hover:bg-amber-50/50 transition">
+                                <td class="p-3 text-center">
+                                    <input type="checkbox" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                                </td>
+                                <td class="p-3 font-mono font-bold text-slate-900">[[${shp.shipmentCode}]]</td>
+                                <td class="p-3 font-mono text-slate-600"
+                                    th:text="${shp.createdAt != null ? #temporals.format(shp.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                </td>
+                                <td class="p-3 font-mono">
+                                    <a th:href="@{${urlSecretKey.url('/backend/sales/order/view/' + shp.orderId)}}"
+                                       class="text-blue-600 hover:underline font-semibold">
+                                        #[[${shp.orderCode}]]
+                                    </a>
+                                </td>
+                                <td class="p-3 font-semibold text-slate-800">[[${shp.shipToName}]]</td>
+                                <td class="p-3">
+                                    <span class="font-bold text-slate-800 block">[[${shp.carrierName}]]</span>
+                                    <span class="font-mono text-[11px] text-blue-600"
+                                          th:if="${shp.trackingNumber != null and !#strings.isEmpty(shp.trackingNumber)}">
+                                        Tracking: [[${shp.trackingNumber}]]
+                                    </span>
+                                </td>
+                                <td class="p-3 text-center font-mono font-bold">[[${shp.totalQty}]]</td>
+                                <td class="p-3 text-center whitespace-nowrap">
+                                    <a th:href="@{${urlSecretKey.url('/backend/sales/shipment/view/' + shp.id)}}"
+                                       class="text-blue-600 hover:underline font-semibold">View / Print</a>
+                                </td>
+                            </tr>
+                            <tr th:if="${shipments == null or shipments.isEmpty()}">
+                                <td colspan="8" class="p-6 text-center text-slate-500">Chưa có phiếu xuất kho nào được tạo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Phân trang -->
+                <div th:if="${shipmentPage != null and shipmentPage.totalPages > 1}" class="p-3 border-t border-slate-200 flex items-center justify-end gap-1.5 text-xs">
+                    <th:block th:each="i : ${#numbers.sequence(0, shipmentPage.totalPages - 1)}">
+                        <a th:href="@{''(page=${i})}"
+                           th:text="${i + 1}"
+                           th:classappend="${i == shipmentPage.number} ? 'bg-[#eb5202] text-white border-[#eb5202]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'"
+                           class="px-3 py-1 border font-bold">
+                            1
+                        </a>
+                    </th:block>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

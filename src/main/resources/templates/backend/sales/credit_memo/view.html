@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${'Phiếu Hoàn Tiền ' + creditMemo.creditMemoCode + ' - VPA Sound & Lighting'}">Phiếu Hoàn Tiền</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased py-8">
+
+    <div class="max-w-4xl mx-auto px-4 mb-4 flex items-center justify-between no-print">
+        <a th:href="@{${urlSecretKey.url('/backend/sales/order/view/' + order.id)}}"
+           class="bg-white border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            ← Quay lại Đơn hàng #[[${order.orderCode}]]
+        </a>
+        <button type="button" onclick="window.print()"
+                class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer">
+            🖨️ In Phiếu Hoàn Tiền / PDF
+        </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white border border-slate-300 p-8 sm:p-10 shadow-md">
+        <div class="flex flex-wrap items-start justify-between gap-6 pb-6 border-b-2 border-slate-900">
+            <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="bg-red-600 text-white font-black text-lg px-2.5 py-0.5 tracking-wider">VPA</span>
+                    <span class="text-xl font-extrabold text-slate-900 uppercase">VPA Sound & Lighting</span>
+                </div>
+                <p class="text-xs text-slate-600">Địa chỉ: Thôn Nhân Quang, Xã Nam Trạch, Tỉnh Quảng Trị</p>
+                <p class="text-xs text-slate-600">Hotline: <strong>0901 139 401</strong> • Email: sales@vpasound.com</p>
+            </div>
+
+            <div class="text-left sm:text-right">
+                <h1 class="text-2xl font-black text-red-600 uppercase tracking-wide">PHIẾU HOÀN TIỀN</h1>
+                <p class="text-xs font-mono mt-1">Số phiếu: <strong>[[${creditMemo.creditMemoCode}]]</strong></p>
+                <p class="text-xs font-mono">Đơn hàng gốc: <strong>#[[${order.orderCode}]]</strong></p>
+                <p class="text-xs font-mono">Ngày lập: <span th:text="${#temporals.format(creditMemo.createdAt, 'dd/MM/yyyy HH:mm')}"></span></p>
+            </div>
+        </div>
+
+        <div class="py-6 border-b border-slate-200 text-xs space-y-2">
+            <p><strong>Khách hàng nhận hoàn tiền:</strong> <span class="text-sm font-bold text-slate-900">[[${creditMemo.billToName}]]</span></p>
+            <p th:if="${creditMemo.reason != null and !#strings.isEmpty(creditMemo.reason)}">
+                <strong>Lý do hoàn trả:</strong> <span>[[${creditMemo.reason}]]</span>
+            </p>
+            <p>
+                <strong>Trạng thái tồn kho:</strong>
+                <span th:text="${creditMemo.returnToStock ? 'Đã cộng trả lại thiết bị vào kho' : 'Không hoàn nhập kho'}"></span>
+            </p>
+        </div>
+
+        <table class="w-full text-left border-collapse text-xs my-6">
+            <thead>
+                <tr class="bg-slate-900 text-white uppercase">
+                    <th class="p-3">STT</th>
+                    <th class="p-3">Thiết bị trong đơn hàng</th>
+                    <th class="p-3">SKU</th>
+                    <th class="p-3 text-center">SL</th>
+                    <th class="p-3 text-right">Giá trị</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border-b border-slate-300">
+                <tr th:each="item, stat : ${orderItems}">
+                    <td class="p-3 font-mono">[[${stat.count}]]</td>
+                    <td class="p-3 font-bold text-slate-900"
+                        th:text="${item.product != null ? item.product.name : 'Thiết bị #' + item.productId}"></td>
+                    <td class="p-3 font-mono text-slate-500">[[${item.productSku}]]</td>
+                    <td class="p-3 text-center font-mono">[[${item.quantity}]]</td>
+                    <td class="p-3 text-right font-mono"
+                        th:text="${#numbers.formatInteger(item.subtotal ?: 0, 1, 'POINT') + ' đ'}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="flex justify-end">
+            <div class="w-full sm:w-80 bg-red-50 border border-red-200 p-4 text-xs">
+                <div class="flex justify-between items-center">
+                    <span class="font-extrabold text-slate-900 uppercase">SỐ TIỀN ĐÃ HOÀN TRẢ:</span>
+                    <span class="text-lg font-black text-red-600"
+                          th:text="${#numbers.formatInteger(creditMemo.refundAmount ?: 0, 1, 'POINT') + ' đ'}"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mt-12 pt-6 text-center text-xs">
+            <div>
+                <p class="font-bold uppercase">Người nhận tiền</p>
+                <p class="text-slate-400 italic mt-1">(Ký và ghi rõ họ tên)</p>
+            </div>
+            <div>
+                <p class="font-bold uppercase">Người lập phiếu (VPA Sound)</p>
+                <p class="text-slate-400 italic mt-1">(Ký và đóng dấu)</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import lombok.NonNull;
@@ -25,7 +26,7 @@ public class OrderServiceImpl implements OrderService{
 	
 	@Override
 	public List<OrderResponseDto.ViewAllOrder> getAllOrder() {
-		List<OrderEntity> orderEntity = orderRepository.findAll();
+		List<OrderEntity> orderEntity = orderRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
 		List<OrderResponseDto.ViewAllOrder> viewOrders = orderMapper.mapViewAllOrderDtoList(orderEntity);
 		if (Objects.nonNull(viewOrders)) return viewOrders;
 		return null;

@@ -70,25 +70,25 @@
 		                </a>
 		            </li>
 		            <li>
-		                <a th:href="@{${urlSecretKey.url('/backend/sales/payment_services')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-		                    Payment Services
-		                </a>
-		            </li>
-		            <li>
-		                <a th:href="@{/backend/sales/invoices}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+		                <a th:href="@{${urlSecretKey.url('/backend/sales/invoice')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
 		                    Invoices
 		                </a>
 		            </li>
 		            <li>
-		                <a th:href="@{/backend/sales/shipments}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+		                <a th:href="@{${urlSecretKey.url('/backend/sales/shipment')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
 		                    Shipments
 		                </a>
 		            </li>
 		            <li>
-		                <a th:href="@{/backend/sales/credit_memos}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+		                <a th:href="@{${urlSecretKey.url('/backend/sales/credit-memo')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
 		                    Credit Memos
 		                </a>
 		            </li>
+                    <li>
+                        <a th:href="@{${urlSecretKey.url('/backend/sales/payment_services')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            Payment Services
+                        </a>
+                    </li>
 		            <li>
 		                <a th:href="@{/backend/sales/billing_agreements}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
 		                    Billing Agreements
@@ -238,6 +238,13 @@
                            th:href="@{${urlSecretKey.url('/backend/contents/cms_block')}}" 
                            class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
                             Cms Blocks
+                        </a>
+                    </li>
+                    <li>
+                        <a th:if="${urlSecretKey != null}" 
+                           th:href="@{${urlSecretKey.url('/backend/contents/news')}}" 
+                           class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            News
                         </a>
                     </li>
 			    </ul>
