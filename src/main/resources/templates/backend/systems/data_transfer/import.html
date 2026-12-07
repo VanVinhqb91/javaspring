@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="text-2xl font-light text-slate-800">
+                    <b>Systems / Data Transfer / Import Products</b>
+                </h1>
+                <a th:href="@{${urlSecretKey.url('/backend/systems/data-transfer/export')}}"
+                   class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2.5">
+                    ← Chuyển sang Export
+                </a>
+            </div>
+
+            <!-- Thông báo kết quả Import -->
+            <div th:if="${successMessage}" class="mb-5 p-3.5 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold max-w-3xl">
+                <span>[[${successMessage}]]</span>
+            </div>
+            <div th:if="${errorMessage}" class="mb-5 p-3.5 bg-[#fae5e5] border border-[#f2c4c4] text-[#a81818] text-xs font-semibold max-w-3xl">
+                <span>[[${errorMessage}]]</span>
+            </div>
+
+            <!-- Chi tiết lỗi từng dòng nếu có -->
+            <div th:if="${importErrors != null and !importErrors.isEmpty()}" class="mb-5 p-4 bg-amber-50 border border-amber-300 text-amber-900 text-xs max-w-3xl space-y-1">
+                <strong class="block uppercase">Cảnh báo dữ liệu chưa hợp lệ:</strong>
+                <ul class="list-disc pl-5 font-mono text-[11px]">
+                    <li th:each="err : ${importErrors}">[[${err}]]</li>
+                </ul>
+            </div>
+
+            <div class="bg-white border border-slate-300 p-6 max-w-3xl shadow-sm">
+                <h2 class="text-sm font-bold text-[#333333] uppercase tracking-wider pb-3 mb-5 border-b border-slate-300">
+                    Import Settings
+                </h2>
+
+                <form th:action="@{${urlSecretKey.url('/backend/systems/data-transfer/import/upload')}}"
+                      method="post" enctype="multipart/form-data" class="space-y-5 text-xs">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 items-start gap-3">
+                        <label class="font-bold text-slate-700 sm:text-right pt-2">Entity Type</label>
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <input type="text" value="Products (Sản phẩm thiết bị âm thanh)" readonly
+                                   class="w-full border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700">
+                            <div>
+                                <a th:href="@{${urlSecretKey.url('/backend/systems/data-transfer/import/sample')}}"
+                                   class="text-blue-600 hover:underline font-semibold">
+                                    ⬇ Download Sample File (Tải file CSV mẫu chuẩn)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-3">
+                        <label class="font-bold text-slate-700 sm:text-right">Import Behavior <span class="text-red-600">*</span></label>
+                        <div class="sm:col-span-2">
+                            <select name="importBehavior" required
+                                    class="w-full border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#eb5202]">
+                                <option value="ADD_UPDATE">Add / Update (Thêm mới & Cập nhật theo SKU)</option>
+                                <option value="DELETE">Delete Entities (Xóa sản phẩm khớp mã SKU)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-3">
+                        <label class="font-bold text-slate-700 sm:text-right">Select File to Import <span class="text-red-600">*</span></label>
+                        <div class="sm:col-span-2">
+                            <input type="file" name="csvFile" accept=".csv" required
+                                   class="w-full border border-slate-300 p-2 text-xs bg-slate-50 cursor-pointer">
+                            <span class="block text-[11px] text-slate-400 mt-1">Định dạng hỗ trợ: .CSV (Mã hóa UTF-8, dung lượng tối đa 5MB)</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex justify-end">
+                        <button type="submit"
+                                class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-bold text-xs px-6 py-2.5 uppercase tracking-wider shadow-sm cursor-pointer">
+                            Import Products
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

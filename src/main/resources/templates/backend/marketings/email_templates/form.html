@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadAdmin}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <form th:action="@{${urlSecretKey.url('/backend/marketings/email-templates/save')}}"
+                  th:object="${template}" method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <h1 class="text-2xl font-light text-slate-800">
+                        <b th:text="${template.id == null ? 'New Email Template' : 'Edit Template: ' + template.templateName}"></b>
+                    </h1>
+                    <div class="flex items-center gap-2 text-xs">
+                        <a th:href="@{${urlSecretKey.url('/backend/marketings/email-templates')}}"
+                           class="bg-[#e3e3e3] hover:bg-[#d5d5d5] text-slate-700 font-semibold px-4 py-2.5 border border-slate-300">
+                            ← Back
+                        </a>
+                        <button type="button" onclick="refreshEmailPreview()"
+                                class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-4 py-2.5 cursor-pointer">
+                            Preview Template
+                        </button>
+                        <button type="submit"
+                                class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-bold px-5 py-2.5 uppercase tracking-wider cursor-pointer">
+                            Save Template
+                        </button>
+                    </div>
+                </div>
+
+                <div th:if="${successMessage}" class="mb-5 p-3.5 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold">
+                    <span>[[${successMessage}]]</span>
+                </div>
+                <div th:if="${errorMessage}" class="mb-5 p-3.5 bg-[#fae5e5] border border-[#f2c4c4] text-[#a81818] text-xs font-semibold">
+                    <span>[[${errorMessage}]]</span>
+                </div>
+
+                <!-- Lưới 2 cột: Trái 50% Soạn HTML - Phải 50% Xem trước thực tế -->
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start text-xs">
+                    
+                    <!-- Cột trái: Form cấu hình -->
+                    <div class="bg-white border border-slate-300 p-6 shadow-sm space-y-4">
+                        <h2 class="text-sm font-bold text-[#333333] uppercase tracking-wider pb-3 border-b border-slate-300">
+                            Template Information
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Template Code <span class="text-red-600">*</span></label>
+                                <input type="text" th:field="*{templateCode}" required placeholder="VD: NEW_ORDER"
+                                       class="w-full border border-slate-300 px-3 py-2 font-mono font-bold uppercase focus:outline-none focus:border-[#eb5202]">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Template Name <span class="text-red-600">*</span></label>
+                                <input type="text" th:field="*{templateName}" required placeholder="VD: Xác nhận đơn hàng mới"
+                                       class="w-full border border-slate-300 px-3 py-2 focus:outline-none focus:border-[#eb5202]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Template Subject (Tiêu đề Email) <span class="text-red-600">*</span></label>
+                            <input type="text" th:field="*{subject}" required
+                                   class="w-full border border-slate-300 px-3 py-2 font-semibold focus:outline-none focus:border-[#eb5202]">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Biến động hỗ trợ (Variables)</label>
+                            <input type="text" th:field="*{variablesHint}"
+                                   placeholder="{{customer_name}}, {{order_code}}, {{grand_total}}"
+                                   class="w-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Template Content (Mã HTML) <span class="text-red-600">*</span></label>
+                            <textarea id="htmlContentEditor" th:field="*{contentHtml}" rows="18" required
+                                      oninput="refreshEmailPreview()"
+                                      class="w-full border border-slate-300 p-3 font-mono text-xs leading-relaxed focus:outline-none focus:border-[#eb5202]"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Xem trước & Gửi Test Email -->
+                    <div class="space-y-6">
+                        <!-- Khung gửi Email Test qua SMTP -->
+                        <div th:if="${template.id != null}" class="bg-white border border-slate-300 p-5 shadow-sm">
+                            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider pb-2.5 mb-3 border-b border-slate-200">
+                                Send Test Email (Kiểm tra gửi thư qua SMTP)
+                            </h3>
+                            <div class="flex gap-2">
+                                <input type="email" id="testEmailTarget" placeholder="Nhập địa chỉ email nhận thử..."
+                                       class="flex-1 border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-[#eb5202]">
+                                <button type="button" onclick="submitTestEmail()"
+                                        class="bg-slate-900 hover:bg-[#eb5202] text-white font-bold px-4 py-2 text-xs uppercase cursor-pointer transition">
+                                    Send Test
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Khung xem trước giao diện Email thực tế -->
+                        <div class="bg-white border border-slate-300 shadow-sm overflow-hidden">
+                            <div class="bg-[#413c38] text-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider flex justify-between">
+                                <span>Live Email Preview</span>
+                                <span class="font-mono text-[10px] text-slate-300">HTML Rendered</span>
+                            </div>
+                            <div id="emailPreviewContainer" class="p-4 bg-slate-100 overflow-auto max-h-[620px]">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+            <!-- Form ẩn gửi Test Email -->
+            <form th:if="${template.id != null}" id="hiddenTestEmailForm"
+                  th:action="@{${urlSecretKey.url('/backend/marketings/email-templates/send-test')}}" method="post" class="hidden">
+                <input type="hidden" name="templateId" th:value="${template.id}">
+                <input type="hidden" name="testEmail" id="hiddenTestEmailInput">
+            </form>
+        </main>
+    </div>
+
+    <script>
+        function refreshEmailPreview() {
+            const rawHtml = document.getElementById('htmlContentEditor').value;
+            // Thay thử dữ liệu mẫu vào khung Preview
+            const previewHtml = rawHtml
+                .replace(/\{\{customer_name\}\}/g, 'Anh Nguyễn Văn A')
+                .replace(/\{\{order_code\}\}/g, '100088')
+                .replace(/\{\{invoice_code\}\}/g, 'INV-000015')
+                .replace(/\{\{shipment_code\}\}/g, 'SHP-000012')
+                .replace(/\{\{carrier_name\}\}/g, 'Viettel Post')
+                .replace(/\{\{tracking_number\}\}/g, 'VTP89234199')
+                .replace(/\{\{grand_total\}\}/g, '11.500.000 đ')
+                .replace(/\{\{payment_method\}\}/g, 'Chuyển khoản ngân hàng')
+                .replace(/\{\{shipping_address\}\}/g, 'Đồng Hới, Quảng Trị');
+
+            document.getElementById('emailPreviewContainer').innerHTML = previewHtml;
+        }
+
+        function submitTestEmail() {
+            const email = document.getElementById('testEmailTarget').value.trim();
+            if (!email) {
+                alert('Vui lòng nhập email nhận thử!');
+                return;
+            }
+            document.getElementById('hiddenTestEmailInput').value = email;
+            document.getElementById('hiddenTestEmailForm').submit();
+        }
+
+        document.addEventListener('DOMContentLoaded', refreshEmailPreview);
+    </script>
+</body>
+</html>

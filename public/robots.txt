@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /backend/
+Disallow: /gio-hang
+Disallow: /thanh-toan
+Disallow: /api/
+Disallow: /*?*
+
+Allow: /
+
+Sitemap: http://vpasound.com/sitemap.xml

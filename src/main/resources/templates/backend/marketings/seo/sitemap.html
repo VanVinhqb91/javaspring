@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <form th:action="@{${urlSecretKey.url('/backend/marketings/seo/sitemap/generate')}}"
+                  th:object="${seoConfig}"
+                  method="post">
+
+                <!-- Action Bar chuẩn Magento 2 -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-light text-slate-800">
+                            <b>Marketing / SEO & Search / Site Map</b>
+                        </h1>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="submit"
+                                class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-bold text-xs px-5 py-2.5 uppercase tracking-wider shadow-sm transition cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>Save & Generate Site Map</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thông báo -->
+                <div th:if="${successMessage}" class="mb-5 p-3.5 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold">
+                    <span>[[${successMessage}]]</span>
+                </div>
+                <div th:if="${errorMessage}" class="mb-5 p-3.5 bg-[#fae5e5] border border-[#f2c4c4] text-[#a81818] text-xs font-semibold">
+                    <span>[[${errorMessage}]]</span>
+                </div>
+
+                <!-- 1. BẢNG TRẠNG THÁI SITE MAP CHUẨN MAGENTO 2 -->
+                <div class="bg-white border border-slate-300 mb-6 shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                            <thead class="h-[46px]">
+                                <tr class="border-b border-slate-300 font-semibold tracking-wider">
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">ID</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Filename</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Path</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Link for Google</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Indexed URLs</th>
+                                    <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Last Generated</th>
+                                    <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr class="hover:bg-amber-50/40">
+                                    <td class="p-3 font-mono">1</td>
+                                    <td class="p-3 font-mono font-bold text-slate-900">sitemap.xml</td>
+                                    <td class="p-3 font-mono text-slate-600">/</td>
+                                    <td class="p-3 font-mono">
+                                        <a th:href="@{/sitemap.xml}" target="_blank" class="text-blue-600 hover:underline font-semibold">
+                                            [[${baseUrl}]]/sitemap.xml
+                                        </a>
+                                    </td>
+                                    <td class="p-3 text-center font-mono font-extrabold text-emerald-700">
+                                        [[${seoConfig.totalUrls ?: 0}]]
+                                    </td>
+                                    <td class="p-3 font-mono text-slate-600"
+                                        th:text="${seoConfig.lastGeneratedAt != null ? #temporals.format(seoConfig.lastGeneratedAt, 'dd/MM/yyyy HH:mm:ss') : 'Chưa sinh file'}">
+                                    </td>
+                                    <td class="p-3 text-center">
+                                        <button type="submit" class="text-blue-600 hover:underline font-bold cursor-pointer">
+                                            Generate
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. CẤU HÌNH XML SITEMAP & ROBOTS.TXT -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start text-xs">
+                    
+                    <!-- Cột trái (7 cột): Độ ưu tiên & Tần suất thu thập dữ liệu -->
+                    <div class="lg:col-span-7 bg-white border border-slate-300 p-1 pl-[0px] shadow-sm space-y-5">
+                        <h2 class="text-sm font-bold text-[#333333] uppercase tracking-wider pb-3 border-b border-slate-300">
+                            XML Sitemap Options (Priority &amp; Frequency)
+                        </h2>
+
+                        <table class="w-full border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 border border-slate-200 text-slate-700 font-bold">
+                                    <th class="p-2.5 text-left">Loại trang (Entity)</th>
+                                    <th class="p-2.5 text-left">Frequency (Tần suất)</th>
+                                    <th class="p-2.5 text-left">Priority (0.0 → 1.0)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 border border-slate-200">
+                                <tr>
+                                    <td class="p-3 font-bold text-slate-800">Products Options (Sản phẩm)</td>
+                                    <td class="p-2.5">
+                                        <select th:field="*{productChangefreq}" class="w-full border border-slate-300 px-2.5 py-1.5 bg-white">
+                                            <option value="always">Always</option>
+                                            <option value="hourly">Hourly</option>
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-2.5">
+                                        <input type="text" th:field="*{productPriority}" class="w-24 border border-slate-300 px-2.5 py-1.5 font-mono">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-slate-800">Categories Options (Danh mục)</td>
+                                    <td class="p-2.5">
+                                        <select th:field="*{categoryChangefreq}" class="w-full border border-slate-300 px-2.5 py-1.5 bg-white">
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-2.5">
+                                        <input type="text" th:field="*{categoryPriority}" class="w-24 border border-slate-300 px-2.5 py-1.5 font-mono">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-slate-800">Brands Options (Thương hiệu)</td>
+                                    <td class="p-2.5">
+                                        <select th:field="*{brandChangefreq}" class="w-full border border-slate-300 px-2.5 py-1.5 bg-white">
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-2.5">
+                                        <input type="text" th:field="*{brandPriority}" class="w-24 border border-slate-300 px-2.5 py-1.5 font-mono">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-slate-800">CMS News &amp; Projects (Tin tức)</td>
+                                    <td class="p-2.5">
+                                        <select th:field="*{newsChangefreq}" class="w-full border border-slate-300 px-2.5 py-1.5 bg-white">
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-2.5">
+                                        <input type="text" th:field="*{newsPriority}" class="w-24 border border-slate-300 px-2.5 py-1.5 font-mono">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cột phải (5 cột): Search Engine Robots (robots.txt) -->
+                    <div class="lg:col-span-5 bg-white border border-slate-300 p-1 pr-[0px] shadow-sm space-y-4">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-300">
+                            <h2 class="text-sm font-bold text-[#333333] uppercase tracking-wider">
+                                Search Engine Robots (robots.txt)
+                            </h2>
+                            <a th:href="@{/robots.txt}" target="_blank" class="text-blue-600 hover:underline font-semibold">
+                                Xem file live ↗
+                            </a>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1.5">Edit custom instruction of robots.txt File</label>
+                            <textarea th:field="*{robotsContent}" rows="11"
+                                      class="w-full border border-slate-300 p-3 font-mono text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-[#eb5202] leading-relaxed"></textarea>
+                            <span class="block text-[11px] text-slate-400 mt-1.5">
+                                Khuyến nghị luôn chặn <code>/backend/</code>, <code>/gio-hang</code>, <code>/thanh-toan</code> và giữ dòng khai báo <code>Sitemap: ...</code>.
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

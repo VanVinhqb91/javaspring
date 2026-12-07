@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadAdmin}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <h1 class="text-2xl font-light text-slate-800">
+                    <b>Marketings / Communications / Email Templates</b>
+                </h1>
+                <a th:href="@{${urlSecretKey.url('/backend/marketings/email-templates/create')}}"
+                   class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-4 py-2.5 shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add New Template</span>
+                </a>
+            </div>
+
+            <div th:if="${successMessage}" class="mb-4 p-3.5 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold">
+                <span>[[${successMessage}]]</span>
+            </div>
+            <div th:if="${errorMessage}" class="mb-4 p-3.5 bg-[#fae5e5] border border-[#f2c4c4] text-[#a81818] text-xs font-semibold">
+                <span>[[${errorMessage}]]</span>
+            </div>
+
+            <div class="bg-white border border-slate-300 shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                        <thead class="h-[48px]">
+                            <tr class="border-b border-slate-300 font-semibold tracking-wider">
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">ID</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Template Code</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Template Name</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Subject</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Updated At</th>
+                                <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr th:each="tpl : ${templates}" class="hover:bg-amber-50/40 transition">
+                                <td class="p-3 font-mono text-slate-600">[[${tpl.id}]]</td>
+                                <td class="p-3 font-mono font-bold text-[#eb5202]">[[${tpl.templateCode}]]</td>
+                                <td class="p-3 font-bold text-slate-900">
+                                    <a th:href="@{${urlSecretKey.url('/backend/marketings/email-templates/edit/' + tpl.id)}}" class="hover:underline">
+                                        [[${tpl.templateName}]]
+                                    </a>
+                                </td>
+                                <td class="p-3 text-slate-700">[[${tpl.subject}]]</td>
+                                <td class="p-3 font-mono text-slate-500"
+                                    th:text="${tpl.updatedAt != null ? #temporals.format(tpl.updatedAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                </td>
+                                <td class="p-3 text-center whitespace-nowrap">
+                                    <a th:href="@{${urlSecretKey.url('/backend/marketings/email-templates/edit/' + tpl.id)}}"
+                                       class="text-blue-600 hover:underline font-semibold">Edit &amp; Preview</a>
+                                    <span> | </span>
+                                    <form th:action="@{${urlSecretKey.url('/backend/marketings/email-templates/delete/' + tpl.id)}}"
+                                          method="post" class="inline"
+                                          onsubmit="return confirm('Xóa mẫu email này?');">
+                                        <button type="submit" class="text-red-600 hover:underline font-semibold cursor-pointer">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

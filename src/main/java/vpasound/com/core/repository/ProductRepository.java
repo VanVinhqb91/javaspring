@@ -36,6 +36,8 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
     @EntityGraph(attributePaths = {"brand"})
 	List<ProductEntity> findTop10ByOrderByQtySoldDesc();
     
+    Optional<ProductEntity> findBySku(String sku);
+    
     @EntityGraph(attributePaths = {"brand"})
     List<ProductEntity> findTop5ByCategoryIdAndIdNotAndStatus(Integer categoryId, Long id, Integer status);
 

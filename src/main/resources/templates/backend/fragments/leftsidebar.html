@@ -35,13 +35,6 @@
 						    Products
 						</a>
 		            </li>
-                    <li>
-                        <a th:if="${urlSecretKey != null}" 
-                           th:href="@{${urlSecretKey.url('/backend/catalogs/reviews')}}"  
-                           class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-                            Product Reviews
-                        </a>
-                    </li>
 		            <li>
 						<a th:if="${urlSecretKey != null}" 
 						   th:href="@{${urlSecretKey.url('/backend/catalogs/brand')}}" 
@@ -49,6 +42,13 @@
 						    Brands
 						</a>
 		            </li>
+                    <li>
+                        <a th:if="${urlSecretKey != null}" 
+                           th:href="@{${urlSecretKey.url('/backend/catalogs/reviews')}}"  
+                           class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            Product Reviews
+                        </a>
+                    </li>
 		        </ul>
 		    </div>
 		</div>
@@ -150,12 +150,12 @@
 		                <span class="mb-6 mt-4 block px-4 py-2 transition cl-[#fff]" style="font-size: 22px; font-weight: bold;">Marketings</span>
 		            </li>
 		            <li>
-		                <a th:href="@{/backend/marketings/url_rewrite}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+		                <a th:href="@{/backend/marketings/seo/url-rewrites}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
 		                    URL Rewrites
 		                </a>
 		            </li>
 		            <li>
-		                <a th:href="@{/backend/marketings/email_template}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+		                <a th:href="@{/backend/marketings/email-templates}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
 		                    Email Template
 		                </a>
 		            </li>
@@ -165,8 +165,8 @@
 					    </a>
 					</li>
 		            <li>
-		                <a th:href="@{${urlSecretKey.url('/backend/marketings/sitemap')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-		                    Site Map
+		                <a th:href="@{${urlSecretKey.url('/backend/marketings/seo/sitemap')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+		                    Sitemap.xml & Robots.txt
 		                </a>
 		            </li>
                     <li>
@@ -287,18 +287,18 @@
 		                </a>
 		            </li>
 					<li>
-					    <a th:href="@{${urlSecretKey.url('/backend/systems/import')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-					        Import
+					    <a th:href="@{${urlSecretKey.url('/backend/systems/data-transfer/import')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+					        Import Data
 					    </a>
 					</li>
 					<li>
-					    <a th:href="@{${urlSecretKey.url('/backend/systems/export')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-					        Export
+					    <a th:href="@{${urlSecretKey.url('/backend/systems/data-transfer/export')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+					        Export Data
 					    </a>
 					</li>
                     <li>
                         <a th:href="@{${urlSecretKey.url('/backend/systems/ram_docker')}}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
-                            RAM - Docker Server
+                            RAM & Docker Server
                         </a>
                     </li>
                     <li>
