@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <!-- Tiêu đề & Nút Thêm mới chuẩn Magento 2 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl font-light text-slate-800">
+                        <b>Marketing / Search Terms - ([[${termPage != null ? termPage.totalElements : 0}]] records)</b>
+                    </h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="openTermModal()"
+                            class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold text-xs px-4 py-2.5 shadow-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add New Search Term</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thông báo -->
+            <div th:if="${successMessage}" class="mb-4 p-3 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold">
+                <span>[[${successMessage}]]</span>
+            </div>
+            <div th:if="${errorMessage}" class="mb-4 p-3 bg-[#fae5e5] border border-[#f2c4c4] text-[#a81818] text-xs font-semibold">
+                <span>[[${errorMessage}]]</span>
+            </div>
+
+            <!-- 3 Thẻ thống kê nhanh -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5 text-xs">
+                <div class="bg-[#f5f5f5] border border-slate-300 border-l-4 border-l-slate-800 p-4">
+                    <span class="block text-slate-400 font-bold uppercase">Từ khóa độc nhất</span>
+                    <strong class="text-2xl font-black text-slate-900 font-mono mt-1 block">[[${termPage != null ? termPage.totalElements : 0}]]</strong>
+                </div>
+                <div class="bg-[#f5f5f5] border border-slate-300 border-l-4 border-l-[#eb5202] p-4">
+                    <span class="block text-slate-400 font-bold uppercase">Tổng lượt tìm kiếm (Hits)</span>
+                    <strong class="text-2xl font-black text-[#eb5202] font-mono mt-1 block">[[${totalHits ?: 0}]]</strong>
+                </div>
+                <div class="bg-[#f5f5f5] border border-slate-300 border-l-4 border-l-red-600 p-4">
+                    <span class="block text-slate-400 font-bold uppercase">Từ khóa không có kết quả (0 Results)</span>
+                    <strong class="text-2xl font-black text-red-600 font-mono mt-1 block">[[${zeroResultCount ?: 0}]]</strong>
+                </div>
+            </div>
+
+            <!-- Thanh lọc & Tìm kiếm -->
+            <div class="bg-white border border-slate-300">
+                <div class="p-3 pl-[0px] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <!-- Tab lọc -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <a th:href="@{${urlSecretKey.url('/backend/marketings/search-terms')}(filter='ALL', keyword=${keyword})}"
+                           th:classappend="${currentFilter == 'ALL'} ? 'bg-[#413c38] text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                           class="px-3 py-1.5 transition">
+                            Tất cả từ khóa
+                        </a>
+                        <a th:href="@{${urlSecretKey.url('/backend/marketings/search-terms')}(filter='HAS_RESULT', keyword=${keyword})}"
+                           th:classappend="${currentFilter == 'HAS_RESULT'} ? 'bg-[#413c38] text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                           class="px-3 py-1.5 transition">
+                            Có sản phẩm (&gt; 0)
+                        </a>
+                        <a th:href="@{${urlSecretKey.url('/backend/marketings/search-terms')}(filter='ZERO', keyword=${keyword})}"
+                           th:classappend="${currentFilter == 'ZERO'} ? 'bg-red-600 text-white font-bold' : 'bg-red-50 text-red-700 hover:bg-red-100'"
+                           class="px-3 py-1.5 transition">
+                            Không có kết quả (0 Results)
+                        </a>
+                    </div>
+
+                    <!-- Tìm kiếm từ khóa -->
+                    <form th:action="@{${urlSecretKey.url('/backend/marketings/search-terms')}}" method="get" class="flex items-center gap-2">
+                        <input type="hidden" name="filter" th:value="${currentFilter}">
+                        <input type="text" name="keyword" th:value="${keyword}"
+                               placeholder="Tìm trong danh sách từ khóa..."
+                               class="!border !border-slate-300 px-3 py-1.5 w-60 focus:outline-none focus:border-[#eb5202]">
+                        <button type="submit" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-4 py-1.5 cursor-pointer">
+                            Search
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Bảng danh sách Search Terms chuẩn m2-grid-table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                        <thead class="h-[50px]">
+                            <tr class="border-b border-slate-300 text-slate-200 font-semibold tracking-wider">
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">ID</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Search Query</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Results</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Hits (Số lần tìm)</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Redirect URL</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Suggested</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Last Searched</th>
+                                <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr th:each="item : ${terms}" class="hover:bg-amber-50/50 transition">
+                                <td class="p-3 font-mono text-slate-600">[[${item.id}]]</td>
+                                <td class="p-3 font-bold text-slate-900 text-sm">[[${item.keyword}]]</td>
+                                <td class="p-3 text-center font-mono">
+                                    <span th:if="${(item.lastResultCount ?: 0) > 0}"
+                                          class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold">
+                                        [[${item.lastResultCount}]]
+                                    </span>
+                                    <span th:if="${(item.lastResultCount ?: 0) == 0}"
+                                          class="px-2 py-0.5 bg-red-100 text-red-700 font-bold">
+                                        0 (Hết / Chưa có)
+                                    </span>
+                                </td>
+                                <td class="p-3 text-center font-mono font-extrabold text-[#eb5202] text-sm">
+                                    [[${item.searchCount ?: 1}]]
+                                </td>
+                                <td class="p-3 font-mono text-blue-600 max-w-[220px] truncate">
+                                    <a th:if="${item.redirectUrl != null and !#strings.isEmpty(item.redirectUrl)}"
+                                       th:href="${item.redirectUrl}" target="_blank" class="hover:underline">
+                                        [[${item.redirectUrl}]]
+                                    </a>
+                                    <span th:if="${item.redirectUrl == null or #strings.isEmpty(item.redirectUrl)}" class="text-slate-400">-</span>
+                                </td>
+                                <td class="p-3 text-center">
+                                    <span th:if="${item.displayInSuggested == true}" class="text-emerald-700 font-bold">Yes</span>
+                                    <span th:unless="${item.displayInSuggested == true}" class="text-slate-400">No</span>
+                                </td>
+                                <td class="p-3 font-mono text-slate-500 whitespace-nowrap"
+                                    th:text="${item.lastSearchedAt != null ? #temporals.format(item.lastSearchedAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                </td>
+                                <td class="p-3 text-center whitespace-nowrap">
+                                    <button type="button"
+                                            th:data-id="${item.id}"
+                                            th:data-keyword="${item.keyword}"
+                                            th:data-count="${item.searchCount ?: 1}"
+                                            th:data-results="${item.lastResultCount ?: 0}"
+                                            th:data-redirect="${item.redirectUrl ?: ''}"
+                                            th:data-suggested="${item.displayInSuggested}"
+                                            onclick="editTermFromBtn(this)"
+                                            class="text-blue-600 hover:underline font-semibold cursor-pointer">
+                                        Edit
+                                    </button>
+                                    <span> | </span>
+                                    <form th:action="@{${urlSecretKey.url('/backend/marketings/search-terms/delete/' + item.id)}}"
+                                          method="post" class="inline"
+                                          onsubmit="return confirm('Xóa từ khóa tìm kiếm này?');">
+                                        <button type="submit" class="text-red-600 hover:underline font-semibold cursor-pointer">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${terms == null or terms.isEmpty()}">
+                                <td colspan="8" class="p-8 text-center text-slate-500">Chưa có dữ liệu từ khóa tìm kiếm nào.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Phân trang -->
+                <div th:if="${termPage != null and termPage.totalPages > 1}" class="p-3 border-t border-slate-200 flex items-center justify-end gap-1.5 text-xs">
+                    <th:block th:each="i : ${#numbers.sequence(0, termPage.totalPages - 1)}">
+                        <a th:href="@{''(page=${i}, filter=${currentFilter}, keyword=${keyword})}"
+                           th:text="${i + 1}"
+                           th:classappend="${i == termPage.number} ? 'bg-[#eb5202] text-white border-[#eb5202]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'"
+                           class="px-3 py-1 border font-bold">
+                            1
+                        </a>
+                    </th:block>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- POPUP MODAL: THÊM / SỬA SEARCH TERM (CHUẨN GÓC VUÔNG MAGENTO 2) -->
+    <div id="searchTermModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white border border-slate-300 w-full max-w-md shadow-xl">
+            <div class="bg-[#413c38] text-white px-5 py-3 flex items-center justify-between">
+                <h3 id="modalHeading" class="text-xs font-bold uppercase tracking-wider">Search Term Information</h3>
+                <button type="button" onclick="closeTermModal()" class="text-slate-300 hover:text-white text-lg leading-none cursor-pointer">✕</button>
+            </div>
+
+            <form th:action="@{${urlSecretKey.url('/backend/marketings/search-terms/save')}}" method="post" class="p-5 space-y-4 text-xs">
+                <input type="hidden" id="termIdInput" name="id">
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Search Query (Từ khóa) <span class="text-red-600">*</span></label>
+                    <input type="text" id="termKeywordInput" name="keyword" required
+                           class="w-full border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#eb5202]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Number of Uses (Hits)</label>
+                        <input type="number" id="termCountInput" name="searchCount" min="1" value="1"
+                               class="w-full border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:border-[#eb5202]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Number of Results</label>
+                        <input type="number" id="termResultsInput" name="lastResultCount" min="0" value="0"
+                               class="w-full border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:border-[#eb5202]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Redirect URL (Chuyển hướng khi khách tìm từ này)</label>
+                    <input type="text" id="termRedirectInput" name="redirectUrl"
+                           placeholder="VD: /brand/faital-pro hoặc /san-pham/..."
+                           class="w-full border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:border-[#eb5202]">
+                </div>
+
+                <label class="inline-flex items-center gap-2 cursor-pointer pt-1">
+                    <input type="checkbox" id="termSuggestedInput" name="displayInSuggested" value="true" checked class="accent-[#eb5202]">
+                    <span class="font-bold text-slate-700">Display in Suggested Terms (Hiển thị gợi ý)</span>
+                </label>
+
+                <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeTermModal()"
+                            class="px-4 py-2 bg-[#e3e3e3] hover:bg-[#d5d5d5] text-slate-700 font-semibold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2 bg-[#eb5202] hover:bg-[#ba4102] text-white font-semibold cursor-pointer">
+                        Save Search Term
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openTermModal() {
+            document.getElementById('modalHeading').textContent = 'New Search Term';
+            document.getElementById('termIdInput').value = '';
+            document.getElementById('termKeywordInput').value = '';
+            document.getElementById('termCountInput').value = 1;
+            document.getElementById('termResultsInput').value = 0;
+            document.getElementById('termRedirectInput').value = '';
+            document.getElementById('termSuggestedInput').checked = true;
+
+            const modal = document.getElementById('searchTermModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function editTermFromBtn(btn) {
+            document.getElementById('modalHeading').textContent = 'Edit Search Term: ' + btn.dataset.keyword;
+            document.getElementById('termIdInput').value = btn.dataset.id;
+            document.getElementById('termKeywordInput').value = btn.dataset.keyword;
+            document.getElementById('termCountInput').value = btn.dataset.count;
+            document.getElementById('termResultsInput').value = btn.dataset.results;
+            document.getElementById('termRedirectInput').value = btn.dataset.redirect;
+            document.getElementById('termSuggestedInput').checked = (btn.dataset.suggested === 'true');
+
+            const modal = document.getElementById('searchTermModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTermModal() {
+            const modal = document.getElementById('searchTermModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

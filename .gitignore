@@ -3,7 +3,8 @@ config.txt
 docker_command.txt
 target/
 logs/
-public/
+public/media/
+public/uploads/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

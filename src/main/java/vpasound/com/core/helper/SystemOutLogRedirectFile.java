@@ -11,7 +11,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
-@Component
+//@Component
 public class SystemOutLogRedirectFile {
 
     private static final Logger printLogger = LoggerFactory.getLogger("PRINT_LN_FILE");

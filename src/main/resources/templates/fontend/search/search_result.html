@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://ultraq.net.nz"
+      layout:decorate="~{fontend/layout}">
+<head>
+    <title th:text="${!#strings.isEmpty(keyword) ? 'Kết quả tìm kiếm: ' + keyword + ' - VPA Sound' : 'Tìm kiếm thiết bị âm thanh - VPA Sound'}">Tìm Kiếm - VPA Sound</title>
+</head>
+<body>
+<div layout:fragment="content" class="bg-[#f8f9fa] min-h-screen pb-16 text-slate-800">
+
+    <div class="max-w-7xl mx-auto px-4 pt-6">
+
+        <!-- 2. HEADER KẾT QUẢ TÌM KIẾM -->
+        <section class="bg-white border border-slate-200 border-l-4 border-l-brand-red p-6 mb-6 shadow-2xs">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-slate-900 text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 mb-2">
+                        Kết Quả Tìm Kiếm
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                        <th:block th:if="${!#strings.isEmpty(keyword)}">
+                            Từ khóa: <span class="text-brand-red">“[[${keyword}]]”</span>
+                        </th:block>
+                        <th:block th:if="${#strings.isEmpty(keyword)}">
+                            Tất cả thiết bị âm thanh & ánh sáng
+                        </th:block>
+                    </h1>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Tìm thấy <strong class="text-slate-900 font-mono" th:text="${productPage.totalElements}">0</strong> thiết bị phù hợp
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THANH LỌC MỨC GIÁ & SẮP XẾP (GIỮ NGUYÊN URL THÂN THIỆN /tim-kiem/{keywordSlug}) -->
+        <div th:if="${productPage.totalElements > 0 or minPrice != null or maxPrice != null}"
+             class="bg-white border border-slate-200 px-4 py-3 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs shadow-2xs">
+            
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-500 uppercase tracking-wider mr-1">Mức giá:</span>
+
+                <a th:href="${!#strings.isEmpty(keywordSlug)} ? @{|/tim-kiem/${keywordSlug}|(sort=${currentSort})} : @{/tim-kiem(sort=${currentSort})}"
+                   th:classappend="${minPrice == null and maxPrice == null} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    Tất cả
+                </a>
+
+                <a th:href="${!#strings.isEmpty(keywordSlug)} ? @{|/tim-kiem/${keywordSlug}|(maxPrice=5000000, sort=${currentSort})} : @{/tim-kiem(maxPrice=5000000, sort=${currentSort})}"
+                   th:classappend="${maxPrice == 5000000} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    Dưới 5 triệu
+                </a>
+
+                <a th:href="${!#strings.isEmpty(keywordSlug)} ? @{|/tim-kiem/${keywordSlug}|(minPrice=5000000, maxPrice=10000000, sort=${currentSort})} : @{/tim-kiem(minPrice=5000000, maxPrice=10000000, sort=${currentSort})}"
+                   th:classappend="${minPrice == 5000000 and maxPrice == 10000000} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    5 – 10 triệu
+                </a>
+
+                <a th:href="${!#strings.isEmpty(keywordSlug)} ? @{|/tim-kiem/${keywordSlug}|(minPrice=10000000, sort=${currentSort})} : @{/tim-kiem(minPrice=10000000, sort=${currentSort})}"
+                   th:classappend="${minPrice == 10000000 and maxPrice == null} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="px-3.5 py-1.5 border transition">
+                    Trên 10 triệu
+                </a>
+            </div>
+
+            <form th:action="${!#strings.isEmpty(keywordSlug)} ? @{|/tim-kiem/${keywordSlug}|} : @{/tim-kiem}" method="get" class="flex items-center justify-between lg:justify-end gap-2.5">
+                <input type="hidden" name="minPrice" th:if="${minPrice != null}" th:value="${minPrice}">
+                <input type="hidden" name="maxPrice" th:if="${maxPrice != null}" th:value="${maxPrice}">
+                <label class="font-bold text-slate-500 uppercase tracking-wider">Sắp xếp:</label>
+                <select name="sort" onchange="this.form.submit()"
+                        class="border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 focus:outline-none focus:border-brand-red cursor-pointer">
+                    <option value="newest" th:selected="${currentSort == 'newest'}">Mới nhất</option>
+                    <option value="bestseller" th:selected="${currentSort == 'bestseller'}">Bán chạy nhất</option>
+                    <option value="price_asc" th:selected="${currentSort == 'price_asc'}">Giá thấp đến cao</option>
+                    <option value="price_desc" th:selected="${currentSort == 'price_desc'}">Giá cao đến thấp</option>
+                </select>
+            </form>
+        </div>
+
+        <!-- 4. TRẠNG THÁI KHÔNG TÌM THẤY KẾT QUẢ + GỢI Ý TỪ KHÓA PHỔ BIẾN -->
+        <div th:if="${products == null or products.isEmpty()}"
+             class="bg-white border border-slate-200 p-12 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 text-2xl">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div>
+                <h2 class="text-lg font-extrabold text-slate-900 uppercase">
+                    Không tìm thấy thiết bị nào khớp với từ khóa “[[${keyword}]]”
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                    Vui lòng kiểm tra lại chính tả, thử tìm theo tên hãng (FaitalPRO, Fane, P.Audio...) hoặc liên hệ Hotline kỹ thuật <strong>0901 139 401</strong>.
+                </p>
+            </div>
+
+            <!-- Gợi ý từ khóa phổ biến dùng URL thân thiện -->
+            <div th:if="${suggestedTerms != null and !suggestedTerms.isEmpty()}" class="pt-4 border-t border-slate-100 max-w-2xl mx-auto">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    Từ khóa được tìm kiếm nhiều tại VPA Sound:
+                </span>
+                <div class="flex flex-wrap justify-center gap-2 text-xs">
+                    <a th:each="term : ${suggestedTerms}"
+                       th:href="@{|/tim-kiem/${#strings.replace(#strings.toLowerCase(term.keyword), ' ', '-')}|}"
+                       th:text="${term.keyword}"
+                       class="px-3 py-1.5 bg-slate-50 hover:bg-brand-red text-slate-700 hover:text-white border border-slate-200 hover:border-brand-red font-semibold transition">
+                        Củ loa sub 18
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. LƯỚI SẢN PHẨM KẾT QUẢ TÌM KIẾM -->
+        <div th:if="${products != null and !products.isEmpty()}"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+            <article th:each="prod : ${products}"
+                     class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all duration-200 flex flex-col group">
+                
+                <!-- Ảnh sản phẩm -->
+                <div class="relative h-60 bg-white p-5 flex items-center justify-center border-b border-slate-100">
+                    <span th:if="${prod.brand != null}"
+                          class="absolute top-3 left-3 bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-extrabold px-2 py-0.5 uppercase tracking-wider"
+                          th:text="${prod.brand.name}">
+                        BRAND
+                    </span>
+
+                    <span th:if="${prod.originalPrice != null and prod.price != null and prod.originalPrice > prod.price}"
+                          th:text="${'-' + T(java.lang.Math).round((prod.originalPrice - prod.price) * 100.0 / prod.originalPrice) + '%'}"
+                          class="absolute top-3 right-3 bg-brand-red text-white text-[11px] font-bold px-2 py-0.5">
+                        -15%
+                    </span>
+
+                    <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                       class="w-full h-full flex items-center justify-center">
+                        <img th:src="${prod.urlImage != null and !#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/product_image/product_default.png'}"
+                             th:alt="${prod.name}"
+                             onerror="this.onerror=null; this.src='/images/no-image.png';"
+                             class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                    </a>
+                </div>
+
+                <!-- Nội dung -->
+                <div class="p-4 flex-1 flex flex-col">
+                    <h2 class="text-[15px] font-bold text-slate-900 line-clamp-2 mb-2 group-hover:text-brand-red transition leading-snug">
+                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}" th:text="${prod.name}">
+                            Tên thiết bị
+                        </a>
+                    </h2>
+
+                    <p th:if="${!prod.highlightAttributes.isEmpty()}"
+                       class="text-xs text-slate-500 mb-3 line-clamp-1">
+                        <th:block th:each="attr, iter : ${prod.highlightAttributes}">
+                            <span th:text="${attr.attrValue}">1.200W</span><span th:if="${!iter.last}" class="mx-1.5 text-slate-300">•</span>
+                        </th:block>
+                    </p>
+
+                    <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span th:if="${prod.originalPrice != null and prod.price != null and prod.originalPrice > prod.price}"
+                                  th:text="${#numbers.formatInteger(prod.originalPrice, 1, 'POINT') + ' đ'}"
+                                  class="block text-[11px] text-slate-400 line-through">
+                            </span>
+                            <span th:if="${prod.price != null and prod.price > 0}"
+                                  th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                  class="text-base font-extrabold text-brand-red">
+                            </span>
+                            <span th:if="${prod.price == null or prod.price == 0}"
+                                  class="text-sm font-extrabold text-brand-red">
+                                Liên hệ
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <button type="button"
+                                    th:onclick="|addToCartQuick(${prod.id})|"
+                                    class="px-2.5 py-2 bg-slate-100 hover:bg-slate-800 text-slate-700 hover:text-white text-xs font-bold transition cursor-pointer">
+                                + Giỏ
+                            </button>
+                            <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                               class="px-3 py-2 bg-slate-900 group-hover:bg-brand-red text-white text-xs font-bold transition">
+                                Chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- 6. PHÂN TRANG DÙNG URL THÂN THIỆN -->
+        <div th:if="${productPage.totalPages > 1}" class="mt-10 flex items-center justify-center gap-1.5 text-xs">
+            <th:block th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}">
+                <a th:href="${!#strings.isEmpty(keywordSlug)} ? @{|/tim-kiem/${keywordSlug}|(page=${i}, minPrice=${minPrice}, maxPrice=${maxPrice}, sort=${currentSort})} : @{/tim-kiem(page=${i}, minPrice=${minPrice}, maxPrice=${maxPrice}, sort=${currentSort})}"
+                   th:text="${i + 1}"
+                   th:classappend="${i == productPage.number} ? 'bg-brand-red text-white border-brand-red font-bold' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'"
+                   class="w-9 h-9 border flex items-center justify-center transition">
+                    1
+                </a>
+            </th:block>
+        </div>
+
+    </div>
+
+    <script>
+        function submitFriendlySearchBox(form) {
+            const raw = form.querySelector('input').value.trim();
+            if (!raw) return;
+            const slug = raw.toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/[^a-z0-9\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-');
+            window.location.href = '/tim-kiem/' + encodeURIComponent(slug || raw.replace(/\s+/g, '-'));
+        }
+
+        function addToCartQuick(productId) {
+            fetch('/api/cart/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `productId=${productId}&qty=1`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (typeof updateCartBadge === 'function' && data.totalQuantity !== undefined) {
+                    updateCartBadge(data.totalQuantity);
+                }
+                alert('Đã thêm thiết bị vào giỏ hàng!');
+            })
+            .catch(() => {
+                window.location.href = '/gio-hang';
+            });
+        }
+    </script>
+</div>
+</body>
+</html>

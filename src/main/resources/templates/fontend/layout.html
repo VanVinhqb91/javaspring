@@ -172,13 +172,13 @@
             </a>
 
             <!-- SEARCH AUTO BY ELASTIC ('header_block_search_elastic') -->
-            <div class="flex-1 max-w-[440px] flex items-center  py-1 pr-1.5 pl-[18px] border border-slate-200 transition duration-200 focus-within:bg-white focus-within:border-sky-600 focus-within:ring-[3px] focus-within:ring-sky-600/10">
-                <form onsubmit="event.preventDefault(); filterProducts();" class="relative flex w-full">
-                    <input id="elastic-search-input" type="text" oninput="filterProducts()" autocomplete="off"
-                        placeholder="Nhập từ khóa tìm kiếm ..."
-                        class="flex-1 border-none bg-transparent outline-none text-sm text-slate-900" />
+            <div class="flex-1 max-w-[440px] flex items-center py-1 pr-1.5 pl-[18px] border border-slate-200 transition duration-200 focus-within:bg-white focus-within:border-sky-600">
+                <form th:action="@{/tim-kiem}" method="get" class="relative flex w-full">
+                    <input id="elastic-search-input" type="text" th:value="${keyword}" autocomplete="off"
+                           placeholder="Nhập từ khóa tìm kiếm ..."
+                           class="flex-1 border-none bg-transparent outline-none text-sm text-slate-900" />
                     <button type="submit"
-                        class="bg-black text-white border-none py-2 px-[18px] font-semibold text-[13px] cursor-pointer transition">
+                            class="bg-black hover:bg-brand-red text-white border-none py-2 px-[18px] font-semibold text-[13px] cursor-pointer transition">
                         <span>Tìm kiếm</span>
                     </button>
                     <ul id="elastic-suggestion-box"
@@ -712,6 +712,18 @@
                 .then(res => res.json())
                 .then(data => updateCartUI(data));
         });
+        
+        // Save search log in to Database
+        function trackAndGoToProduct(productUrl, currentKeyword, totalResults) {
+            if (currentKeyword && currentKeyword.trim().length >= 2) {
+                const data = new URLSearchParams({
+                    keyword: currentKeyword.trim(),
+                    resultCount: totalResults || 0
+                });
+                navigator.sendBeacon('/api/search/log', data);
+            }
+            window.location.href = productUrl;
+        }
     </script>
 
     <!-- PHẦN KHUNG HỘP CHAT CHÍNH ('footer_block_chat_online') -->

@@ -58,4 +58,21 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
             @Param("maxPrice") Integer maxPrice,
             Pageable pageable
     );
+    
+    
+    // Search tu khoa tim kiem
+    @EntityGraph(attributePaths = {"brand", "attributeValues", "attributeValues.attribute"})
+    @Query("SELECT p FROM ProductEntity p LEFT JOIN p.brand b WHERE p.status = 1 " +
+           "AND (:keyword IS NULL OR :keyword = '' " +
+           "     OR LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+           "     OR LOWER(p.sku) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+           "     OR LOWER(b.name) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
+           "AND (:minPrice IS NULL OR p.price >= :minPrice) " +
+           "AND (:maxPrice IS NULL OR p.price <= :maxPrice)")
+    Page<ProductEntity> searchFrontendProducts(
+            @Param("keyword") String keyword,
+            @Param("minPrice") Integer minPrice,
+            @Param("maxPrice") Integer maxPrice,
+            Pageable pageable
+    );
 }
