@@ -90,11 +90,13 @@
                                     <div class="admin-field">
                                         <label class="required">Parent Category</label>
                                         <div class="admin-field-control">
-                                            <select th:field="*{parent}" class="form-control" multiple
+                                            <select name="parent" class="form-control" multiple
                                                 style="height: 100px;" required>
-                                                <option value="">Root Category</option>
-                                                <option th:each="cate:${flatCate}" th:value="${cate.id}"
-                                                    th:text="${cate.name}"></option>
+                                                <option value="" th:selected="${cateUpdateForm.parent == null}">Root Category</option>
+                                                <option th:each="cate:${flatCate}" 
+                                                    th:value="${cate.id}"
+                                                    th:text="${cate.name}"
+                                                    th:selected="${cateUpdateForm.parent != null and cateUpdateForm.parent.id == cate.id}"></option>
                                             </select>
                                         </div>
                                     </div>
@@ -109,6 +111,20 @@
                                         <div class="admin-field-control">
                                             <textarea rows="4" th:field="*{description}"
                                                 placeholder="Danh mục thời trang nữ cao cấp."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label>Home Page Position</label>
+                                        <div class="admin-field-control">
+                                            <select th:field="*{homePosition}" class="form-control" required>
+                                                <option value="0">Không Hiển Thị</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                                <option value="6">6</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>

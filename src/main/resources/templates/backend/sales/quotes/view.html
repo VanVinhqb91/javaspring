@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <!-- Action Bar chuẩn Magento 2 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <h1 class="text-2xl font-light text-slate-800">
+                        <b>Quote Request #[[${quote.id}]]</b>
+                    </h1>
+                    <span th:if="${quote.status == 'NEW'}" class="px-2.5 py-1 bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider">MỚI TIẾP NHẬN</span>
+                    <span th:if="${quote.status == 'CONTACTED'}" class="px-2.5 py-1 bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider">ĐÃ GỌI TƯ VẤN</span>
+                    <span th:if="${quote.status == 'QUOTED'}" class="px-2.5 py-1 bg-emerald-600 text-white text-xs font-extrabold uppercase tracking-wider">ĐÃ GỬI BÁO GIÁ</span>
+                    <span th:if="${quote.status == 'CLOSED'}" class="px-2.5 py-1 bg-slate-600 text-white text-xs font-extrabold uppercase tracking-wider">ĐÃ ĐÓNG</span>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs">
+                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes')}}"
+                       class="bg-[#e3e3e3] hover:bg-[#d5d5d5] text-slate-800 font-semibold px-4 py-2.5 border border-slate-300 transition">
+                        ← Back to Quotes
+                    </a>
+                    <form th:action="@{${urlSecretKey.url('/backend/sales/quotes/delete/' + quote.id)}}"
+                          method="post" class="inline"
+                          onsubmit="return confirm('Xóa vĩnh viễn yêu cầu báo giá này?');">
+                        <button type="submit"
+                                class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2.5 cursor-pointer transition">
+                            Delete Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Thông báo -->
+            <div th:if="${successMessage}" class="mb-5 p-3.5 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold">
+                <span>[[${successMessage}]]</span>
+            </div>
+
+            <!-- Lưới 2 cột chuẩn Magento 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start text-xs">
+
+                <!-- CỘT TRÁI (7 CỘT): THÔNG TIN KHÁCH HÀNG & CHI TIẾT YÊU CẦU -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Block 1: Thông tin liên hệ khách hàng -->
+                    <div class="bg-white border border-slate-300 shadow-sm">
+                        <div class="bg-[#413c38] text-white px-5 py-3 flex items-center justify-between">
+                            <h2 class="font-bold uppercase tracking-wider">Customer &amp; Contact Information</h2>
+                            <span class="font-mono text-[11px] text-slate-300"
+                                  th:text="${quote.createdAt != null ? #temporals.format(quote.createdAt, 'dd/MM/yyyy HH:mm:ss') : ''}">
+                            </span>
+                        </div>
+
+                        <div class="p-5 divide-y divide-slate-100">
+                            <div class="py-2.5 grid grid-cols-3">
+                                <span class="text-slate-500 text-sm">Họ và tên khách hàng:</span>
+                                <span class="col-span-2 text-slate-900 text-sm">[[${quote.fullName}]]</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-3 items-center">
+                                <span class="text-slate-500 text-sm">Số điện thoại / Zalo:</span>
+                                <div class="col-span-2 flex flex-wrap items-center gap-3">
+                                    <span class="font-mono font-black text-base">[[${quote.phone}]]</span>
+                                    <a th:href="${'tel:' + quote.phone}"
+                                       class="bg-slate-900 text-white px-3 py-1 text-[11px]">
+                                        📞 Gọi ngay
+                                    </a>
+                                    <a th:href="${'https://zalo.me' + #strings.replace(quote.phone, ' ', '')}" target="_blank"
+                                       class="bg-blue-600 text-white px-3 py-1 text-[11px]">
+                                        💬 Mở Zalo
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-3">
+                                <span class="text-slate-500 text-sm">Nhu cầu tư vấn:</span>
+                                <span class="col-span-2 text-sm">[[${quote.consultType}]]</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-3">
+                                <span class="text-slate-500 text-sm">Ghi chú của Khách:</span>
+                                <span th:if="${quote.note != null and !#strings.isEmpty(quote.note)}" class="col-span-2 text-sm">[[${quote.note}]]</span>
+                                <span th:if="${quote.note == null or #strings.isEmpty(quote.note)}" class="col-span-2 text-sm">Khách hàng không để lại ghi chú thêm.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI (5 CỘT): CẬP NHẬT TRẠNG THÁI & GHI CHÚ KỸ THUẬT -->
+                <div class="lg:col-span-5 bg-white border border-slate-300 shadow-sm">
+                    <div class="bg-[#413c38] text-white px-5 py-3">
+                        <h2 class="font-bold uppercase tracking-wider">Quote Processing &amp; Technical Notes</h2>
+                    </div>
+
+                    <form th:action="@{${urlSecretKey.url('/backend/sales/quotes/update')}}" method="post" class="p-5 space-y-4">
+                        <input type="hidden" name="id" th:value="${quote.id}">
+                        <input type="hidden" name="redirectTo" value="view">
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1.5">Trạng thái xử lý yêu cầu</label>
+                            <select name="status"
+                                    class="w-full border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#eb5202]">
+                                <option value="NEW" th:selected="${quote.status == 'NEW'}">Mới tiếp nhận (NEW)</option>
+                                <option value="CONTACTED" th:selected="${quote.status == 'CONTACTED'}">Đã gọi điện tư vấn (CONTACTED)</option>
+                                <option value="QUOTED" th:selected="${quote.status == 'QUOTED'}">Đã gửi bảng báo giá (QUOTED)</option>
+                                <option value="CLOSED" th:selected="${quote.status == 'CLOSED'}">Hoàn tất / Đã đóng (CLOSED)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1.5">Ghi chú cấu hình đề xuất &amp; Lịch sử chăm sóc</label>
+                            <textarea name="adminNote" rows="7"
+                                      th:text="${quote.adminNote}"
+                                      placeholder="Ghi chú lại cấu hình thiết bị đã tư vấn, mức chiết khấu đã báo cho khách..."
+                                      class="w-full border border-slate-300 p-3 text-xs leading-relaxed focus:outline-none focus:border-[#eb5202]"></textarea>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 flex justify-end">
+                            <button type="submit"
+                                    class="bg-[#eb5202] hover:bg-[#ba4102] text-white font-bold text-xs px-6 py-2.5 uppercase tracking-wider shadow-sm cursor-pointer transition">
+                                Save Processing Info
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

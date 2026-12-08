@@ -77,4 +77,20 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
             @Param("maxPrice") Integer maxPrice,
             Pageable pageable
     );
+    
+    // Count product show Category Home page
+    long countByStatus(Integer status);
+    
+    // List 7 product Home page
+    @EntityGraph(attributePaths = {"brand", "attributeValues", "attributeValues.attribute"})
+    List<ProductEntity> findTop7ByBrandIdAndStatusOrderByIdDesc(Integer brandId, Integer status);
+    
+ // List 8 product Home page
+    @EntityGraph(attributePaths = {"brand", "attributeValues", "attributeValues.attribute"})
+    List<ProductEntity> findTop8ByBrandIdAndStatusOrderByIdDesc(Integer brandId, Integer status);
+
+    // Lấy tối đa 9 sản phẩm thuộc danh mục cha HOẶC các danh mục con của nó
+    @EntityGraph(attributePaths = {"brand", "attributeValues", "attributeValues.attribute"})
+    @Query("SELECT p FROM ProductEntity p WHERE p.status = 1 AND p.categoryId IN :categoryIds ORDER BY p.id DESC")
+    List<ProductEntity> findTop9ByCategoryIds(@Param("categoryIds") List<Integer> categoryIds, Pageable pageable);
 }

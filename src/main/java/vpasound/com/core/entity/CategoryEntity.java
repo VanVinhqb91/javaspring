@@ -56,8 +56,14 @@ public class CategoryEntity {
 	@Column(name = "status")
 	private Integer status;
 	
+	@Column(name = "url_image")
+	private String urlImage;
+	
 	@Column(name = "meta_keywords")
 	private String metaKeywords;
+	
+	@Column(name = "home_position", nullable = false)
+	private Integer homePosition = 0;
 	
 	@Transient
 	@com.fasterxml.jackson.annotation.JsonIgnore

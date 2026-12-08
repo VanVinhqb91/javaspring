@@ -70,7 +70,7 @@
                                          onerror="this.onerror=null; this.src='/images/no-image.png';"
                                          class="w-14 h-10 object-cover border border-slate-200 rounded" alt="Thumb">
                                 </td>
-                                <td class="p-3 font-semibold text-slate-800 max-w-[320px]">
+                                <td class="p-3 text-slate-800 max-w-[320px]">
                                     <a th:href="@{${urlSecretKey.url('/backend/contents/news/update/' + item.id)}}"
                                        class="hover:text-[#eb5202]">
                                         [[${item.title}]]
@@ -80,12 +80,8 @@
                                         Nổi bật
                                     </span>
                                 </td>
-                                <td class="p-3 font-mono text-slate-600">
-                                    <span th:switch="${item.category}">
-                                        <span th:case="'DU_AN'" class="text-blue-700 font-bold">Dự án lắp đặt</span>
-                                        <span th:case="'KY_THUAT'" class="text-purple-700 font-bold">Kỹ thuật Audio</span>
-                                        <span th:case="*">Tin tức</span>
-                                    </span>
+                                <td class="p-3">
+                                    <span th:text="${item.category}" class="font-mono">Dự án lắp đặt</span>
                                 </td>
                                 <td class="p-3 text-center font-mono">[[${item.views ?: 0}]]</td>
                                 <td class="p-3">

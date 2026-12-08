@@ -1,0 +1,129 @@
+<!-- Khu vực Video & Danh sách phát (Playlists) - Chuyển video bằng HTML thuần (target="youtube-player") -->
+    <section class="max-w-7xl mx-auto px-4 py-10">
+      <div class="bg-white border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Cột trái: Trình phát Video chính (đã gắn name="youtube-player") -->
+        <div class="lg:col-span-8 bg-black relative aspect-video">
+          <iframe 
+            name="youtube-player"
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/3vi-xyMX--Y" 
+            title="Trình phát Video Âm Thanh"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Cột phải: Danh sách phát Playlists (mỗi thẻ <a> đều trỏ target="youtube-player") -->
+        <div class="lg:col-span-4 flex flex-col bg-white border-t lg:border-t-0 lg:border-l border-slate-200 max-h-[450px]">
+          
+          <!-- Tiêu đề Playlists -->
+          <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
+            <h3 class="font-semibold text-slate-800 text-base">Playlists</h3>
+            <span class="text-xs font-medium text-slate-500">22 Videos</span>
+          </div>
+
+          <!-- Danh sách video có thanh cuộn dọc -->
+          <div class="overflow-y-auto divide-y divide-slate-100 flex-1">
+            
+            <!-- Video 1 -->
+            <a href="https://www.youtube.com/embed/3vi-xyMX--Y?autoplay=1" target="youtube-player" class="flex items-start gap-3 p-3 bg-slate-100 hover:bg-slate-200 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
+                <img src="https://ytimg.com" alt="Khám Phá Phòng Karaoke Gia Đình 200 TRIỆU" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug">
+                  Khám Phá Phòng Karaoke Gia Đình 200 TRIỆU: Trải Nghiệm Âm Thanh Đỉnh Cao
+                </p>
+              </div>
+            </a>
+
+            <!-- Video 2 -->
+            <a href="https://www.youtube.com/embed/NAHhTanEKs0?autoplay=1" target="youtube-player" class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-emerald-900">
+                <img src="https://ytimg.com" alt="Bàn giao dàn âm thanh hội trường" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
+                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
+                  Bàn Giao Dàn Âm Thanh Hội Trường &amp; Sân Khấu Chuyên Nghiệp
+                </p>
+                <span class="text-[11px] text-slate-400 text-right mt-1">15:24</span>
+              </div>
+            </a>
+
+            <!-- Video 3 -->
+            <a href="https://youtube.com" target="youtube-player" class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-emerald-900">
+                <img src="https://ytimg.com" alt="Test chất âm loa Line Array" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
+                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
+                  Test Thực Tế Chất Âm Hệ Thống Loa Line Array Ngoài Trời
+                </p>
+                <span class="text-[11px] text-slate-400 text-right mt-1">08:45</span>
+              </div>
+            </a>
+
+            <!-- Video 4 -->
+            <a href="https://youtube.com" target="youtube-player" class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
+                <img src="https://ytimg.com" alt="Cấu hình karaoke gia đình cao cấp" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
+                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
+                  Lắp Đặt Bộ Dàn Karaoke Gia Đình Cao Cấp Tại Biệt Thự Quận 7
+                </p>
+                <span class="text-[11px] text-slate-400 text-right mt-1">12:30</span>
+              </div>
+            </a>
+
+            <!-- Video 5 -->
+            <a href="https://youtube.com" target="youtube-player" class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
+                <img src="https://ytimg.com" alt="Review chi tiết vang số DSP" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
+                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
+                  Review Chi Tiết Vang Số DSP Chống Hú &amp; Cục Đẩy 4 Kênh
+                </p>
+                <span class="text-[11px] text-slate-400 text-right mt-1">11:09</span>
+              </div>
+            </a>
+
+            <!-- Video 6 -->
+            <a href="https://youtube.com" target="youtube-player" class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
+                <img src="https://ytimg.com" alt="Thi công âm thanh phòng trà" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
+                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
+                  Thi Công Hệ Thống Âm Thanh &amp; Ánh Sáng Phòng Trà Acoustic
+                </p>
+                <span class="text-[11px] text-slate-400 text-right mt-1">20:08</span>
+              </div>
+            </a>
+
+            <!-- Video 7 -->
+            <a href="https://youtube.com" target="youtube-player" class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
+              <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
+                <img src="https://ytimg.com" alt="Hướng dẫn căn chỉnh âm thanh" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
+                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
+                  Hướng Dẫn Căn Chỉnh Dàn Karaoke Chuẩn Kỹ Thuật Tại Nhà
+                </p>
+                <span class="text-[11px] text-slate-400 text-right mt-1">11:00</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>

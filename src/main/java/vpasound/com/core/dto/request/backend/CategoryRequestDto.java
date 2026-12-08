@@ -15,10 +15,10 @@ public class CategoryRequestDto {
 	private String name;
 	
 	private Integer parent;
-	
 	private String description;
 	private String slug;
 	private String metaTitle;
 	private Integer status;
 	private String metaKeywords;
+	private String homePosition;
 }

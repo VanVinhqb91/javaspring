@@ -28,4 +28,7 @@ public interface NewsRepository extends JpaRepository<NewsEntity, Long> {
 
     // Frontend: Lấy tin mới nhất / nổi bật
     List<NewsEntity> findTop6ByStatusOrderByCreatedAtDesc(Integer status);
+    
+    List<NewsEntity> findTop4ByStatusOrderByIsFeaturedDescCreatedAtDesc(Integer status);
+
 }

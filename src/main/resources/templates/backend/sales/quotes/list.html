@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-24 flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <h1 class="text-2xl font-light text-slate-800">
+                    <b>Sales / Quote Requests - ([[${quotePage.totalElements}]] yêu cầu • <span class="text-red-600">[[${newCount}]] mới</span>)</b>
+                </h1>
+            </div>
+
+            <div th:if="${successMessage}" class="mb-4 p-3.5 bg-[#eff5ea] border border-[#d1e0c4] text-[#3d6611] text-xs font-semibold">
+                <span>[[${successMessage}]]</span>
+            </div>
+
+            <div class="bg-white border border-slate-300 shadow-sm">
+                <!-- Tab lọc trạng thái -->
+                <div class="p-3 border-b border-slate-200 flex flex-wrap gap-1.5 text-xs">
+                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes')}(status='ALL')}"
+                       th:classappend="${currentStatus == 'ALL'} ? 'bg-[#413c38] text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                       class="px-3 py-1.5 transition">Tất cả</a>
+                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes')}(status='NEW')}"
+                       th:classappend="${currentStatus == 'NEW'} ? 'bg-red-600 text-white font-bold' : 'bg-red-50 text-red-700 hover:bg-red-100'"
+                       class="px-3 py-1.5 transition">Mới tiếp nhận ([[${newCount}]])</a>
+                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes')}(status='CONTACTED')}"
+                       th:classappend="${currentStatus == 'CONTACTED'} ? 'bg-[#413c38] text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                       class="px-3 py-1.5 transition">Đã gọi tư vấn</a>
+                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes')}(status='QUOTED')}"
+                       th:classappend="${currentStatus == 'QUOTED'} ? 'bg-[#413c38] text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                       class="px-3 py-1.5 transition">Đã gửi báo giá</a>
+                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes')}(status='CLOSED')}"
+                       th:classappend="${currentStatus == 'CLOSED'} ? 'bg-[#413c38] text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                       class="px-3 py-1.5 transition">Đã đóng</a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs m2-grid-table">
+                        <thead class="h-[48px]">
+                            <tr class="border-b border-slate-300 font-semibold tracking-wider">
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">ID</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Khách hàng</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">SĐT / Zalo</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Nhu cầu tư vấn</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Ghi chú khách</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white text-center">Trạng thái</th>
+                                <th class="p-3 border-r border-slate-200 bg-[#413c38] text-white">Ngày gửi</th>
+                                <th class="p-3 text-center bg-[#413c38] text-white">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr th:each="q : ${quotes}" class="hover:bg-amber-50/40 transition">
+                                <td class="p-3 font-mono font-bold text-slate-700">
+                                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes/view/' + q.id)}}" class="hover:text-[#eb5202] hover:underline">
+                                        #[[${q.id}]]
+                                    </a>
+                                </td>
+                                <td class="p-3 text-slate-600 max-w-xs truncate">
+                                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes/view/' + q.id)}}" class="hover:text-[#eb5202] hover:underline">
+                                        [[${q.fullName}]]
+                                    </a>
+                                </td>
+                                <td class="p-3 text-slate-600 max-w-xs truncate">
+                                    <a th:href="${'tel:' + q.phone}">[[${q.phone}]]</a>
+                                </td>
+                                <td class="p-3 text-slate-600 max-w-xs truncate">[[${q.consultType}]]</td>
+                                <td class="p-3 text-slate-600 max-w-xs truncate">[[${q.note}]]</td>
+                                <td class="p-3 text-center">
+                                    <span th:if="${q.status == 'NEW'}" class="px-2 py-0.5 bg-red-100 text-red-700 font-bold">MỚI</span>
+                                    <span th:if="${q.status == 'CONTACTED'}" class="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold">ĐÃ GỌI</span>
+                                    <span th:if="${q.status == 'QUOTED'}" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold">ĐÃ BÁO GIÁ</span>
+                                    <span th:if="${q.status == 'CLOSED'}" class="px-2 py-0.5 bg-slate-100 text-slate-600 font-bold">ĐÓNG</span>
+                                </td>
+                                <td class="p-3 font-mono text-slate-500 whitespace-nowrap"
+                                    th:text="${q.createdAt != null ? #temporals.format(q.createdAt, 'dd/MM/yyyy HH:mm') : ''}">
+                                </td>
+                                <td class="p-3 text-center whitespace-nowrap">
+                                    <a th:href="@{${urlSecretKey.url('/backend/sales/quotes/view/' + q.id)}}"
+                                       class="text-blue-600 hover:underline font-bold">
+                                        View
+                                    </a>
+                                    <span> | </span>
+                                    <form th:action="@{${urlSecretKey.url('/backend/sales/quotes/delete/' + q.id)}}"
+                                          method="post" class="inline"
+                                          onsubmit="return confirm('Xóa yêu cầu báo giá này?');">
+                                        <button type="submit" class="text-red-600 hover:underline font-semibold cursor-pointer">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${quotes == null or quotes.isEmpty()}">
+                                <td colspan="8" class="p-8 text-center text-slate-500">Chưa có yêu cầu báo giá nào.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Phân trang -->
+                <div th:if="${quotePage.totalPages > 1}" class="p-3 border-t border-slate-200 flex items-center justify-end gap-1.5 text-xs">
+                    <th:block th:each="i : ${#numbers.sequence(0, quotePage.totalPages - 1)}">
+                        <a th:href="@{''(page=${i}, status=${currentStatus})}"
+                           th:text="${i + 1}"
+                           th:classappend="${i == quotePage.number} ? 'bg-[#eb5202] text-white border-[#eb5202]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'"
+                           class="px-3 py-1 border font-bold">
+                            1
+                        </a>
+                    </th:block>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

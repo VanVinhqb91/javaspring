@@ -357,8 +357,9 @@
             </div>
         </section>
 
-        <!-- DANH MỤC SẢN PHẨM CATEGORY -->
-        <section id="danh-muc" class="bg-white py-12 border-b border-slate-200">
+        <!-- DANH MỤC SẢN PHẨM CATEGORY (BENTO GRID ĐỘNG THEO HOME_POSITION 1 -> 6) -->
+        <section id="danh-muc" class="bg-white py-6"
+                 th:if="${homeCats != null and !homeCats.isEmpty()}">
             <div class="max-w-7xl mx-auto px-4">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
@@ -372,16 +373,177 @@
                         </div>
                     </div>
 
-                    <a href="#san-pham-moi"
-                        class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-900 hover:text-red-600 border border-slate-300 hover:border-red-600 px-4 py-2 transition self-start sm:self-auto">
-                        <span>Tất cả Danh Muc (200+)</span>
+                    <a th:href="@{/danh-muc}"
+                       class="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-slate-900 hover:text-red-600 border border-slate-300 hover:border-red-600 px-4 py-2 transition self-start sm:self-auto">
+                        <span>Tất cả Danh Mục ([[${totalCategoryCount ?: '200+'}]])</span>
                         <span>→</span>
                     </a>
                 </div>
 
-                <th:block th:utext="${cmsBlock.getBlock('homepage_cms_block_category')}"></th:block>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+
+                    <!-- 01. Ô LỚN CHỦ LỰC (4 cột, 2 hàng) -->
+                    <a th:if="${homeCats[1] != null}"
+                       th:href="@{|/danh-muc/${homeCats[1].slug}-sid${homeCats[1].id}.html|}"
+                       class="sm:col-span-2 lg:col-span-4 lg:row-span-2 bg-slate-950 text-white p-6 flex flex-col justify-between relative overflow-hidden group border border-slate-800 hover:border-red-600 transition shadow-md">
+                        <span class="pointer-events-none absolute -right-4 -bottom-6 text-9xl font-black text-white/5 group-hover:text-red-600/15 transition">
+                            01
+                        </span>
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="bg-red-600 text-white text-[10px] font-extrabold tracking-widest px-2.5 py-1">
+                                    Danh mục chủ lực
+                                </span>
+                                <span class="text-xs font-bold text-amber-400">Chính hãng</span>
+                            </div>
+                            <h3 class="text-2xl font-black tracking-tight text-white group-hover:text-amber-400 transition"
+                                th:text="${homeCats[1].name}">
+                                Loa Thùng &amp; Line Array
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed line-clamp-3"
+                               th:text="${!#strings.isEmpty(homeCats[1].description) ? homeCats[1].description : 'Hệ thống loa biểu diễn sân khấu, hội trường, loa Full đơn/đôi và Sub hơi công suất lớn.'}">
+                            </p>
+                        </div>
+                        <div class="relative z-10 my-4 h-44 flex items-center justify-center p-2">
+                            <img th:src="${!#strings.isEmpty(homeCats[1].urlImage) ? homeCats[1].urlImage : '/images/no-image.png'}"
+                                 th:alt="${homeCats[1].name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="relative z-10 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-extrabold tracking-wider">
+                            <span>Xem danh sách thiết bị</span>
+                            <span class="text-amber-400 group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </a>
+
+                    <!-- 02. Ô NGANG HÀNG 1 (4 cột) -->
+                    <a th:if="${homeCats[2] != null}"
+                       th:href="@{|/danh-muc/${homeCats[2].slug}-sid${homeCats[2].id}.html|}"
+                       class="lg:col-span-4 bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 p-5 flex items-center justify-between gap-4 relative overflow-hidden group hover:shadow-md transition">
+                        <span class="absolute top-0 left-0 w-0 group-hover:w-full h-1 bg-red-600 transition-all duration-300"></span>
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-extrabold tracking-wider text-red-600 block">02 • Nổi bật</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 group-hover:text-red-600 transition"
+                                th:text="${homeCats[2].name}">
+                                Củ Loa Bass &amp; Treble
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2"
+                               th:text="${!#strings.isEmpty(homeCats[2].description) ? homeCats[2].description : 'Fane Audio, Celestion, FaitalPRO, P.Audio chính hãng.'}">
+                            </p>
+                        </div>
+                        <div class="w-24 h-24 shrink-0 flex items-center justify-center p-1">
+                            <img th:src="${!#strings.isEmpty(homeCats[2].urlImage) ? homeCats[2].urlImage : '/images/no-image.png'}"
+                                 th:alt="${homeCats[2].name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-300">
+                        </div>
+                    </a>
+
+                    <!-- 03. Ô NGANG HÀNG 1 (4 cột) -->
+                    <a th:if="${homeCats[3] != null}"
+                       th:href="@{|/danh-muc/${homeCats[3].slug}-sid${homeCats[3].id}.html|}"
+                       class="lg:col-span-4 bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 p-5 flex items-center justify-between gap-4 relative overflow-hidden group hover:shadow-md transition">
+                        <span class="absolute top-0 left-0 w-0 group-hover:w-full h-1 bg-red-600 transition-all duration-300"></span>
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-extrabold tracking-wider text-red-600 block">03 • Nổi bật</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 group-hover:text-red-600 transition"
+                                th:text="${homeCats[3].name}">
+                                Cục Đẩy Công Suất
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2"
+                               th:text="${!#strings.isEmpty(homeCats[3].description) ? homeCats[3].description : 'Main 2 kênh, 4 kênh Class TD, Class D đánh Sub & Full.'}">
+                            </p>
+                        </div>
+                        <div class="w-24 h-24 shrink-0 flex items-center justify-center p-1">
+                            <img th:src="${!#strings.isEmpty(homeCats[3].urlImage) ? homeCats[3].urlImage : '/images/no-image.png'}"
+                                 th:alt="${homeCats[3].name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-300">
+                        </div>
+                    </a>
+
+                    <!-- 04. Ô HÀNG 2 (3 cột) -->
+                    <a th:if="${homeCats[4] != null}"
+                       th:href="@{|/danh-muc/${homeCats[4].slug}-sid${homeCats[4].id}.html|}"
+                       class="lg:col-span-3 bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition">
+                        <span class="absolute top-0 left-0 w-0 group-hover:w-full h-1 bg-red-600 transition-all duration-300"></span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold tracking-wider text-slate-400">04 • Nổi bật</span>
+                            <span class="text-xs font-bold text-slate-400 group-hover:text-red-600">→</span>
+                        </div>
+                        <div class="h-24 my-2 flex items-center justify-center p-1">
+                            <img th:src="${!#strings.isEmpty(homeCats[4].urlImage) ? homeCats[4].urlImage : '/images/no-image.png'}"
+                                 th:alt="${homeCats[4].name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-300">
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-red-600 transition"
+                                th:text="${homeCats[4].name}">
+                                Vang Số &amp; Mixer
+                            </h3>
+                            <span class="text-[11px] text-slate-500 block line-clamp-1"
+                                  th:text="${!#strings.isEmpty(homeCats[4].description) ? homeCats[4].description : 'Xử lý tín hiệu chuyên sâu'}">
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 05. Ô HÀNG 2 (3 cột) -->
+                    <a th:if="${homeCats[5] != null}"
+                       th:href="@{|/danh-muc/${homeCats[5].slug}-sid${homeCats[5].id}.html|}"
+                       class="lg:col-span-3 bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition">
+                        <span class="absolute top-0 left-0 w-0 group-hover:w-full h-1 bg-red-600 transition-all duration-300"></span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold tracking-wider text-slate-400">05 • Nổi bật</span>
+                            <span class="text-xs font-bold text-slate-400 group-hover:text-red-600">→</span>
+                        </div>
+                        <div class="h-24 my-2 flex items-center justify-center p-1">
+                            <img th:src="${!#strings.isEmpty(homeCats[5].urlImage) ? homeCats[5].urlImage : '/images/no-image.png'}"
+                                 th:alt="${homeCats[5].name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-300">
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-red-600 transition"
+                                th:text="${homeCats[5].name}">
+                                Micro Không Dây
+                            </h3>
+                            <span class="text-[11px] text-slate-500 block line-clamp-1"
+                                  th:text="${!#strings.isEmpty(homeCats[5].description) ? homeCats[5].description : 'Sóng UHF sân khấu & VIP'}">
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 06. Ô HÀNG 2 (2 cột) -->
+                    <a th:if="${homeCats[6] != null}"
+                       th:href="@{|/danh-muc/${homeCats[6].slug}-sid${homeCats[6].id}.html|}"
+                       class="lg:col-span-2 bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition">
+                        <span class="absolute top-0 left-0 w-0 group-hover:w-full h-1 bg-red-600 transition-all duration-300"></span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold tracking-wider text-slate-400">06 • Nổi bật</span>
+                            <span class="text-xs font-bold text-slate-400 group-hover:text-red-600">→</span>
+                        </div>
+                        <div class="h-24 my-2 flex items-center justify-center p-1">
+                            <img th:src="${!#strings.isEmpty(homeCats[6].urlImage) ? homeCats[6].urlImage : '/images/no-image.png'}"
+                                 th:alt="${homeCats[6].name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-300">
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-red-600 transition"
+                                th:text="${homeCats[6].name}">
+                                Ánh Sáng
+                            </h3>
+                            <span class="text-[11px] text-slate-500 block line-clamp-1"
+                                  th:text="${!#strings.isEmpty(homeCats[6].description) ? homeCats[6].description : 'Beam, Par LED'}">
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
             </div>
         </section>
+
 
         <!-- BEST SALE PRODUCTS -->
         <section id="san-pham" class="py-14 max-w-7xl mx-auto px-4">
@@ -477,86 +639,17 @@
             </script>
         </section>
 
-        <section id="giai-phap" class="bg-slate-900 text-white py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Dịch Vụ Chuyên Sâu</span>
-                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Giải Pháp Lắp Đặt Trọn Gói</h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-2">Khảo sát thực tế, lên bản vẽ mô phỏng phủ âm 3D
-                        và thi công hoàn thiện đạt chuẩn kỹ thuật, đội ngũ lắp đặt tận nơi chuyên nghiệp.</p>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    <!-- Solution 1 -->
-                    <div
-                        class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-rose-500/60 transition flex flex-col justify-between">
-                        <div>
-                            <div
-                                class="w-12 h-12 rounded-xl bg-rose-600/20 text-rose-400 flex items-center justify-center font-black text-xl mb-5">
-                                01
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Âm Thanh Sân Khấu &amp; Sự Kiện</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                                Tư vấn, thiết kế hệ thống Line Array công suất lớn, loa Sub đôi 18 inch, bàn mixer số và
-                                hệ thống ánh sáng sân khấu ngoài trời.
-                            </p>
-                        </div>
-                        <a href="#bao-gia" onclick="selectConsultTopic('Âm thanh Sân khấu / Hội trường')"
-                            class="inline-flex items-center gap-2 text-rose-400 hover:text-rose-300 font-bold text-sm">
-                            Nhận cấu hình mẫu <span>→</span>
-                        </a>
-                    </div>
-
-                    <!-- Solution 2 -->
-                    <div
-                        class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-amber-500/60 transition flex flex-col justify-between">
-                        <div>
-                            <div
-                                class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xl mb-5">
-                                02
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Âm Thanh Hội Trường &amp; Nhà Hát</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                                Giải pháp phủ âm đồng đều, chống hú rít tuyệt đối cho hội trường cơ quan, trung tâm hội
-                                nghị, trường học và nhà văn hóa.
-                            </p>
-                        </div>
-                        <a href="#bao-gia" onclick="selectConsultTopic('Âm thanh Sân khấu / Hội trường')"
-                            class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-bold text-sm">
-                            Khảo sát miễn phí <span>→</span>
-                        </a>
-                    </div>
-
-                    <!-- Solution 3 -->
-                    <div
-                        class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-emerald-500/60 transition flex flex-col justify-between">
-                        <div>
-                            <div
-                                class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-xl mb-5">
-                                03
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Karaoke Kinh Doanh &amp; Gia Đình</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                                Phối ghép chuẩn kỹ thuật giữa loa full-range, cục đẩy 4 kênh, vang số DSP và micro không
-                                dây cao cấp cho chất âm bay bổng.
-                            </p>
-                        </div>
-                        <a href="#bao-gia" onclick="selectConsultTopic('Dàn Karaoke Gia đình / Kinh doanh')"
-                            class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-bold text-sm">
-                            Xem combo ưu đãi <span>→</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+       
         <!-- KHU VỰC THƯƠNG HIỆU P.AUDIO (Bố cục mới: 1 Ô Flagship Tiêu Điểm bên trái + 6 Ô Sản Phẩm 3x2 bên phải, nền trắng) -->
-        <section id="p-audio" class="bg-white py-12 border-t border-slate-200">
+        <section id="p-audio" class="bg-white py-6"
+                 th:if="${paudioBrand != null and paudioProducts != null and !paudioProducts.isEmpty()}">
             <div class="max-w-7xl mx-auto px-4">
 
+                <!-- Header khối thương hiệu -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"
+                            th:text="${'Thương hiệu ' + paudioBrand.name}">
                             Thương hiệu P.AUDIO
                         </h2>
                         <div class="flex items-center gap-1.5 mt-2.5">
@@ -566,267 +659,128 @@
                         </div>
                     </div>
 
-                    <a href="#san-pham-moi"
-                        class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-900 hover:text-red-600 border border-slate-300 hover:border-red-600 px-4 py-2 transition self-start sm:self-auto">
-                        <span>Tất cả thiết bị (200+)</span>
+                    <a th:href="@{|/thuong-hieu/${paudioBrand.slug}|}"
+                       class="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-slate-900 hover:text-red-600 border border-slate-300 hover:border-red-600 px-4 py-2 transition self-start sm:self-auto">
+                        <span>Tất cả thiết bị [[${paudioBrand.name}]]</span>
                         <span>→</span>
                     </a>
                 </div>
 
-
-
                 <!-- Lưới chính 12 cột: 1 Ô Tiêu điểm lớn bên trái (4 cột) + 6 Ô sản phẩm 3x2 bên phải (8 cột) -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-                    <!-- ================= CỘT TRÁI (4 CỘT): SẢN PHẨM TIÊU ĐIỂM CHỦ LỰC ================= -->
-                    <article
-                        class="lg:col-span-4 bg-slate-950 text-white p-6 flex flex-col justify-between relative overflow-hidden border border-slate-800 shadow-lg group">
+                    <!-- ================= CỘT TRÁI (4 CỘT): SẢN PHẨM TIÊU ĐIỂM CHỦ LỰC (INDEX 0) ================= -->
+                    <article th:with="flagship=${paudioProducts[0]}"
+                             class="lg:col-span-4 bg-slate-950 text-white p-6 flex flex-col justify-between relative overflow-hidden border border-slate-800 shadow-lg group">
 
-                        <!-- Điểm sáng trang trí -->
-                        <div
-                            class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-red-600/20 blur-2xl">
-                        </div>
+                        <!-- Điểm sáng trang trí góc vuông -->
+                        <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 bg-red-600/20 blur-2xl"></div>
 
                         <!-- Phần đầu thẻ tiêu điểm -->
                         <div class="relative z-10">
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span
-                                    class="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1">
+                                <span class="bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1">
                                     Flagship Model
                                 </span>
-                                <span class="text-xs font-bold text-amber-400">P.Audio Pro</span>
+                                <span class="text-xs font-bold text-amber-400" th:text="${paudioBrand.name + ' Pro'}">P.Audio Pro</span>
                             </div>
 
-                            <h3
-                                class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white group-hover:text-amber-400 transition">
-                                <a href="#bao-gia">P.AUDIO SD-18ELN</a>
+                            <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white group-hover:text-amber-400 transition line-clamp-2">
+                                <a th:href="@{|/san-pham/${flagship.slug}-sid${flagship.id}.html|}" th:text="${flagship.name}">
+                                    P.AUDIO SD-18ELN
+                                </a>
                             </h3>
-                            <p class="text-xs text-slate-400 mt-1">
-                                Củ loa Sub hơi 18 inch (5 tấc) chuyên dụng cho sân khấu &amp; sự kiện ngoài trời cường
-                                độ cao.
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2"
+                               th:text="${!#strings.isEmpty(flagship.shortDescription) ? flagship.shortDescription : 'Thiết bị âm thanh chuyên nghiệp chính hãng phân phối bởi VPA Sound & Lighting.'}">
                             </p>
                         </div>
 
                         <!-- Ảnh lớn ở giữa -->
-                        <a href="#bao-gia"
-                            class="relative z-10 my-5 h-44 flex items-center justify-center p-2 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio SD-18ELN"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <a th:href="@{|/san-pham/${flagship.slug}-sid${flagship.id}.html|}"
+                           class="relative z-10 my-5 h-44 flex items-center justify-center p-2 overflow-hidden">
+                            <img th:src="${!#strings.isEmpty(flagship.urlImage) ? flagship.urlImage : '/images/no-image.png'}"
+                                 th:alt="${flagship.name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
                         </a>
 
-                        <!-- Bảng thông số 2x2 & Nút hành động -->
+                        <!-- Bảng thông số EAV 2x2 & Nút hành động -->
                         <div class="relative z-10">
-                            <div class="grid grid-cols-2 gap-2 mb-4 text-xs">
-                                <div class="bg-white/5 border border-white/10 px-3 py-2">
-                                    <span class="text-slate-400 text-[10px] block">Công suất AES</span>
-                                    <strong class="text-white font-extrabold">1.200 W</strong>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 px-3 py-2">
-                                    <span class="text-slate-400 text-[10px] block">Độ nhạy SPL</span>
-                                    <strong class="text-amber-400 font-extrabold">98 dB</strong>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 px-3 py-2">
-                                    <span class="text-slate-400 text-[10px] block">Đường kính Coil</span>
-                                    <strong class="text-white font-extrabold">114 mm (4.5")</strong>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 px-3 py-2">
-                                    <span class="text-slate-400 text-[10px] block">Dải tần hoạt động</span>
-                                    <strong class="text-emerald-400 font-extrabold">30Hz – 1kHz</strong>
+                            <div th:if="${!flagship.highlightAttributes.isEmpty()}"
+                                 class="grid grid-cols-2 gap-2 mb-4 text-xs">
+                                <div th:each="attr, aIter : ${flagship.highlightAttributes}" th:if="${aIter.index < 4}"
+                                     class="bg-white/5 border border-white/10 px-3 py-2">
+                                    <span class="text-slate-400 text-[10px] block truncate" th:text="${attr.attribute.name}">Thông số</span>
+                                    <strong class="text-white font-extrabold truncate block" th:text="${attr.attrValue}">1.200 W</strong>
                                 </div>
                             </div>
 
-                            <a href="#bao-gia"
-                                class="block w-full text-center bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider py-3 transition">
-                                Nhận Báo Giá Chiết Khấu →
+                            <!-- Giá bán nếu có -->
+                            <div class="mb-3 flex items-baseline justify-between border-t border-white/10 pt-3">
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Giá niêm yết:</span>
+                                <span th:if="${flagship.price != null and flagship.price > 0}"
+                                      th:text="${#numbers.formatInteger(flagship.price, 1, 'POINT') + ' đ'}"
+                                      class="text-lg font-black text-amber-400">
+                                </span>
+                                <span th:if="${flagship.price == null or flagship.price == 0}"
+                                      class="text-sm font-extrabold text-amber-400">
+                                    Liên hệ báo giá
+                                </span>
+                            </div>
+
+                            <a th:href="@{|/san-pham/${flagship.slug}-sid${flagship.id}.html|}"
+                               class="block w-full text-center bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs tracking-wider py-3 transition">
+                                Xem Chi Tiết Thiết Bị →
                             </a>
                         </div>
                     </article>
 
-                    <!-- ================= CỘT PHẢI (8 CỘT): LƯỚI 6 SẢN PHẨM (3 CỘT x 2 HÀNG) ================= -->
+                    <!-- ================= CỘT PHẢI (8 CỘT): LƯỚI 6 SẢN PHẨM (INDEX 1 -> 6) ================= -->
                     <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
-                        <!-- Sản phẩm 1: BM-15CXA -->
-                        <article
-                            class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
-                            <span
-                                class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
+                        <article th:each="prod, iter : ${paudioProducts}"
+                                 th:if="${iter.index >= 1 and iter.index <= 6}"
+                                 class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
+                            <span class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
                             <div>
-                                <div
-                                    class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
-                                    <span>Loa Đồng Trục</span>
-                                    <span class="text-red-600">15 Inch</span>
+                                <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-2">
+                                    <span th:text="${paudioBrand.name}">P.AUDIO</span>
+                                    <span th:if="${!prod.highlightAttributes.isEmpty()}"
+                                          class="text-red-600"
+                                          th:text="${prod.highlightAttributes[0].attrValue}">
+                                        15 Inch
+                                    </span>
                                 </div>
-                                <a href="#bao-gia"
-                                    class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
-                                    <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio BM-15CXA"
-                                        class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                   class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
+                                    <img th:src="${!#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/images/no-image.png'}"
+                                         th:alt="${prod.name}"
+                                         onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                         class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
                                 </a>
                             </div>
                             <div>
-                                <h3
-                                    class="font-extrabold text-slate-900 text-sm uppercase truncate group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">BM-15CXA</a>
+                                <h3 class="font-extrabold text-slate-900 text-sm uppercase line-clamp-1 group-hover:text-red-600 transition">
+                                    <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}" th:text="${prod.name}">
+                                        BM-15CXA
+                                    </a>
                                 </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">450W AES • Chuyên Monitor sân khấu</p>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                    <span class="text-[11px] font-bold text-slate-700">98 dB</span>
-                                    <a href="#bao-gia"
-                                        class="text-[11px] font-extrabold text-red-600 hover:underline">Chi tiết +</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Sản phẩm 2: E15-600S -->
-                        <article
-                            class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
-                            <span
-                                class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
-                            <div>
-                                <div
-                                    class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
-                                    <span>Bass Rời</span>
-                                    <span class="text-red-600">15 Inch</span>
-                                </div>
-                                <a href="#bao-gia"
-                                    class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
-                                    <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio E15-600S"
-                                        class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                                </a>
-                            </div>
-                            <div>
-                                <h3
-                                    class="font-extrabold text-slate-900 text-sm uppercase truncate group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">E15-600S</a>
-                                </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">600W AES • Coil 100mm chịu nhiệt</p>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                    <span class="text-[11px] font-bold text-slate-700">97 dB</span>
-                                    <a href="#bao-gia"
-                                        class="text-[11px] font-extrabold text-red-600 hover:underline">Chi tiết +</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Sản phẩm 3: E12-300S -->
-                        <article
-                            class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
-                            <span
-                                class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
-                            <div>
-                                <div
-                                    class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
-                                    <span>Bass Rời</span>
-                                    <span class="text-red-600">12 Inch</span>
-                                </div>
-                                <a href="#bao-gia"
-                                    class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
-                                    <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio E12-300S"
-                                        class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                                </a>
-                            </div>
-                            <div>
-                                <h3
-                                    class="font-extrabold text-slate-900 text-sm uppercase truncate group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">E12-300S</a>
-                                </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">300W AES • Phù hợp loa Full 3 tấc</p>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                    <span class="text-[11px] font-bold text-slate-700">96 dB</span>
-                                    <a href="#bao-gia"
-                                        class="text-[11px] font-extrabold text-red-600 hover:underline">Chi tiết +</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Sản phẩm 4: BM-D750 -->
-                        <article
-                            class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
-                            <span
-                                class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
-                            <div>
-                                <div
-                                    class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
-                                    <span>Treble Kèn</span>
-                                    <span class="text-amber-600">Coil 75mm</span>
-                                </div>
-                                <a href="#bao-gia"
-                                    class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
-                                    <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio BM-D750"
-                                        class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                                </a>
-                            </div>
-                            <div>
-                                <h3
-                                    class="font-extrabold text-slate-900 text-sm uppercase truncate group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">BM-D750 II</a>
-                                </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">100W AES • Màng Titanium họng 2"</p>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                    <span class="text-[11px] font-bold text-slate-700">111 dB</span>
-                                    <a href="#bao-gia"
-                                        class="text-[11px] font-extrabold text-red-600 hover:underline">Chi tiết +</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Sản phẩm 5: BM-D450 -->
-                        <article
-                            class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
-                            <span
-                                class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
-                            <div>
-                                <div
-                                    class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
-                                    <span>Treble Kèn</span>
-                                    <span class="text-amber-600">Coil 44mm</span>
-                                </div>
-                                <a href="#bao-gia"
-                                    class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
-                                    <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio BM-D450"
-                                        class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                                </a>
-                            </div>
-                            <div>
-                                <h3
-                                    class="font-extrabold text-slate-900 text-sm uppercase truncate group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">BM-D450 II</a>
-                                </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">60W AES • Dải cao sáng mượt</p>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                    <span class="text-[11px] font-bold text-slate-700">110 dB</span>
-                                    <a href="#bao-gia"
-                                        class="text-[11px] font-extrabold text-red-600 hover:underline">Chi tiết +</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Sản phẩm 6: C18-650EL -->
-                        <article
-                            class="bg-white border border-slate-200 hover:border-slate-900 p-4 flex flex-col justify-between transition group relative">
-                            <span
-                                class="absolute top-0 left-0 w-0 group-hover:w-full h-0.5 bg-red-600 transition-all duration-300"></span>
-                            <div>
-                                <div
-                                    class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
-                                    <span>Subwoofer</span>
-                                    <span class="text-red-600">18 Inch</span>
-                                </div>
-                                <a href="#bao-gia"
-                                    class="h-28 flex items-center justify-center p-2 mb-3 overflow-hidden">
-                                    <img th:src="@{/media/gallery/products/h1.png}" alt="P.Audio C18-650EL"
-                                        class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                                </a>
-                            </div>
-                            <div>
-                                <h3
-                                    class="font-extrabold text-slate-900 text-sm uppercase truncate group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">C18-650EL</a>
-                                </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">1200W AES • Trầm sâu uy lực</p>
-                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                    <span class="text-[11px] font-bold text-slate-700">98 dB</span>
-                                    <a href="#bao-gia"
-                                        class="text-[11px] font-extrabold text-red-600 hover:underline">Chi tiết +</a>
+                                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-1"
+                                   th:text="${!#strings.isEmpty(prod.shortDescription) ? prod.shortDescription : 'Thiết bị âm thanh chính hãng'}">
+                                </p>
+                                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <span th:if="${prod.price != null and prod.price > 0}"
+                                          th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                          class="text-xs font-extrabold text-slate-900">
+                                    </span>
+                                    <span th:if="${prod.price == null or prod.price == 0}"
+                                          class="text-[11px] font-bold text-slate-700">
+                                        Liên hệ
+                                    </span>
+                                    <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                       class="text-[11px] font-extrabold text-red-600 hover:underline shrink-0">
+                                        Chi tiết +
+                                    </a>
                                 </div>
                             </div>
                         </article>
@@ -836,177 +790,73 @@
         </section>
 
 
-        <!-- Khu vực Video & Danh sách phát (Playlists) - Chuyển video bằng HTML thuần (target="youtube-player") -->
-        <section class="max-w-7xl mx-auto px-4 py-10">
+        <!-- Khu vực Video & Danh sách phát (Playlists) -->
+        <section class="max-w-7xl mx-auto px-4 py-10" th:if="${videos != null and !videos.isEmpty()}">
             <div class="bg-white border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-
-                <!-- Cột trái: Trình phát Video chính (đã gắn name="youtube-player") -->
+                <!-- Cột trái: Trình phát Video chính -->
                 <div class="lg:col-span-8 bg-black relative aspect-video">
-                    <iframe name="youtube-player" class="w-full h-full" src="https://www.youtube.com/embed/3vi-xyMX--Y"
-                        title="Trình phát Video Âm Thanh" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
+                    <iframe name="youtube-player" class="w-full h-full"
+                            th:src="${'https://youtube.com' + '/embed/' + videos[0].youtubeId}"
+                            title="Trình phát Video Âm Thanh" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
                     </iframe>
                 </div>
-
                 <!-- Cột phải: Danh sách phát Playlists (mỗi thẻ <a> đều trỏ target="youtube-player") -->
-                <div
-                    class="lg:col-span-4 flex flex-col bg-white border-t lg:border-t-0 lg:border-l border-slate-200 max-h-[450px]">
-
+                <div class="lg:col-span-4 flex flex-col bg-white border-t lg:border-t-0 lg:border-l border-slate-200 max-h-[450px]">
                     <!-- Tiêu đề Playlists -->
-                    <div
-                        class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
-                        <h3 class="font-semibold text-slate-800 text-base">Playlists</h3>
-                        <span class="text-xs font-medium text-slate-500">22 Videos</span>
+                    <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
+                      <h3 class="font-semibold text-slate-800 text-base">Playlists</h3>
+                      <span class="text-xs font-medium text-slate-500">[[${videos.size()}]] Videos</span>
                     </div>
-
                     <!-- Danh sách video có thanh cuộn dọc -->
                     <div class="overflow-y-auto divide-y divide-slate-100 flex-1">
-
-                        <!-- Video 1 -->
-                        <a href="https://www.youtube.com/embed/3vi-xyMX--Y?autoplay=1" target="youtube-player"
+                        <a th:each="vid, iter : ${videos}" 
+                            th:href="${'https://youtube.com' + '/embed/' + vid.youtubeId + '?autoplay=1'}"
+                            target="youtube-player" 
                             class="flex items-start gap-3 p-3 bg-slate-100 hover:bg-slate-200 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
-                                <img src="https://ytimg.com" alt="Khám Phá Phòng Karaoke Gia Đình 200 TRIỆU"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug">
-                                    Khám Phá Phòng Karaoke Gia Đình 200 TRIỆU: Trải Nghiệm Âm Thanh Đỉnh Cao
-                                </p>
-                            </div>
-                        </a>
-
-                        <!-- Video 2 -->
-                        <a href="https://www.youtube.com/embed/NAHhTanEKs0?autoplay=1" target="youtube-player"
-                            class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-emerald-900">
-                                <img src="https://ytimg.com" alt="Bàn giao dàn âm thanh hội trường"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
-                                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
-                                    Bàn Giao Dàn Âm Thanh Hội Trường &amp; Sân Khấu Chuyên Nghiệp
-                                </p>
-                                <span class="text-[11px] text-slate-400 text-right mt-1">15:24</span>
-                            </div>
-                        </a>
-
-                        <!-- Video 3 -->
-                        <a href="https://youtube.com" target="youtube-player"
-                            class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-emerald-900">
-                                <img src="https://ytimg.com" alt="Test chất âm loa Line Array"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
-                                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
-                                    Test Thực Tế Chất Âm Hệ Thống Loa Line Array Ngoài Trời
-                                </p>
-                                <span class="text-[11px] text-slate-400 text-right mt-1">08:45</span>
-                            </div>
-                        </a>
-
-                        <!-- Video 4 -->
-                        <a href="https://youtube.com" target="youtube-player"
-                            class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
-                                <img src="https://ytimg.com" alt="Cấu hình karaoke gia đình cao cấp"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
-                                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
-                                    Lắp Đặt Bộ Dàn Karaoke Gia Đình Cao Cấp Tại Biệt Thự Quận 7
-                                </p>
-                                <span class="text-[11px] text-slate-400 text-right mt-1">12:30</span>
-                            </div>
-                        </a>
-
-                        <!-- Video 5 -->
-                        <a href="https://youtube.com" target="youtube-player"
-                            class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
-                                <img src="https://ytimg.com" alt="Review chi tiết vang số DSP"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
-                                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
-                                    Review Chi Tiết Vang Số DSP Chống Hú &amp; Cục Đẩy 4 Kênh
-                                </p>
-                                <span class="text-[11px] text-slate-400 text-right mt-1">11:09</span>
-                            </div>
-                        </a>
-
-                        <!-- Video 6 -->
-                        <a href="https://youtube.com" target="youtube-player"
-                            class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
-                                <img src="https://ytimg.com" alt="Thi công âm thanh phòng trà"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
-                                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
-                                    Thi Công Hệ Thống Âm Thanh &amp; Ánh Sáng Phòng Trà Acoustic
-                                </p>
-                                <span class="text-[11px] text-slate-400 text-right mt-1">20:08</span>
-                            </div>
-                        </a>
-
-                        <!-- Video 7 -->
-                        <a href="https://youtube.com" target="youtube-player"
-                            class="flex items-start gap-3 p-3 hover:bg-slate-100 focus:bg-slate-200 transition">
-                            <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
-                                <img src="https://ytimg.com" alt="Hướng dẫn căn chỉnh âm thanh"
-                                    class="w-full h-full object-cover">
-                                <span
-                                    class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
-                            </div>
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-full">
-                                <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-snug">
-                                    Hướng Dẫn Căn Chỉnh Dàn Karaoke Chuẩn Kỹ Thuật Tại Nhà
-                                </p>
-                                <span class="text-[11px] text-slate-400 text-right mt-1">11:00</span>
-                            </div>
+                          <div class="relative w-24 aspect-video rounded overflow-hidden shrink-0 bg-slate-900">
+                            <img th:src="${vid.thumbnailUrl}"
+                                 th:alt="${vid.title}"
+                                 class="w-full h-full object-cover">
+                            <span class="absolute bottom-1 right-1 w-4 h-4 bg-white text-slate-900 text-[9px] flex items-center justify-center shadow">▶</span>
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <p class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug" th:text="${vid.title}">
+                                Tiêu đề video
+                            </p>
+                            <span th:if="${!#strings.isEmpty(vid.duration)}"
+                                  th:text="${vid.duration}"
+                                  class="text-[11px] text-slate-400 text-right mt-1">
+                                5:24
+                            </span>
+                          </div>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- KHU VỰC THƯƠNG HIỆU CELESTION (Bố cục mới: Banner ngang trên cùng + Lưới 4x2 Catalog Kỹ Thuật bên dưới) -->
-        <section id="celestion" class="bg-white py-12 border-t border-slate-200">
+        <!-- KHU VỰC THƯƠNG HIỆU CELESTION (Banner ngang trên cùng + Lưới 8 sản phẩm 4x2 Catalog Kỹ Thuật bên dưới) -->
+        <section id="celestion" class="bg-white py-6"
+                 th:if="${celestionBrand != null and celestionProducts != null and !celestionProducts.isEmpty()}">
             <div class="max-w-7xl mx-auto px-4">
-
-                <!-- 1. BANNER THƯƠNG HIỆU DẠNG THANH NGANG (FULL-WIDTH HORIZONTAL BANNER) -->
-                <div
-                    class="bg-gradient-to-r from-[#09192f] via-[#102a4c] to-[#1b3b66] text-white p-6 sm:p-8 mb-6 border-l-4 border-amber-500 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-
+                <!-- 1. BANNER THƯƠNG HIỆU DẠNG THANH NGANG -->
+                <div class="bg-gradient-to-r from-[#050608] via-[#11141a] to-[#1e232d] text-white p-6 sm:p-8 mb-6 border-l-4 border-amber-500 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <!-- Cột trái: Tên thương hiệu & Giới thiệu -->
                     <div class="lg:col-span-5">
-                        <div
-                            class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mb-1.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mb-1.5">
                             <span class="w-2 h-2 bg-amber-400"></span>
                             <span>Made in UK • Pro Audio Components</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">CELESTION AUDIO</h2>
-                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2">
-                            Thương hiệu củ loa biểu diễn huyền thoại từ Anh Quốc, nổi tiếng với độ chi tiết dải trung –
-                            cao và khả năng chịu tải bền bỉ.
+                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase"
+                            th:text="${celestionBrand.name + ' AUDIO'}">
+                            CELESTION AUDIO
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2 line-clamp-2"
+                           th:utext="${!#strings.isEmpty(celestionBrand.description) ? celestionBrand.description : 'Thương hiệu củ loa biểu diễn huyền thoại từ Anh Quốc, nổi tiếng với độ chi tiết dải trung – cao và khả năng chịu tải bền bỉ.'}">
                         </p>
                     </div>
-
                     <!-- Cột giữa: 3 Khối thông số đặc trưng -->
                     <div class="lg:col-span-4 grid grid-cols-3 gap-2.5 text-center">
                         <div class="bg-white/5 border border-white/10 p-3">
@@ -1022,277 +872,88 @@
                             <span class="text-[10px] text-slate-300 uppercase tracking-wider">Chính ngạch</span>
                         </div>
                     </div>
-
-                    <!-- Cột phải: Hotline & Nút hành động -->
-                    <div
-                        class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
+                    <!-- Cột phải: Hotline & Nút xem toàn bộ hãng -->
+                    <div class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
                         <div class="lg:text-right">
                             <span class="text-[11px] text-slate-300 block">Hotline đặt hàng sỉ &amp; lẻ</span>
-                            <a href="tel:0903706996" class="text-lg font-extrabold text-amber-400 hover:underline">0903
-                                706 996</a>
+                            <a href="tel:0901139401" class="text-lg font-extrabold text-amber-400 hover:underline">0901 139 401</a>
                         </div>
-                        <a href="#bao-gia"
-                            class="text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-5 py-2.5 transition">
-                            Bảng Giá Celestion →
+                        <a th:href="@{|/thuong-hieu/${celestionBrand.slug}|}"
+                           class="text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs tracking-wider px-5 py-2.5 transition">
+                            Tất Cả [[${celestionBrand.name}]] →
                         </a>
                     </div>
-
                 </div>
 
                 <!-- 2. LƯỚI 8 SẢN PHẨM (4 CỘT x 2 HÀNG - PHONG CÁCH CATALOG KỸ THUẬT) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-                    <!-- Sản phẩm 1: CDX1-1747 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">60W AES</span>
+                    <article th:each="prod : ${celestionProducts}"
+                             class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
+                        <!-- Thanh header thẻ sản phẩm -->
+                        <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]"
+                                  th:text="${celestionBrand.name + ' UK'}">
+                                Celestion UK
+                            </span>
+                            <span th:if="${!prod.highlightAttributes.isEmpty()}"
+                                  th:text="${prod.highlightAttributes[0].attrValue}"
+                                  class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">
+                                60W AES
+                            </span>
+                            <span th:if="${prod.highlightAttributes.isEmpty()}"
+                                  class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">
+                                Chính hãng
+                            </span>
                         </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion CDX1-1747"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                        <!-- Khung ảnh thiết bị -->
+                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                           class="h-32 flex items-center justify-center p-3 overflow-hidden">
+                            <img th:src="${!#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/product_images/product_default.png'}"
+                                 th:alt="${prod.name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
                         </a>
+                        <!-- Tên, mô tả & giá bán -->
                         <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">CDX1-1747</a>
+                            <h3 class="font-extrabold text-slate-900 text-sm uppercase line-clamp-1 group-hover:text-amber-600 transition">
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}" th:text="${prod.name}">
+                                    CDX1-1747
+                                </a>
                             </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ Treble kèn họng 1", màng Titanium
+                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1"
+                               th:text="${!#strings.isEmpty(prod.shortDescription) ? prod.shortDescription : 'Củ loa biểu diễn chuyên nghiệp nhập khẩu Anh Quốc'}">
                             </p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 44mm • 110dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
+                            <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] gap-2">
+                                <span th:if="${prod.price != null and prod.price > 0}"
+                                      th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                      class="text-slate-900 font-extrabold">
+                                </span>
+                                <span th:if="${prod.price == null or prod.price == 0}"
+                                      class="text-slate-400 font-semibold">
+                                    Liên hệ báo giá
+                                </span>
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                   class="font-extrabold text-[#09192f] group-hover:text-amber-600 shrink-0">
+                                    Chi tiết →
+                                </a>
                             </div>
                         </div>
                     </article>
-
-                    <!-- Sản phẩm 2: CDX14-3050 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">75W AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion CDX14-3050"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">CDX14-3050</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ Treble từ Neodymium họng 1.4"</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 75mm • 106.5dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 3: TF1225 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">250W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion TF1225"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">TF1225</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 12 inch (30cm) toàn dải
-                            </p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 64mm • 97dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 4: FTR12-3070C -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">350W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion FTR12-3070C"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">FTR12-3070C</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 12 inch khung nhôm đúc</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 75mm • 96dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 5: TF1525 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">250W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion TF1525"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">TF1525</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 15 inch (40cm) Mid-Bass
-                            </p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 64mm • 98dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 6: FTR15-4080FD -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">600W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion FTR15-4080FD"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">FTR15-4080FD</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 15 inch công suất lớn</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 100mm • 97dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 7: NTR15-3018D -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5">NEO
-                                400W</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion NTR15-3018D"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">NTR15-3018D</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 15 inch từ Neodymium siêu
-                                nhẹ</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 75mm • 99dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 8: FTR18-4080FD -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-red-700 bg-red-100 px-1.5 py-0.5">1000W AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion FTR18-4080FD"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">FTR18-4080FD</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Sub hơi 18 inch (50cm) chuyên
-                                sân khấu</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 100mm • 97dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
                 </div>
             </div>
         </section>
 
 
-
-
-
-
-        <!-- KHU VỰC THƯƠNG HIỆU FAITAL PRO (Bố cục đảo chiều: 8 sản phẩm 4x2 bên trái + Banner 2x2 bên phải, nền trắng) -->
-        <section id="faital-pro" class="bg-white py-12 border-t border-slate-200">
+        <!-- KHU VỰC THƯƠNG HIỆU FAITAL PRO (8 sản phẩm 4x2 bên trái + Banner 2x2 bên phải) -->
+        <section id="faital-pro" class="bg-white py-6"
+                 th:if="${faitalBrand != null and faitalProducts != null and !faitalProducts.isEmpty()}">
             <div class="max-w-7xl mx-auto px-4">
-
+                
+                <!-- Header khối thương hiệu -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                            Thương hiệu FaitalPRO Audio
+                            Faital Pro Audio
                         </h2>
                         <div class="flex items-center gap-1 mt-2">
                             <span class="w-5 h-1 bg-[#009246]"></span>
@@ -1300,108 +961,60 @@
                             <span class="w-5 h-1 bg-[#ce2b37]"></span>
                         </div>
                     </div>
-
-                    <a href="#san-pham-moi"
-                        class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-900 hover:text-red-600 border border-slate-300 hover:border-red-600 px-4 py-2 transition self-start sm:self-auto">
-                        <span>Tất cả thiết bị (200+)</span>
+                    <a th:href="@{|/thuong-hieu/${faitalBrand.slug}|}"
+                       class="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-slate-900 hover:text-red-600 border border-slate-300 hover:border-red-600 px-4 py-2 transition self-start sm:self-auto">
+                        <span>Tất cả sản phẩm [[${faitalBrand.name}]]</span>
                         <span>→</span>
                     </a>
                 </div>
 
-
-
                 <!-- Lưới 6 cột: 8 sản phẩm 4x2 bên trái + Banner thương hiệu 2x2 nằm bên phải -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-stretch">
 
-                    <!-- ================= 4 SẢN PHẨM HÀNG TRÊN (BÊN TRÁI) ================= -->
-
-                    <!-- Sản phẩm 1: 15FH520 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 15FH520"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">NEO</span>
+                    <!-- ================= 4 SẢN PHẨM HÀNG TRÊN (INDEX 0 -> 3) ================= -->
+                    <article th:each="prod, iter : ${faitalProducts}"
+                             th:if="${iter.index >= 0 and iter.index <= 3}"
+                             class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
+                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                           class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
+                            <img th:src="${!#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/images/no-image.png'}"
+                                 th:alt="${prod.name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">
+                                ITALY
+                            </span>
                         </a>
                         <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
+                            <span class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">
+                                Faital Pro
+                            </span>
                             <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">15FH520</a>
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                   th:text="${prod.name}"
+                                   class="hover:text-[#ce2b37] transition">
+                                    15FH520
+                                </a>
                             </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">BASS 15" • 600W • 99DB</span>
+                            <div class="flex items-center justify-between mt-1 pt-1 border-t border-slate-100">
+                                <span th:if="${prod.price != null and prod.price > 0}"
+                                      th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                      class="text-[11px] font-extrabold text-[#ce2b37]">
+                                </span>
+                                <span th:if="${prod.price == null or prod.price == 0}"
+                                      class="text-[10px] text-slate-500 uppercase font-bold">
+                                    Liên hệ
+                                </span>
+                                <span th:if="${!prod.highlightAttributes.isEmpty()}"
+                                      th:text="${prod.highlightAttributes[0].attrValue}"
+                                      class="text-[10px] text-slate-500 uppercase">
+                                </span>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- Sản phẩm 2: 12FH520 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 12FH520"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">NEO</span>
-                        </a>
-                        <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
-                            <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">12FH520</a>
-                            </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">BASS 12" • 600W • 98DB</span>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 3: 18XL1800 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 18XL1800"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-[#ce2b37] text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">SUB</span>
-                        </a>
-                        <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
-                            <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">18XL1800</a>
-                            </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">SUB 18" • 1600W AES</span>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 4: HF144 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO HF144"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">NEO</span>
-                        </a>
-                        <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
-                            <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">HF144 DRIVER</a>
-                            </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">TREBLE 1.4" • 80W • 109DB</span>
-                        </div>
-                    </article>
-
-                    <!-- ================= CỘT BANNER FAITAL PRO (ĐẶT BÊN PHẢI: lg:col-start-5 lg:col-span-2 lg:row-start-1 lg:row-span-2) ================= -->
-                    <div
-                        class="sm:col-span-2 lg:col-start-5 lg:col-span-2 lg:row-start-1 lg:row-span-2 bg-gradient-to-b from-slate-950 via-slate-900 to-[#1f2937] p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden shadow-md border border-slate-800">
+                    <!-- ================= CỘT BANNER FAITAL PRO (BÊN PHẢI: col-start-5 col-span-2 row-span-2) ================= -->
+                    <div class="sm:col-span-2 lg:col-start-5 lg:col-span-2 lg:row-start-1 lg:row-span-2 bg-gradient-to-b from-slate-950 via-slate-900 to-[#1f2937] p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden shadow-md border border-slate-800">
 
                         <!-- Dải cờ Ý mảnh ở mép trên Banner -->
                         <div class="absolute top-0 inset-x-0 h-1.5 flex">
@@ -1412,131 +1025,88 @@
 
                         <!-- Nội dung chữ & Hotline phía trên -->
                         <div class="relative z-10 pt-1">
-                            <span
-                                class="inline-block bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 mb-2.5">
+                            <span class="inline-block bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 mb-2.5">
                                 100% Made in Italy
                             </span>
                             <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                                FAITAL<span class="text-[#ce2b37]">PRO</span>
+                                FAITAL<span class="text-[#ce2b37]"> PRO</span>
                             </h3>
-                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2">
-                                Đỉnh cao công nghệ củ loa Neodymium siêu nhẹ từ Ý, chuyên dụng cho hệ thống Line Array
-                                lưu diễn &amp; sân khấu lớn.
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2 line-clamp-3"
+                               th:utext="${!#strings.isEmpty(faitalBrand.description) ? faitalBrand.description : 'Đỉnh cao công nghệ củ loa Neodymium siêu nhẹ từ Ý, chuyên dụng cho hệ thống Line Array lưu diễn & sân khấu lớn.'}">
                             </p>
 
-                            <!-- Khối Hotline -->
+                            <!-- Khối Hotline (Góc vuông sắc nét) -->
                             <div class="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
-                                <a href="tel:0903706996"
-                                    class="w-9 h-9 rounded-full bg-[#ce2b37] text-white flex items-center justify-center text-base font-bold shadow shrink-0 hover:scale-105 transition">
+                                <a href="tel:0901139401"
+                                   class="w-9 h-9 bg-[#ce2b37] text-white flex items-center justify-center text-base font-bold shadow shrink-0 hover:scale-105 transition">
                                     📞
                                 </a>
                                 <div>
-                                    <span class="text-[11px] text-slate-400 block leading-none">Hotline phân phối
-                                        FaitalPRO</span>
+                                    <span class="text-[11px] text-slate-400 block leading-none">Hotline phân phối FaitalPRO</span>
                                     <a href="tel:0903706996"
-                                        class="text-base sm:text-lg font-extrabold text-white tracking-wide hover:text-emerald-400 transition">
-                                        0903 706 996
+                                       class="text-base sm:text-lg font-extrabold text-white tracking-wide hover:text-emerald-400 transition">
+                                        0901 139 401
                                     </a>
                                 </div>
                             </div>
 
-                            <!-- Nút XEM CHI TIẾT -->
+                            <!-- Nút Xem tất cả sản phẩm hãng -->
                             <div class="mt-4">
-                                <a href="#bao-gia"
-                                    class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] uppercase tracking-wider px-5 py-2 transition">
-                                    TẢI CATALOG &amp; BÁO GIÁ
+                                <a th:href="@{|/thuong-hieu/${faitalBrand.slug}|}"
+                                   class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] tracking-wider px-5 py-2.5 transition">
+                                    XEM DANH MỤC FAITALPRO →
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Hình ảnh sản phẩm minh họa phía dưới Banner -->
+                        <!-- Hình ảnh sản phẩm tiêu biểu phía dưới Banner -->
                         <div class="relative z-10 mt-4 -mx-3 -mb-3">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Củ loa FaitalPRO Italy"
-                                class="w-full h-36 object-contain mx-auto">
+                            <img th:src="${!#strings.isEmpty(faitalProducts[0].urlImage) ? faitalProducts[0].urlImage : '/images/no-image.png'}"
+                                 alt="Củ loa FaitalPRO Italy"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="w-full h-36 object-contain mx-auto">
                         </div>
                     </div>
 
-                    <!-- ================= 4 SẢN PHẨM HÀNG DƯỚI (BÊN TRÁI) ================= -->
-
-                    <!-- Sản phẩm 5: 10FE200 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 10FE200"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                    <!-- ================= 4 SẢN PHẨM HÀNG DƯỚI (INDEX 4 -> 7) ================= -->
+                    <article th:each="prod, iter : ${faitalProducts}"
+                             th:if="${iter.index >= 4 and iter.index <= 7}"
+                             class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
+                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                           class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
+                            <img th:src="${!#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/images/no-image.png'}"
+                                 th:alt="${prod.name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute top-0 right-0 bg-[#ce2b37] text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">
+                                PRO
+                            </span>
                         </a>
                         <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
+                            <span class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">
+                                FaitalPRO Italy
+                            </span>
                             <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">10FE200</a>
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                   th:text="${prod.name}"
+                                   class="hover:text-[#ce2b37] transition">
+                                    10FE200
+                                </a>
                             </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">MID-BASS 10" • 150W • 96DB</span>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 6: 15PR400 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 15PR400"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">NEO</span>
-                        </a>
-                        <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
-                            <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">15PR400</a>
-                            </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">BASS NEO 15" • 400W • 99DB</span>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 7: HF108 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO HF108"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">NEO</span>
-                        </a>
-                        <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
-                            <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">HF108 DRIVER</a>
-                            </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">TREBLE 1" • 60W • 109DB</span>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 8: 18FH500 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-emerald-600 p-2.5 flex flex-col hover:shadow-md transition group">
-                        <a href="#bao-gia"
-                            class="h-28 flex items-center justify-center p-1 mb-2 overflow-hidden relative">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 18FH500"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                            <span
-                                class="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 uppercase">NEO</span>
-                        </a>
-                        <div class="mt-auto">
-                            <span
-                                class="inline-block bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 mb-1">FaitalPRO
-                                Italy</span>
-                            <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase truncate">
-                                <a href="#bao-gia" class="hover:text-[#ce2b37] transition">18FH500</a>
-                            </h3>
-                            <span class="text-[10px] text-slate-500 uppercase block">SUB NEO 18" • 600W • 97DB</span>
+                            <div class="flex items-center justify-between mt-1 pt-1 border-t border-slate-100">
+                                <span th:if="${prod.price != null and prod.price > 0}"
+                                      th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                      class="text-[11px] font-extrabold text-[#ce2b37]">
+                                </span>
+                                <span th:if="${prod.price == null or prod.price == 0}"
+                                      class="text-[10px] text-slate-500 uppercase font-bold">
+                                    Liên hệ
+                                </span>
+                                <span th:if="${!prod.highlightAttributes.isEmpty()}"
+                                      th:text="${prod.highlightAttributes[0].attrValue}"
+                                      class="text-[10px] text-slate-500 uppercase">
+                                </span>
+                            </div>
                         </div>
                     </article>
 
@@ -1544,28 +1114,27 @@
             </div>
         </section>
 
-        <!-- KHU VỰC THƯƠNG HIỆU CELESTION (Bố cục mới: Banner ngang trên cùng + Lưới 4x2 Catalog Kỹ Thuật bên dưới) -->
-        <section id="celestion" class="bg-white py-12 border-t border-slate-200">
+
+        <!-- KHU VỰC THƯƠNG HIỆU FANE AUDIO (Banner ngang trên cùng + Lưới 8 sản phẩm 4x2 Catalog Kỹ Thuật bên dưới) -->
+        <section id="fane-audio" class="bg-white py-6"
+                 th:if="${faneBrand != null and faneProducts != null and !faneProducts.isEmpty()}">
             <div class="max-w-7xl mx-auto px-4">
-
-                <!-- 1. BANNER THƯƠNG HIỆU DẠNG THANH NGANG (FULL-WIDTH HORIZONTAL BANNER) -->
-                <div
-                    class="bg-gradient-to-r from-[#09192f] via-[#102a4c] to-[#1b3b66] text-white p-6 sm:p-8 mb-6 border-l-4 border-amber-500 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-
+                <!-- 1. BANNER THƯƠNG HIỆU DẠNG THANH NGANG -->
+                <div class="bg-gradient-to-r from-[#09192f] via-[#102a4c] to-[#1b3b66] text-white p-6 sm:p-8 mb-6 border-l-4 border-amber-500 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <!-- Cột trái: Tên thương hiệu & Giới thiệu -->
                     <div class="lg:col-span-5">
-                        <div
-                            class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mb-1.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mb-1.5">
                             <span class="w-2 h-2 bg-amber-400"></span>
                             <span>Made in UK • Pro Audio Components</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">CELESTION AUDIO</h2>
-                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2">
-                            Thương hiệu củ loa biểu diễn huyền thoại từ Anh Quốc, nổi tiếng với độ chi tiết dải trung –
-                            cao và khả năng chịu tải bền bỉ.
+                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase"
+                            th:text="${faneBrand.name + ' AUDIO'}">
+                            FANE AUDIO
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2 line-clamp-2"
+                           th:utext="${!#strings.isEmpty(faneBrand.description) ? faneBrand.description : 'Thương hiệu củ loa biểu diễn huyền thoại từ Anh Quốc, nổi tiếng với độ chi tiết dải trung – cao và khả năng chịu tải bền bỉ.'}">
                         </p>
                     </div>
-
                     <!-- Cột giữa: 3 Khối thông số đặc trưng -->
                     <div class="lg:col-span-4 grid grid-cols-3 gap-2.5 text-center">
                         <div class="bg-white/5 border border-white/10 p-3">
@@ -1581,265 +1150,214 @@
                             <span class="text-[10px] text-slate-300 uppercase tracking-wider">Chính ngạch</span>
                         </div>
                     </div>
-
-                    <!-- Cột phải: Hotline & Nút hành động -->
-                    <div
-                        class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
+                    <!-- Cột phải: Hotline & Nút xem toàn bộ hãng -->
+                    <div class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3">
                         <div class="lg:text-right">
                             <span class="text-[11px] text-slate-300 block">Hotline đặt hàng sỉ &amp; lẻ</span>
-                            <a href="tel:0903706996" class="text-lg font-extrabold text-amber-400 hover:underline">0903
-                                706 996</a>
+                            <a href="tel:0901139401" class="text-lg font-extrabold text-amber-400 hover:underline">0901 139 401</a>
                         </div>
-                        <a href="#bao-gia"
-                            class="text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-5 py-2.5 transition">
-                            Bảng Giá Celestion →
+                        <a th:href="@{|/thuong-hieu/${faneBrand.slug}|}"
+                           class="text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs tracking-wider px-5 py-2.5 transition">
+                            Tất Cả [[${faneBrand.name}]] →
                         </a>
                     </div>
-
                 </div>
 
                 <!-- 2. LƯỚI 8 SẢN PHẨM (4 CỘT x 2 HÀNG - PHONG CÁCH CATALOG KỸ THUẬT) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-                    <!-- Sản phẩm 1: CDX1-1747 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">60W AES</span>
+                    <article th:each="prod : ${faneProducts}"
+                             class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
+                        <!-- Thanh header thẻ sản phẩm -->
+                        <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]"
+                                  th:text="${faneBrand.name + ' UK'}">
+                                Celestion UK
+                            </span>
+                            <span th:if="${!prod.highlightAttributes.isEmpty()}"
+                                  th:text="${prod.highlightAttributes[0].attrValue}"
+                                  class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">
+                                60W AES
+                            </span>
+                            <span th:if="${prod.highlightAttributes.isEmpty()}"
+                                  class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">
+                                Chính hãng
+                            </span>
                         </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion CDX1-1747"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                        <!-- Khung ảnh thiết bị -->
+                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                           class="h-32 flex items-center justify-center p-3 overflow-hidden">
+                            <img th:src="${!#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/product_images/product_default.png'}"
+                                 th:alt="${prod.name}"
+                                 onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
                         </a>
+                        <!-- Tên, mô tả & giá bán -->
                         <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">CDX1-1747</a>
+                            <h3 class="font-extrabold text-slate-900 text-sm uppercase line-clamp-1 group-hover:text-amber-600 transition">
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}" th:text="${prod.name}">
+                                    CDX1-1747
+                                </a>
                             </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ Treble kèn họng 1", màng Titanium
+                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1"
+                               th:text="${!#strings.isEmpty(prod.shortDescription) ? prod.shortDescription : 'Củ loa biểu diễn chuyên nghiệp nhập khẩu Anh Quốc'}">
                             </p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 44mm • 110dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
+                            <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] gap-2">
+                                <span th:if="${prod.price != null and prod.price > 0}"
+                                      th:text="${#numbers.formatInteger(prod.price, 1, 'POINT') + ' đ'}"
+                                      class="text-slate-900 font-extrabold">
+                                </span>
+                                <span th:if="${prod.price == null or prod.price == 0}"
+                                      class="text-slate-400 font-semibold">
+                                    Liên hệ báo giá
+                                </span>
+                                <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                   class="font-extrabold text-[#09192f] group-hover:text-amber-600 shrink-0">
+                                    Chi tiết →
+                                </a>
                             </div>
                         </div>
                     </article>
-
-                    <!-- Sản phẩm 2: CDX14-3050 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">75W AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion CDX14-3050"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">CDX14-3050</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ Treble từ Neodymium họng 1.4"</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 75mm • 106.5dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 3: TF1225 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">250W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion TF1225"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">TF1225</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 12 inch (30cm) toàn dải
-                            </p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 64mm • 97dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 4: FTR12-3070C -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">350W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion FTR12-3070C"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">FTR12-3070C</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 12 inch khung nhôm đúc</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 75mm • 96dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 5: TF1525 -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">250W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion TF1525"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">TF1525</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 15 inch (40cm) Mid-Bass
-                            </p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 64mm • 98dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 6: FTR15-4080FD -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5">600W
-                                AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion FTR15-4080FD"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">FTR15-4080FD</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 15 inch công suất lớn</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 100mm • 97dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 7: NTR15-3018D -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5">NEO
-                                400W</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion NTR15-3018D"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">NTR15-3018D</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Bass 15 inch từ Neodymium siêu
-                                nhẹ</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 75mm • 99dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 8: FTR18-4080FD -->
-                    <article
-                        class="bg-white border border-slate-200 hover:border-amber-500 flex flex-col transition group hover:shadow-md">
-                        <div
-                            class="flex items-center justify-between px-3.5 py-2 border-b border-slate-100 bg-slate-50/70">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#09192f]">Celestion
-                                UK</span>
-                            <span class="text-[10px] font-bold text-red-700 bg-red-100 px-1.5 py-0.5">1000W AES</span>
-                        </div>
-                        <a href="#bao-gia" class="h-32 flex items-center justify-center p-3 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="Celestion FTR18-4080FD"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="px-3.5 pb-3.5 pt-1 flex flex-col flex-1">
-                            <h3
-                                class="font-extrabold text-slate-900 text-sm uppercase group-hover:text-amber-600 transition">
-                                <a href="#bao-gia">FTR18-4080FD</a>
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Củ loa Sub hơi 18 inch (50cm) chuyên
-                                sân khấu</p>
-                            <div
-                                class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400 font-semibold">Coil 100mm • 97dB</span>
-                                <a href="#bao-gia" class="font-extrabold text-[#09192f] group-hover:text-amber-600">Báo
-                                    giá →</a>
-                            </div>
-                        </div>
-                    </article>
-
                 </div>
             </div>
         </section>
+        
 
-        <section id="bao-gia" class="max-w-7xl mx-auto px-4 py-14">
+        <!-- KHU VỰC TẤT CẢ DANH MỤC CHA KÈM SẢN PHẨM (THẺ NGANG KỸ THUẬT 3x3 + TAB DANH MỤC CON) -->
+        <th:block th:each="sec : ${categorySections}">
+            <section th:id="${'cat-sec-' + sec.parentCategory.id}"
+                     class="category-showcase-section bg-white py-6">
+                <div class="max-w-7xl mx-auto px-4">
+
+                    <!-- HEADER DANH MỤC CHA & BỘ LỌC TAB DANH MỤC CON -->
+                    <div class="bg-slate-50 pt-[20px] pl-[10px] pr-[10px] flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 mb-6 border-b border-slate-200">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 bg-red-600"></span>
+                                <h2 class="text-1xl sm:text-3xl font-black tracking-tight text-slate-900">
+                                    <a th:href="@{|/danh-muc/${sec.parentCategory.slug}-sid${sec.parentCategory.id}.html|}"
+                                       th:text="${sec.parentCategory.name}"
+                                       class="hover:text-red-600 transition">
+                                        CỤC ĐẨY CÔNG SUẤT
+                                    </a>
+                                </h2>
+                            </div>
+                            <p th:if="${!#strings.isEmpty(sec.parentCategory.description)}"
+                               th:text="${sec.parentCategory.description}"
+                               class="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-1">
+                            </p>
+                        </div>
+
+                        <!-- Các nút Tab lọc theo Danh mục con + Nút Xem tất cả -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button"
+                                    th:each="sub : ${sec.subCategories}"
+                                    th:data-subid="${sub.id}"
+                                    onclick="filterCategorySection(this, this.dataset.subid)"
+                                    th:text="${sub.name}"
+                                    class="cat-tab-btn cursor-pointer select-none px-1.5 py-1 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs tracking-wider transition">
+                                Danh mục con
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LƯỚI 9 SẢN PHẨM DẠNG THẺ NGANG KỸ THUẬT (3 CỘT x 3 HÀNG) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        
+                        <article th:each="prod : ${sec.products}"
+                                 th:data-catid="${prod.categoryId}"
+                                 class="cat-product-card bg-white border border-slate-200 hover:border-slate-900 p-3 flex items-center gap-3.5 transition group hover:shadow-md">
+                            
+                            <!-- Khung ảnh thu gọn vừa vặn cho cột 3 -->
+                            <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                               class="w-20 h-20 sm:w-22 sm:h-22 bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                                <img th:src="${!#strings.isEmpty(prod.urlImage) ? prod.urlImage : '/product_images/product_dèault.png'}"
+                                     th:alt="${prod.name}"
+                                     onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                     class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
+                            </a>
+
+                            <!-- Thông tin kỹ thuật -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1.5">
+                                    <span th:if="${!#strings.isEmpty(prod.sku)}"
+                                          th:text="${prod.sku}"
+                                          class="text-[10px] font-mono shrink-0 truncate max-w-[90px]">
+                                    </span>
+                                </div>
+
+                                <h3 class="font-extrabold text-[11px] mt-1 truncate transition">
+                                    <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}" th:text="${prod.name}">
+                                        Tên thiết bị âm thanh
+                                    </a>
+                                </h3>
+
+                                <!-- 2 Thông số kỹ thuật EAV ngang + Nút Chi tiết -->
+                                <div class="grid grid-cols-3 gap-1 mt-2 pt-1.5 border-t border-slate-100 text-[10px]">
+                                    <div th:if="${prod.highlightAttributes.size() >= 1}">
+                                        <span class="text-slate-400 block text-[9px] truncate" th:text="${prod.highlightAttributes[0].attribute.name}">Thông số 1</span>
+                                        <strong class="text-slate-800 font-bold truncate block" th:text="${prod.highlightAttributes[0].attrValue}">600W</strong>
+                                    </div>
+                                    <div th:if="${prod.highlightAttributes.size() < 1}">
+                                        <span class="block text-[9px]">Giá bán</span>
+                                        <strong class="text-[#ce2b37] font-extrabold truncate block"
+                                                th:text="${prod.price != null and prod.price > 0 ? #numbers.formatInteger(prod.price, 1, 'POINT') + 'đ' : 'Liên hệ'}">
+                                        </strong>
+                                    </div>
+
+                                    <div th:if="${prod.highlightAttributes.size() >= 2}">
+                                        <span class="text-slate-400 block text-[9px] truncate" th:text="${prod.highlightAttributes[1].attribute.name}">Thông số 2</span>
+                                        <strong class="text-slate-800 font-bold truncate block" th:text="${prod.highlightAttributes[1].attrValue}">99 dB</strong>
+                                    </div>
+                                    <div th:if="${prod.highlightAttributes.size() < 2}">
+                                        <span class="block text-[9px]">Thương Hiệu</span>
+                                        <strong class="block text-[9px]" th:text="${prod.brand?.name}">Midas</strong>
+                                    </div>
+
+                                    <div class="text-right self-end">
+                                        <a th:href="@{|/san-pham/${prod.slug}-sid${prod.id}.html|}"
+                                           class="inline-block bg-slate-900 text-white font-bold px-2 py-1 text-[9px] tracking-wider transition">
+                                            Chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+        </th:block>
+
+        <!-- Script lọc nhanh theo Tab danh mục con trong từng khối -->
+        <script>
+            function filterCategorySection(btn, targetSubId) {
+                const section = btn.closest('.category-showcase-section');
+                if (!section) return;
+
+                // Cập nhật trạng thái nút Tab đang chọn
+                section.querySelectorAll('.cat-tab-btn').forEach(b => {
+                    b.classList.remove('border-slate-900', 'bg-slate-900', 'text-white');
+                    b.classList.add('border-slate-300', 'bg-white', 'text-slate-700');
+                });
+                btn.classList.remove('border-slate-300', 'bg-white', 'text-slate-700');
+                btn.classList.add('border-slate-900', 'bg-slate-900', 'text-white');
+
+                // Ẩn/Hiện thẻ sản phẩm theo categoryId
+                section.querySelectorAll('.cat-product-card').forEach(card => {
+                    if (targetSubId === 'ALL' || card.dataset.catid === targetSubId) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+
+        
+        <!-- KHU VUC INSTALLATION SOLUSION BLOCK CMS -->
+        <th:block th:utext="${cmsBlock.getBlock('homepage_block_installation_solution')}"></th:block>
+        
+        <section id="bao-gia" class="max-w-7xl mx-auto px-4 py-12">
             <div class="bg-brand-dark text-white overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
                 <div
                     class="lg:col-span-6 p-8 lg:p-10 flex flex-col justify-center bg-gradient-to-br from-brand-darker to-brand-dark">
@@ -1867,375 +1385,59 @@
                         </li>
                     </ul>
                 </div>
-
                 <div class="lg:col-span-6 p-8 lg:p-10 bg-white text-slate-800">
-                    <form onsubmit="submitQuoteForm(event)" class="space-y-4">
+                    <form onsubmit="submitQuoteFormQ(event)" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên *</label>
-                                <input id="qName" type="text" required="" placeholder="Nhập họ tên của bạn"
-                                    class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brand-red">
+                                <input id="qName" type="text" required placeholder="Nhập họ tên của bạn"
+                                       class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:outline-none focus:border-brand-red">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo
-                                    *</label>
-                                <input id="qPhone" type="tel" required="" placeholder="Nhập số điện thoại"
-                                    class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brand-red">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo *</label>
+                                <input id="qPhone" type="tel" required placeholder="Nhập số điện thoại"
+                                       class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:outline-none focus:border-brand-red">
                             </div>
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Nhu cầu tư vấn</label>
-                            <select id="qType"
-                                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-brand-red">
-                                <option value="Âm thanh Sân khấu / Hội trường">Cần tư vấn: Âm thanh Sân khấu / Hội
-                                    trường</option>
-                                <option value="Dàn Karaoke Gia đình / Kinh doanh">Cần tư vấn: Dàn Karaoke Gia đình /
-                                    Kinh doanh</option>
-                                <option value="Củ loa rời Fane / P.Audio / Celestion">Cần tư vấn: Củ loa rời Fane /
-                                    P.Audio / Celestion</option>
-                                <option value="Âm thanh Bar / Pub / Lounge">Cần tư vấn: Âm thanh Bar / Pub / Lounge
-                                </option>
-                            </select>
+                            <input id="qType" type="text" placeholder="Cần tư vấn: Dàn Karaoke Gia đình / Kinh doanh"
+                                   class="w-full px-3.5 py-2.5 text-sm border border-slate-300 bg-white focus:outline-none focus:border-brand-red">
                         </div>
-
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú diện tích / ngân sách dự
-                                kiến</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú diện tích / ngân sách dự kiến</label>
                             <textarea id="qNote" rows="3"
-                                placeholder="Ví dụ: Hội trường 200m2, cần cấu hình loa array và mixer số..."
-                                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brand-red"></textarea>
+                                      placeholder="Ví dụ: Diện tích phòng hát là 25m2, cần bộ âm thanh khoảng 40 triệu."
+                                      class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:outline-none focus:border-brand-red"></textarea>
                         </div>
-
-                        <button type="submit"
-                            class="w-full py-3 bg-brand-red hover:bg-brand-redhover text-white font-bold text-sm uppercase tracking-wider rounded-lg shadow transition cursor-pointer">
+                        <button id="qSubmitBtn" type="submit"
+                                class="w-full py-3 bg-brand-red hover:bg-red-700 text-white font-bold text-sm uppercase tracking-wider shadow transition cursor-pointer">
                             Gửi Yêu Cầu Tư Vấn Ngay
                         </button>
                         <p id="quoteSuccess"
-                            class="hidden text-center text-sm font-semibold text-emerald-600 bg-emerald-50 py-2 rounded-lg border border-emerald-200">
-                            Đã gửi yêu cầu thành công! Kỹ thuật viên Hoàng Gia Audio sẽ gọi lại ngay.
+                           class="hidden text-center text-sm font-semibold text-emerald-700 bg-emerald-50 py-2.5 px-3 border border-emerald-200">
+                            Đã gửi yêu cầu thành công! Kỹ thuật viên VPA Sound sẽ gọi lại ngay.
                         </p>
                     </form>
                 </div>
             </div>
         </section>
 
-        <!-- KHU VỰC THƯƠNG HIỆU FAITAL PRO (Bố cục mới: Filter Tab CSS thuần + Thẻ ngang Spec Card 2x4, nền trắng) -->
-        <section id="faital-pro" class="bg-white py-12 border-t border-slate-200">
+        <!-- KHU VỰC TIN TỨC & SỰ KIỆN (Phiên bản Editorial Pro Audio Cao Cấp - Dữ liệu động) -->
+        <section id="tin-tuc" class="bg-white py-0"
+                 th:if="${latestNews != null and !latestNews.isEmpty()}">
             <div class="max-w-7xl mx-auto px-4">
-
-                <!-- 4 Radio Input ẩn điều khiển bộ lọc danh mục -->
-                <input type="radio" name="faital-filter" id="faital-tab-all" class="hidden" checked>
-                <input type="radio" name="faital-filter" id="faital-tab-neo" class="hidden">
-                <input type="radio" name="faital-filter" id="faital-tab-sub" class="hidden">
-                <input type="radio" name="faital-filter" id="faital-tab-treble" class="hidden">
-
-                <!-- HEADER THƯƠNG HIỆU & BỘ LỌC TAB -->
-                <div
-                    class="faital-header flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 mb-6 border-b border-slate-200">
-                    <div class="flex items-start gap-4">
-                        <!-- Huy hiệu cờ Ý dọc -->
-                        <div class="w-1.5 h-12 flex flex-col shrink-0 mt-0.5">
-                            <span class="flex-1 bg-[#009246]"></span>
-                            <span class="flex-1 bg-slate-200"></span>
-                            <span class="flex-1 bg-[#ce2b37]"></span>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-                                    FAITAL<span class="text-[#ce2b37]">PRO</span>
-                                </h2>
-                                <span
-                                    class="bg-slate-100 border border-slate-300 text-slate-700 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5">
-                                    Made in Italy
-                                </span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                Công nghệ củ loa Neodymium siêu nhẹ &amp; hiệu suất cao hàng đầu Châu Âu • Hotline: <a
-                                    href="tel:0903706996" class="font-bold text-slate-900 hover:text-[#ce2b37]">0903 706
-                                    996</a>
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Các nút Tab lọc sản phẩm bằng CSS thuần -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label for="faital-tab-all"
-                            class="cursor-pointer select-none px-3.5 py-2 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs font-bold uppercase tracking-wider transition">
-                            Tất cả (8)
-                        </label>
-                        <label for="faital-tab-neo"
-                            class="cursor-pointer select-none px-3.5 py-2 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs font-bold uppercase tracking-wider transition">
-                            Bass Neodymium
-                        </label>
-                        <label for="faital-tab-sub"
-                            class="cursor-pointer select-none px-3.5 py-2 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs font-bold uppercase tracking-wider transition">
-                            Sub Công Suất Lớn
-                        </label>
-                        <label for="faital-tab-treble"
-                            class="cursor-pointer select-none px-3.5 py-2 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs font-bold uppercase tracking-wider transition">
-                            Treble Kèn
-                        </label>
-                    </div>
-                </div>
-
-                <!-- LƯỚI 8 SẢN PHẨM DẠNG THẺ NGANG KỸ THUẬT (2 CỘT x 4 HÀNG) -->
-                <div class="faital-grid grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-                    <!-- Sản phẩm 1: 15FH520 -->
-                    <article
-                        class="faital-item cat-neo bg-white border border-slate-200 hover:border-slate-900 p-3.5 flex items-center gap-4 transition group hover:shadow-md">
-                        <a href="#bao-gia"
-                            class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 15FH520"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5">
-                                    Neodymium • 15 Inch
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-400">4.7 kg</span>
-                            </div>
-                            <h3
-                                class="font-extrabold text-slate-900 text-base uppercase mt-1.5 truncate group-hover:text-[#ce2b37] transition">
-                                <a href="#bao-gia">FAITALPRO 15FH520</a>
-                            </h3>
-                            <!-- 3 Thông số kỹ thuật ngang -->
-                            <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-100 text-[11px]">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Công suất</span>
-                                    <strong class="text-slate-800 font-bold">600W AES</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Độ nhạy</span>
-                                    <strong class="text-slate-800 font-bold">99 dB</strong>
-                                </div>
-                                <div class="text-right self-end">
-                                    <a href="#bao-gia"
-                                        class="inline-block bg-slate-900 group-hover:bg-[#ce2b37] text-white font-bold px-2.5 py-1 text-[10px] uppercase tracking-wider transition">
-                                        Báo giá
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 2: 12FH520 -->
-                    <article
-                        class="faital-item cat-neo bg-white border border-slate-200 hover:border-slate-900 p-3.5 flex items-center gap-4 transition group hover:shadow-md">
-                        <a href="#bao-gia"
-                            class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 12FH520"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5">
-                                    Neodymium • 12 Inch
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-400">4.3 kg</span>
-                            </div>
-                            <h3
-                                class="font-extrabold text-slate-900 text-base uppercase mt-1.5 truncate group-hover:text-[#ce2b37] transition">
-                                <a href="#bao-gia">FAITALPRO 12FH520</a>
-                            </h3>
-                            <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-100 text-[11px]">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Công suất</span>
-                                    <strong class="text-slate-800 font-bold">600W AES</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Độ nhạy</span>
-                                    <strong class="text-slate-800 font-bold">98 dB</strong>
-                                </div>
-                                <div class="text-right self-end">
-                                    <a href="#bao-gia"
-                                        class="inline-block bg-slate-900 group-hover:bg-[#ce2b37] text-white font-bold px-2.5 py-1 text-[10px] uppercase tracking-wider transition">
-                                        Báo giá
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 3: 18XL1800 -->
-                    <article
-                        class="faital-item cat-sub bg-white border border-slate-200 hover:border-slate-900 p-3.5 flex items-center gap-4 transition group hover:shadow-md">
-                        <a href="#bao-gia"
-                            class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 18XL1800"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[10px] font-extrabold uppercase tracking-wider text-[#ce2b37] bg-red-50 border border-red-200 px-2 py-0.5">
-                                    Subwoofer • 18 Inch
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-400">Coil 100mm</span>
-                            </div>
-                            <h3
-                                class="font-extrabold text-slate-900 text-base uppercase mt-1.5 truncate group-hover:text-[#ce2b37] transition">
-                                <a href="#bao-gia">FAITALPRO 18XL1800</a>
-                            </h3>
-                            <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-100 text-[11px]">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Công suất</span>
-                                    <strong class="text-slate-800 font-bold">1600W AES</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Độ nhạy</span>
-                                    <strong class="text-slate-800 font-bold">97 dB</strong>
-                                </div>
-                                <div class="text-right self-end">
-                                    <a href="#bao-gia"
-                                        class="inline-block bg-slate-900 group-hover:bg-[#ce2b37] text-white font-bold px-2.5 py-1 text-[10px] uppercase tracking-wider transition">
-                                        Báo giá
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 4: HF144 -->
-                    <article
-                        class="faital-item cat-treble bg-white border border-slate-200 hover:border-slate-900 p-3.5 flex items-center gap-4 transition group hover:shadow-md">
-                        <a href="#bao-gia"
-                            class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO HF144"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5">
-                                    Treble Neo • Họng 1.4"
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-400">Coil 65mm</span>
-                            </div>
-                            <h3
-                                class="font-extrabold text-slate-900 text-base uppercase mt-1.5 truncate group-hover:text-[#ce2b37] transition">
-                                <a href="#bao-gia">FAITALPRO HF144</a>
-                            </h3>
-                            <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-100 text-[11px]">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Công suất</span>
-                                    <strong class="text-slate-800 font-bold">80W AES</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Độ nhạy</span>
-                                    <strong class="text-slate-800 font-bold">109 dB</strong>
-                                </div>
-                                <div class="text-right self-end">
-                                    <a href="#bao-gia"
-                                        class="inline-block bg-slate-900 group-hover:bg-[#ce2b37] text-white font-bold px-2.5 py-1 text-[10px] uppercase tracking-wider transition">
-                                        Báo giá
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 5: 15PR400 -->
-                    <article
-                        class="faital-item cat-neo bg-white border border-slate-200 hover:border-slate-900 p-3.5 flex items-center gap-4 transition group hover:shadow-md">
-                        <a href="#bao-gia"
-                            class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 15PR400"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5">
-                                    Neodymium • 15 Inch
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-400">3.9 kg</span>
-                            </div>
-                            <h3
-                                class="font-extrabold text-slate-900 text-base uppercase mt-1.5 truncate group-hover:text-[#ce2b37] transition">
-                                <a href="#bao-gia">FAITALPRO 15PR400</a>
-                            </h3>
-                            <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-100 text-[11px]">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Công suất</span>
-                                    <strong class="text-slate-800 font-bold">400W AES</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Độ nhạy</span>
-                                    <strong class="text-slate-800 font-bold">99 dB</strong>
-                                </div>
-                                <div class="text-right self-end">
-                                    <a href="#bao-gia"
-                                        class="inline-block bg-slate-900 group-hover:bg-[#ce2b37] text-white font-bold px-2.5 py-1 text-[10px] uppercase tracking-wider transition">
-                                        Báo giá
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Sản phẩm 6: 18FH500 -->
-                    <article
-                        class="faital-item cat-sub cat-neo bg-white border border-slate-200 hover:border-slate-900 p-3.5 flex items-center gap-4 transition group hover:shadow-md">
-                        <a href="#bao-gia"
-                            class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                            <img th:src="@{/media/gallery/products/h1.png}" alt="FaitalPRO 18FH500"
-                                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[10px] font-extrabold uppercase tracking-wider text-[#ce2b37] bg-red-50 border border-red-200 px-2 py-0.5">
-                                    Sub Neo • 18 Inch
-                                </span>
-                                <span class="text-[11px] font-bold text-slate-400">5.2 kg</span>
-                            </div>
-                            <h3
-                                class="font-extrabold text-slate-900 text-base uppercase mt-1.5 truncate group-hover:text-[#ce2b37] transition">
-                                <a href="#bao-gia">FAITALPRO 18FH500</a>
-                            </h3>
-                            <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-slate-100 text-[11px]">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Công suất</span>
-                                    <strong class="text-slate-800 font-bold">600W AES</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Độ nhạy</span>
-                                    <strong class="text-slate-800 font-bold">97 dB</strong>
-                                </div>
-                                <div class="text-right self-end">
-                                    <a href="#bao-gia"
-                                        class="inline-block bg-slate-900 group-hover:bg-[#ce2b37] text-white font-bold px-2.5 py-1 text-[10px] uppercase tracking-wider transition">
-                                        Báo giá
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- KHU VỰC TIN TỨC & SỰ KIỆN (Phiên bản Editorial Pro Audio Cao Cấp - HTML + Tailwind CSS thuần) -->
-        <section id="tin-tuc" class="bg-white py-14 border-t border-slate-200">
-            <div class="max-w-7xl mx-auto px-4">
-
+                
                 <!-- Header Section: Tiêu đề + Đường gạch chân đặc trưng + Các thẻ phân loại -->
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-9">
                     <div>
-                        <div
-                            class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-red-600 mb-1.5">
+                        <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-red-600 mb-1.5">
                             <span class="w-2 h-2 bg-red-600"></span>
                             <span>Chuyên trang kiến thức &amp; hoạt động</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Tin Tức &amp; Sự
-                            Kiện</h2>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Tin Tức &amp; Sự Kiện
+                        </h2>
                         <div class="flex items-center gap-1.5 mt-2.5">
                             <span class="w-12 h-1 bg-slate-900"></span>
                             <span class="w-1.5 h-1 bg-red-600"></span>
@@ -2245,20 +1447,20 @@
 
                     <!-- Nhóm thẻ chuyên mục & Nút xem tất cả -->
                     <div class="flex flex-wrap items-center gap-2">
-                        <a href="#tin-tuc"
-                            class="px-3.5 py-2 bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
+                        <a th:href="@{/tin-tuc}"
+                           class="px-3.5 py-2 bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
                             Tất cả
                         </a>
-                        <a href="#tin-tuc"
-                            class="px-3.5 py-2 bg-slate-100 hover:bg-red-600 text-slate-700 hover:text-white text-xs font-bold uppercase tracking-wider transition">
+                        <a th:href="@{/tin-tuc(category='Kỹ Thuật Căn Chỉnh')}"
+                           class="px-3.5 py-2 bg-slate-100 hover:bg-red-600 text-slate-700 hover:text-white text-xs font-bold uppercase tracking-wider transition">
                             Kỹ thuật DSP
                         </a>
-                        <a href="#tin-tuc"
-                            class="px-3.5 py-2 bg-slate-100 hover:bg-red-600 text-slate-700 hover:text-white text-xs font-bold uppercase tracking-wider transition">
+                        <a th:href="@{/tin-tuc(category='Dự Án Tiêu Biểu')}"
+                           class="px-3.5 py-2 bg-slate-100 hover:bg-red-600 text-slate-700 hover:text-white text-xs font-bold uppercase tracking-wider transition">
                             Dự án bàn giao
                         </a>
-                        <a href="#bao-gia"
-                            class="px-4 py-2 border border-slate-900 hover:bg-red-600 hover:border-red-600 text-slate-900 hover:text-white text-xs font-extrabold uppercase tracking-wider transition ml-auto sm:ml-2">
+                        <a th:href="@{/tin-tuc}"
+                           class="px-4 py-2 border border-slate-900 hover:bg-red-600 hover:border-red-600 text-slate-900 hover:text-white text-xs font-extrabold uppercase tracking-wider transition ml-auto sm:ml-2">
                             Xem tất cả →
                         </a>
                     </div>
@@ -2267,162 +1469,148 @@
                 <!-- Lưới chính 12 cột: Bài tiêu điểm Overlay (7 cột) + Danh sách 3 bài sắc nét (5 cột) -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                    <!-- ================= CỘT TRÁI: BÀI VIẾT TIÊU ĐIỂM OVERLAY (7 CỘT) ================= -->
-                    <article
-                        class="lg:col-span-7 relative min-h-[420px] sm:min-h-[460px] bg-slate-950 overflow-hidden group flex flex-col justify-end border border-slate-800 shadow-lg">
+                    <!-- ================= CỘT TRÁI: BÀI VIẾT TIÊU ĐIỂM OVERLAY (7 CỘT - INDEX 0) ================= -->
+                    <article th:with="mainPost=${latestNews[0]}"
+                             class="lg:col-span-7 relative min-h-[420px] sm:min-h-[460px] bg-slate-950 overflow-hidden group flex flex-col justify-end border border-slate-800 shadow-lg">
+                        
                         <!-- Ảnh nền phủ toàn khung -->
-                        <img th:src="@{/media/gallery/products/h1.png}"
-                            alt="Hướng dẫn căn chỉnh vang số DSP chống hú rít chuyên sâu"
-                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-65 transition duration-700">
+                        <img th:src="${!#strings.isEmpty(mainPost.thumbnail) ? mainPost.thumbnail : '/images/no-image.png'}"
+                             th:alt="${mainPost.title}"
+                             onerror="this.onerror=null; this.src='/images/no-image.png';"
+                             class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-65 transition duration-700">
 
                         <!-- Lớp phủ Gradient tối tạo độ tương phản chữ cực nét -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent">
-                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent"></div>
 
                         <!-- Nhãn góc trên bên trái -->
                         <div class="absolute top-5 left-5 right-5 flex items-center justify-between z-10">
-                            <span
-                                class="bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-widest px-3 py-1.5 shadow">
+                            <span class="bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-widest px-3 py-1.5 shadow"
+                                  th:text="${!#strings.isEmpty(mainPost.category) ? mainPost.category : 'Tiêu điểm kỹ thuật'}">
                                 Tiêu điểm kỹ thuật
                             </span>
-                            <span
-                                class="bg-black/60 backdrop-blur-sm border border-white/15 text-slate-200 text-[11px] font-semibold px-3 py-1">
-                                ⏱ 5 phút đọc
+                            <span class="bg-black/60 backdrop-blur-sm border border-white/15 text-slate-200 text-[11px] font-semibold px-3 py-1">
+                                👁 [[${mainPost.views ?: 0}]] lượt xem
                             </span>
                         </div>
 
                         <!-- Nội dung chữ đè lên nền tối ở dưới -->
                         <div class="relative z-10 p-6 sm:p-8 text-white">
                             <div class="flex items-center gap-3 text-xs text-amber-400 font-semibold mb-2.5">
-                                <span>📅 28/11/2026</span>
+                                <span th:text="${mainPost.createdAt != null ? '📅 ' + #temporals.format(mainPost.createdAt, 'dd/MM/yyyy') : ''}">📅 28/11/2026</span>
                                 <span class="text-slate-500">|</span>
-                                <span class="text-slate-300">Phòng Kỹ Thuật Pro Audio</span>
+                                <span class="text-slate-300" th:text="${!#strings.isEmpty(mainPost.author) ? mainPost.author : 'Phòng Kỹ Thuật Pro Audio'}">Phòng Kỹ Thuật Pro Audio</span>
                             </div>
 
-                            <h3
-                                class="text-xl sm:text-2xl lg:text-[26px] font-extrabold leading-snug tracking-tight group-hover:text-amber-400 transition">
-                                <a href="#bao-gia">
-                                    Quy Trình Đo Đạc RTA &amp; Căn Chỉnh Vang Số DSP Chống Hú Tuyệt Đối Cho Hội Trường
-                                    Lớn
+                            <h3 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold leading-snug tracking-tight group-hover:text-amber-400 transition">
+                                <a th:href="@{|/tin-tuc/${mainPost.slug}.html|}" th:text="${mainPost.title}">
+                                    Tiêu đề bài viết tiêu điểm
                                 </a>
                             </h3>
 
-                            <p class="text-slate-300 text-sm leading-relaxed mt-3 line-clamp-2 max-w-2xl">
-                                Hướng dẫn chi tiết cách xác định dải tần cộng hưởng phòng, thiết lập điểm cắt Crossover
-                                và cân bằng pha giữa hệ thống loa Line Array với Sub hơi kép 18 inch.
+                            <p class="text-slate-300 text-sm leading-relaxed mt-3 line-clamp-2 max-w-2xl"
+                               th:text="${mainPost.summary}">
+                                Tóm tắt nội dung bài viết kỹ thuật âm thanh.
                             </p>
 
                             <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
-                                <a href="#bao-gia"
-                                    class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white group-hover:text-red-400 transition">
-                                    <span>Đọc toàn bộ hướng dẫn</span>
-                                    <span
-                                        class="text-base leading-none group-hover:translate-x-1 transition-transform">→</span>
+                                <a th:href="@{|/tin-tuc/${mainPost.slug}.html|}"
+                                   class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white group-hover:text-red-400 transition">
+                                    <span>Đọc toàn bộ bài viết</span>
+                                    <span class="text-base leading-none group-hover:translate-x-1 transition-transform">→</span>
                                 </a>
-                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">#DSP
-                                    #LineArray</span>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">#VPASound #ProAudio</span>
                             </div>
                         </div>
                     </article>
 
-                    <!-- ================= CỘT PHẢI: 3 BÀI VIẾT MỚI DẠNG EDITORIAL LIST (5 CỘT) ================= -->
+                    <!-- ================= CỘT PHẢI: 3 BÀI VIẾT MỚI DẠNG EDITORIAL LIST (5 CỘT - INDEX 1 -> 3) ================= -->
                     <div class="lg:col-span-5 flex flex-col justify-between gap-4">
 
-                        <!-- Bài viết 01 -->
-                        <article
-                            class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-300 border-l-4 border-l-red-600 p-4 flex gap-4 items-center group hover:shadow-md transition flex-1">
-                            <a href="#bao-gia"
-                                class="relative w-28 sm:w-32 aspect-[4/3] bg-slate-900 overflow-hidden shrink-0 block">
-                                <img th:src="@{/media/gallery/products/h1.png}"
-                                    alt="Bàn giao dàn âm thanh sự kiện ngoài trời FANE Audio"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                <span
-                                    class="absolute top-0 left-0 bg-slate-950/85 text-white text-[10px] font-black px-2 py-0.5">01</span>
+                        <article th:each="post, iter : ${latestNews}"
+                                 th:if="${iter.index >= 1 and iter.index <= 3}"
+                                 class="bg-white border border-slate-300 border-l-4 p-4 flex gap-4 items-center group hover:shadow-md transition flex-1">
+                            
+                            <a th:href="@{|/tin-tuc/${post.slug}.html|}"
+                               class="relative w-28 sm:w-32 aspect-[4/3] bg-slate-900 overflow-hidden shrink-0 block">
+                                <img th:src="${!#strings.isEmpty(post.thumbnail) ? post.thumbnail : '/images/no-image.png'}"
+                                     th:alt="${post.title}"
+                                     onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span class="absolute top-0 left-0 bg-slate-950/85 text-white text-[10px] font-black px-2 py-0.5">
+                                    [[${'0' + iter.index}]]
+                                </span>
                             </a>
 
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 text-[11px] mb-1">
-                                    <span class="font-extrabold text-red-600 uppercase tracking-wider">Dự án thực
-                                        tế</span>
-                                    <span class="text-slate-400">• 22/11/2026</span>
+                                    <span th:text="${!#strings.isEmpty(post.category) ? post.category : 'Tin tức'}"
+                                          class="font-extrabold tracking-wider text-amber-600">
+                                        Chuyên mục
+                                    </span>
+                                    <span class="text-slate-400"
+                                          th:text="${post.createdAt != null ? '• ' + #temporals.format(post.createdAt, 'dd/MM/yyyy') : ''}">
+                                        • 22/11/2026
+                                    </span>
                                 </div>
-                                <h3
-                                    class="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">
-                                        Bàn Giao Hệ Thống Line Array &amp; Sub Kép FANE Audio Cho Đơn Vị Sự Kiện Miền
-                                        Trung
+
+                                <h3 class="text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 transition">
+                                    <a th:href="@{|/tin-tuc/${post.slug}.html|}" th:text="${post.title}">
+                                        Tiêu đề bài viết
                                     </a>
                                 </h3>
-                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-1">
-                                    Tổng công suất 24.000W phục vụ sân khấu ngoài trời 1.500 khán giả.
+
+                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-1"
+                                   th:text="${post.summary}">
+                                    Tóm tắt nội dung bài viết.
                                 </p>
                             </div>
                         </article>
 
-                        <!-- Bài viết 02 -->
-                        <article
-                            class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-300 border-l-4 border-l-amber-500 p-4 flex gap-4 items-center group hover:shadow-md transition flex-1">
-                            <a href="#bao-gia"
-                                class="relative w-28 sm:w-32 aspect-[4/3] bg-slate-900 overflow-hidden shrink-0 block">
-                                <img th:src="@{/media/gallery/products/h1.png}"
-                                    alt="So sánh củ loa từ Neodymium và từ Ferrite"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                <span
-                                    class="absolute top-0 left-0 bg-slate-950/85 text-white text-[10px] font-black px-2 py-0.5">02</span>
-                            </a>
-
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-2 text-[11px] mb-1">
-                                    <span class="font-extrabold text-amber-600 uppercase tracking-wider">Tư vấn thiết
-                                        bị</span>
-                                    <span class="text-slate-400">• 15/11/2026</span>
-                                </div>
-                                <h3
-                                    class="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">
-                                        So Sánh Củ Loa Từ Neodymium Và Từ Ferrite: Lựa Chọn Nào Tối Ưu Cho Dàn Sân Khấu?
-                                    </a>
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-1">
-                                    Đánh giá chi tiết về trọng lượng, độ nhạy SPL và độ bền nhiệt.
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Bài viết 03 -->
-                        <article
-                            class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-300 border-l-4 border-l-slate-900 p-4 flex gap-4 items-center group hover:shadow-md transition flex-1">
-                            <a href="#bao-gia"
-                                class="relative w-28 sm:w-32 aspect-[4/3] bg-slate-900 overflow-hidden shrink-0 block">
-                                <img th:src="@{/media/gallery/products/h1.png}"
-                                    alt="Nguyên tắc phối ghép cục đẩy công suất và loa"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                <span
-                                    class="absolute top-0 left-0 bg-slate-950/85 text-white text-[10px] font-black px-2 py-0.5">03</span>
-                            </a>
-
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-2 text-[11px] mb-1">
-                                    <span class="font-extrabold text-slate-700 uppercase tracking-wider">Cẩm nang kỹ
-                                        thuật</span>
-                                    <span class="text-slate-400">• 08/11/2026</span>
-                                </div>
-                                <h3
-                                    class="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 group-hover:text-red-600 transition">
-                                    <a href="#bao-gia">
-                                        Nguyên Tắc Tính Công Suất Cục Đẩy &amp; Trở Kháng Loa Tránh Cháy Củ Loa Khi Vận
-                                        Hành
-                                    </a>
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-1">
-                                    Hướng dẫn đấu nối song song 4 Ohm, 8 Ohm an toàn cho hệ thống lớn.
-                                </p>
-                            </div>
-                        </article>
                     </div>
                 </div>
             </div>
         </section>
+
+        
+        <script>
+            // YEU CAU BAO GIA - Tự động điền chủ đề khi khách bấm ở khối Giải pháp hoặc Sản phẩm
+            function submitQuoteFormQ(event) {
+                event.preventDefault();
+                const btn = document.getElementById('qSubmitBtn');
+                const successEl = document.getElementById('quoteSuccess');
+
+                const payload = {
+                    fullName: document.getElementById('qName').value.trim(),
+                    phone: document.getElementById('qPhone').value.trim(),
+                    consultType: document.getElementById('qType').value.trim(),
+                    note: document.getElementById('qNote').value.trim()
+                };
+
+                btn.disabled = true;
+                btn.textContent = 'ĐANG GỬI YÊU CẦU...';
+
+                fetch('/api/public/quotes/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('Lỗi gửi dữ liệu');
+                    return res.json();
+                })
+                .then(() => {
+                    successEl.classList.remove('hidden');
+                    event.target.reset();
+                })
+                .catch(() => {
+                    alert('Có lỗi xảy ra, vui lòng gọi trực tiếp Hotline 0901 139 401 để được hỗ trợ ngay!');
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.textContent = 'GỬI YÊU CẦU TƯ VẤN NGAY';
+                });
+            }
+        </script>
     </div>
 </body>
 

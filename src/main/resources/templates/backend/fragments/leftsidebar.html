@@ -99,6 +99,11 @@
 		                    Transactions
 		                </a>
 		            </li>
+                    <li>
+                        <a th:href="@{/backend/sales/quotes}" class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            Quotes
+                        </a>
+                    </li>
 		        </ul>
 		    </div>
 		</div>
@@ -250,6 +255,13 @@
                            th:href="@{${urlSecretKey.url('/backend/contents/news')}}" 
                            class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
                             News
+                        </a>
+                    </li>
+                    <li>
+                        <a th:if="${urlSecretKey != null}" 
+                           th:href="@{${urlSecretKey.url('/backend/contents/videos')}}" 
+                           class="text-sm block px-4 py-2 hover:bg-[#302c29] cl-[#a79d95] transition">
+                            Videos Youtube
                         </a>
                     </li>
 			    </ul>
