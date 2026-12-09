@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 import org.springframework.stereotype.Controller;
@@ -29,6 +30,7 @@ import vpasound.com.core.repository.AddressWardRepository;
 import vpasound.com.core.repository.OrderItemRepository;
 import vpasound.com.core.repository.OrderRepository;
 import vpasound.com.core.repository.ProductRepository;
+import vpasound.com.fontend.home.service.TelegramSmsService;
 
 @Controller
 @RequiredArgsConstructor
@@ -41,6 +43,7 @@ public class CheckoutController {
     private final AddressProvinceRepository provinceRepository;
     private final AddressDistrictRepository districtRepository;
     private final AddressWardRepository wardRepository;
+    private final TelegramSmsService telegramSmsService;
 
     private static final String CART_SESSION_KEY = "VPA_CART";
 
@@ -161,10 +164,15 @@ public class CheckoutController {
 
             orderItemRepository.save(orderItem);
         }
-
+        
+        // Thông báo qua Telegram Bot khi có đơn hàng mới
+        CompletableFuture.runAsync(() -> {
+        	telegramSmsService.sendNotificationSms("Đơn hàng mới", "#"+orderCode, savedOrder.getFinalPrice().toString());
+        });
+        
         // Xóa giỏ hàng khỏi Session sau khi đặt hàng thành công
         session.removeAttribute(CART_SESSION_KEY);
-
+        
         return "redirect:/dat-hang-thanh-cong?code=" + orderCode;
     }
 

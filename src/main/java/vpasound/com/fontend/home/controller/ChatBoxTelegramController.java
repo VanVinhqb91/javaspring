@@ -63,7 +63,7 @@ public class ChatBoxTelegramController {
                     
                     // Bắn thông báo Telegram chạy ngầm chứa cả tên khách và nội dung chat
                     CompletableFuture.runAsync(() -> {
-                        smsService.sendNotificationSms(sender, content);
+                        smsService.sendNotificationSms("ChatBox", sender, content);
                     });
                 }
 

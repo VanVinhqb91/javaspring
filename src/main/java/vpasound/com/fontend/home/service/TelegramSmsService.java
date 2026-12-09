@@ -14,12 +14,12 @@ public class TelegramSmsService {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public void sendNotificationSms(String guestName, String content) {
+    public void sendNotificationSms(String topic, String guestName, String content) {
         try {
             // Nội dung thông báo hiển thị trên ứng dụng Telegram (hỗ trợ cả tiếng Việt có dấu thoải mái)
-            String messageText = "🔔 <b> Hệ thống: vpasound.com | ["+guestName+"]</b>\n"
+            String messageText = "🔔 <b> ["+topic+"] | ["+guestName+"]</b>\n"
             		 + "Nội dung: " + content + "\n"
-            		 + "Hãy vào trang Quản trị để trả lời.";
+            		 + "Hãy vào trang Quản trị để kiểm tra.";
 
             // ĐÚNG: Sửa thành api.telegram.org và thêm chữ /bot trước mã token
             String url = "https://api.telegram.org/bot" + botToken + "/sendMessage?chat_id=" + chatId + "&text=" + messageText + "&parse_mode=HTML";

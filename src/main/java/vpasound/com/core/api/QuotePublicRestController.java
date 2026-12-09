@@ -1,34 +1,24 @@
 package vpasound.com.core.api;
 
-import java.net.URI;
-import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import lombok.RequiredArgsConstructor;
 import vpasound.com.core.entity.QuoteRequestEntity;
 import vpasound.com.core.repository.QuoteRequestRepository;
+import vpasound.com.fontend.home.service.TelegramSmsService;
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/api/public/quotes")
 @RequiredArgsConstructor
 public class QuotePublicRestController {
 
-	@Value("${telegram.bot_token:}")
-    private String botToken;
-
-    @Value("${telegram.chat_id:}")
-    private String chatId;
-    
     private final QuoteRequestRepository quoteRepository;
+    private final TelegramSmsService telegramSmsService;
 
     @PostMapping("/submit")
     public ResponseEntity<?> submitQuote(@RequestBody Map<String, String> payload) {
@@ -51,7 +41,11 @@ public class QuotePublicRestController {
             entity.setCreatedAt(LocalDateTime.now());
 
             QuoteRequestEntity saved = quoteRepository.save(entity);
-            sendTelegramAlert(saved);
+            
+            // Bắn thông báo Telegram chạy ngầm chứa cả tên khách và nội dung chat
+            CompletableFuture.runAsync(() -> {
+            	telegramSmsService.sendNotificationSms("Yêu cầu tư vấn", saved.getFullName(), saved.getNote());
+            });
 
             return ResponseEntity.ok(Map.of(
                     "status", "success",
@@ -60,26 +54,6 @@ public class QuotePublicRestController {
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.internalServerError().body(Map.of("message", e.getMessage()));
-        }
-    }
-    
-    private void sendTelegramAlert(QuoteRequestEntity q) {
-        if (botToken == null || botToken.isBlank() || chatId == null || chatId.isBlank()) return;
-        try {
-            String text = "🔔 YÊU CẦU BÁO GIÁ MỚI (#" + q.getId() + ")\n"
-                    + "👤 Khách hàng: " + q.getFullName() + "\n"
-                    + "📞 SĐT / Zalo: " + q.getPhone() + "\n"
-                    + "🎛 Nhu cầu: " + q.getConsultType() + "\n"
-                    + "📝 Ghi chú: " + (q.getNote() != null && !q.getNote().isEmpty() ? q.getNote() : "Không có");
-
-            String url = "https://telegram.org" + botToken + "/sendMessage?chat_id=" + chatId
-                    + "&text=" + URLEncoder.encode(text, StandardCharsets.UTF_8);
-
-            HttpClient.newHttpClient().sendAsync(
-                    HttpRequest.newBuilder().uri(URI.create(url)).GET().build(),
-                    HttpResponse.BodyHandlers.ofString()
-            );
-        } catch (Exception ignored) {
         }
     }
 }
