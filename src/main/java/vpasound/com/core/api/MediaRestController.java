@@ -1,4 +1,4 @@
-package vpasound.com.backend.contents.controller;
+package vpasound.com.core.api;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -48,7 +48,10 @@ public class MediaRestController {
 
     // 1. Lấy danh sách ảnh
     @GetMapping
-    public List<MediaFileEntity> getAllMedia() {
+    public List<MediaFileEntity> getAllMedia(@RequestParam(required = false) String folder) {
+    	if (folder != null && !folder.isBlank()) {
+            return mediaFileRepository.findByFolderIgnoreCaseOrderByIdDesc(folder.trim());
+        }
         return mediaFileRepository.findAllByOrderByCreatedAtDesc();
     }
 

@@ -405,7 +405,7 @@
                             </p>
                         </div>
                         <div class="relative z-10 my-4 h-44 flex items-center justify-center p-2">
-                            <img th:src="${!#strings.isEmpty(homeCats[1].urlImage) ? homeCats[1].urlImage : '/images/no-image.png'}"
+                            <img th:src="${!#strings.isEmpty(homeCats[1].urlImage) ? homeCats[1].urlImage : '/product_images/product_default.png'}"
                                  th:alt="${homeCats[1].name}"
                                  onerror="this.onerror=null; this.src='/images/no-image.png';"
                                  class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
@@ -1249,20 +1249,18 @@
 
                         <!-- Các nút Tab lọc theo Danh mục con + Nút Xem tất cả -->
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button"
-                                    th:each="sub : ${sec.subCategories}"
-                                    th:data-subid="${sub.id}"
-                                    onclick="filterCategorySection(this, this.dataset.subid)"
-                                    th:text="${sub.name}"
-                                    class="cat-tab-btn cursor-pointer select-none px-1.5 py-1 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs tracking-wider transition">
+                            <a th:each="sub : ${sec.subCategories}" 
+                                th:href="@{|/danh-muc/${sub.slug}-sid${sub.id}.html|}"
+                                th:data-subid="${sub.id}"
+                                th:text="${sub.name}"
+                                class="cat-tab-btn cursor-pointer select-none px-1.5 py-1 border border-slate-300 bg-white hover:border-slate-900 text-slate-700 text-xs tracking-wider transition">
                                 Danh mục con
-                            </button>
+                            </a>
                         </div>
                     </div>
 
                     <!-- LƯỚI 9 SẢN PHẨM DẠNG THẺ NGANG KỸ THUẬT (3 CỘT x 3 HÀNG) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        
                         <article th:each="prod : ${sec.products}"
                                  th:data-catid="${prod.categoryId}"
                                  class="cat-product-card bg-white border border-slate-200 hover:border-slate-900 p-3 flex items-center gap-3.5 transition group hover:shadow-md">
@@ -1322,38 +1320,11 @@
                                 </div>
                             </div>
                         </article>
-
                     </div>
                 </div>
             </section>
         </th:block>
 
-        <!-- Script lọc nhanh theo Tab danh mục con trong từng khối -->
-        <script>
-            function filterCategorySection(btn, targetSubId) {
-                const section = btn.closest('.category-showcase-section');
-                if (!section) return;
-
-                // Cập nhật trạng thái nút Tab đang chọn
-                section.querySelectorAll('.cat-tab-btn').forEach(b => {
-                    b.classList.remove('border-slate-900', 'bg-slate-900', 'text-white');
-                    b.classList.add('border-slate-300', 'bg-white', 'text-slate-700');
-                });
-                btn.classList.remove('border-slate-300', 'bg-white', 'text-slate-700');
-                btn.classList.add('border-slate-900', 'bg-slate-900', 'text-white');
-
-                // Ẩn/Hiện thẻ sản phẩm theo categoryId
-                section.querySelectorAll('.cat-product-card').forEach(card => {
-                    if (targetSubId === 'ALL' || card.dataset.catid === targetSubId) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                });
-            }
-        </script>
-
-        
         <!-- KHU VUC INSTALLATION SOLUSION BLOCK CMS -->
         <th:block th:utext="${cmsBlock.getBlock('homepage_block_installation_solution')}"></th:block>
         

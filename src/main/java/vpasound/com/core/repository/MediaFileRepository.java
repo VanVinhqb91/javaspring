@@ -8,5 +8,8 @@ import vpasound.com.core.entity.MediaFileEntity;
 
 public interface MediaFileRepository extends JpaRepository<MediaFileEntity, Long>{
 	List<MediaFileEntity> findAllByOrderByCreatedAtDesc();
+	
 	List<MediaFileEntity> findByFolder(String folder);
+	
+	List<MediaFileEntity> findByFolderIgnoreCaseOrderByIdDesc(String folder);
 }

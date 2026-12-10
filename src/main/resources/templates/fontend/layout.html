@@ -193,7 +193,7 @@
             <div class="order-2 md:order-3 flex items-center gap-4">
                 <!-- 1. KHỐI ĐĂNG NHẬP | ĐĂNG KÝ (Chỉ hiện khi CHƯA đăng nhập: session.user == null) -->
                 <div th:if="${session.user == null}" id="guest-account-box" class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 bg-slate-100 rounded-full border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                   d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
@@ -211,8 +211,11 @@
 
                 <!-- 2. KHỐI HIỂN THỊ USERNAME (Chỉ hiện khi ĐÃ đăng nhập: session.user != null) -->
                 <div th:if="${session.user != null}" id="logged-in-account-box" class="relative group flex items-center gap-2.5 cursor-pointer py-1">
-                    <div class="w-10 h-10 bg-slate-900 text-white flex items-center justify-center shrink-0 font-bold text-sm">
-                        <i class="fa-solid fa-user-check"></i>
+                    <div class="w-10 h-10 bg-slate-100 rounded-full border border-slate-200 text-slate-700 flex items-center justify-center shrink-0 font-bold text-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
                     </div>
 
                     <div class="hidden sm:block text-left leading-tight">
@@ -250,7 +253,7 @@
 
                 <!-- Nút Giỏ hàng (Chỉ Icon to + Badge góc trên) -->
                 <button type="button" onclick="toggleCart(true)" aria-label="Giỏ hàng"
-                    class="relative ml-[40px] w-11 h-11 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 transition cursor-pointer">
+                    class="relative ml-[40px] w-11 h-11 flex items-center justify-center rounded-full border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-900 transition cursor-pointer">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="9" cy="21" r="1" />
                         <circle cx="20" cy="21" r="1" />

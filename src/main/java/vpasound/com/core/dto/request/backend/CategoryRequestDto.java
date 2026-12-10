@@ -21,4 +21,5 @@ public class CategoryRequestDto {
 	private Integer status;
 	private String metaKeywords;
 	private String homePosition;
+	private String urlImage;
 }

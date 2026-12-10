@@ -1,4 +1,5 @@
 let activeEditor = '#editorDescription';
+let activeMediaTarget = null; // Lưu thông tin ô input ảnh đại diện khi mở từ input file
 let modalMediaList = [];
 let modalSelectedUrls = new Set();
 
@@ -41,7 +42,7 @@ function initCustomEditor(selector) {
 
             const toolbarEl = editor.ui.view.toolbar.element;
 
-            // Bắt sự kiện khi bấm vào nút Insert Media (mediaEmbed) HOẶC Insert Image (uploadImage)
+            // Bắt sự kiện khi bấm vào nút Insert Media hoặc Insert Image
             const mediaButtons = toolbarEl.querySelectorAll(
                 'button[data-cke-tooltip-text="media" i], button[data-cke-tooltip-text*="phương tiện" i], .ck-file-dialog-button'
             );
@@ -49,23 +50,47 @@ function initCustomEditor(selector) {
             mediaButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    e.stopPropagation(); // Chặn hành vi mặc định của CKEditor
-                    activeEditor = editor; // Ghi nhớ chính xác khung soạn thảo nào vừa bấm nút
+                    e.stopPropagation();
+                    activeMediaTarget = null; // Reset target input file vì đang mở từ CKEditor
+                    activeEditor = editor;
                     openMediaModal();
-                }, true); // Bắt ở pha capture để chặn trước CKEditor
+                }, true);
             });
         })
         .catch(error => console.error('Lỗi khởi tạo CKEditor:', error));
 }
 
-// Khởi tạo cho cả 2 ô mô tả trong form của bạn
+// Khởi tạo cho cả 2 ô mô tả trong form
 document.addEventListener('DOMContentLoaded', () => {
     initCustomEditor('#editorShort');      
     initCustomEditor('#editorDescription');
 });
 
+// --- HÀM MỞ MEDIA GALLERY TỪ INPUT FILE (ẢNH ĐẠI DIỆN / THUMBNAIL) ---
+function openMediaGalleryForField(hiddenInputId, previewImgId, previewBoxId, fileNameTextId, defaultFolder = null) {
+    activeMediaTarget = {
+        inputId: hiddenInputId,
+        imgId: previewImgId,
+        boxId: previewBoxId,
+        textId: fileNameTextId,
+        folder: defaultFolder
+    };
+    openMediaModal(defaultFolder);
+}
+
+// --- HÀM XÓA ẢNH ĐÃ CHỌN Ở Ô INPUT FILE ---
+function clearSelectedMedia(hiddenInputId, previewBoxId, fileNameTextId) {
+    const hiddenInput = document.getElementById(hiddenInputId);
+    const previewBox = document.getElementById(previewBoxId);
+    const fileNameText = document.getElementById(fileNameTextId);
+
+    if (hiddenInput) hiddenInput.value = '';
+    if (previewBox) previewBox.classList.add('hidden');
+    if (fileNameText) fileNameText.textContent = 'Chưa chọn tệp nào';
+}
+
 // --- CÁC HÀM XỬ LÝ POPUP MEDIA GALLERY ---
-async function openMediaModal() {
+async function openMediaModal(folderName = null) {
     const modal = document.getElementById('mediaGalleryModal');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -74,7 +99,12 @@ async function openMediaModal() {
     updateModalSelectionUI();
 
     try {
-        const res = await fetch('/api/media');
+        // Nếu có truyền folderName -> gọi API lọc theo đúng thư mục Category
+        const apiUrl = folderName 
+            ? `/api/media?folder=${encodeURIComponent(folderName)}` 
+            : '/api/media';
+            
+        const res = await fetch(apiUrl);
         modalMediaList = await res.json();
         renderModalGrid();
     } catch (err) {
@@ -86,6 +116,7 @@ function closeMediaModal() {
     const modal = document.getElementById('mediaGalleryModal');
     modal.classList.add('hidden');
     modal.classList.remove('flex');
+    activeMediaTarget = null; // Luôn reset target khi đóng modal
 }
 
 function renderModalGrid() {
@@ -119,6 +150,10 @@ function toggleModalImage(url) {
     if (modalSelectedUrls.has(url)) {
         modalSelectedUrls.delete(url);
     } else {
+        // Nếu đang mở từ ô Input Ảnh đại diện -> chỉ cho phép chọn 1 ảnh duy nhất
+        if (activeMediaTarget) {
+            modalSelectedUrls.clear();
+        }
         modalSelectedUrls.add(url);
     }
     updateModalSelectionUI();
@@ -131,11 +166,30 @@ function updateModalSelectionUI() {
     document.getElementById('btnInsertSelected').disabled = (count === 0);
 }
 
-// Chèn các ảnh đã chọn vào đúng khung CKEditor đang mở
+// Xác nhận chèn ảnh: Tự động phân luồng vào Input File hoặc CKEditor
 function insertSelectedImagesToEditor() {
     if (modalSelectedUrls.size === 0) return;
 
-    // 1. Đảm bảo luôn lấy được đúng instance của CKEditor đang mở trên trang
+    const urls = Array.from(modalSelectedUrls);
+
+    // TRƯỜNG HỢP 1: MỞ TỪ Ô INPUT FILE (ẢNH ĐẠI DIỆN / THUMBNAIL)
+    if (activeMediaTarget) {
+        const selectedUrl = urls[0];
+        const hiddenInput = document.getElementById(activeMediaTarget.inputId);
+        const previewImg = document.getElementById(activeMediaTarget.imgId);
+        const previewBox = document.getElementById(activeMediaTarget.boxId);
+        const fileNameText = document.getElementById(activeMediaTarget.textId);
+
+        if (hiddenInput) hiddenInput.value = selectedUrl;
+        if (previewImg) previewImg.src = selectedUrl;
+        if (previewBox) previewBox.classList.remove('hidden');
+        if (fileNameText) fileNameText.textContent = selectedUrl.split('/').pop();
+
+        closeMediaModal();
+        return;
+    }
+
+    // TRƯỜNG HỢP 2: MỞ TỪ CKEDITOR 5
     let editor = activeEditor;
     if (!editor) {
         const ckEl = document.querySelector('.ck-editor');
@@ -149,26 +203,18 @@ function insertSelectedImagesToEditor() {
         return;
     }
 
-    const urls = Array.from(modalSelectedUrls);
-
     try {
-        // Cách 1: Dùng command chuẩn 'insertImage' của CKEditor 5
         if (editor.commands.get('insertImage')) {
             editor.execute('insertImage', { source: urls });
-        } 
-        // Cách 2: Dùng command 'imageInsert' (một số bản CDN cũ dùng tên này)
-        else if (editor.commands.get('imageInsert')) {
+        } else if (editor.commands.get('imageInsert')) {
             editor.execute('imageInsert', { source: urls });
-        } 
-        // Cách 3: Chèn trực tiếp chuỗi HTML thẻ <img> vào vị trí con trỏ (chạy 100% mọi phiên bản)
-        else {
+        } else {
             const htmlImages = urls.map(url => `<figure class="image"><img src="${url}" alt="product image"></figure>`).join('');
             const viewFragment = editor.data.processor.toView(htmlImages);
             const modelFragment = editor.data.toModel(viewFragment);
             editor.model.insertContent(modelFragment, editor.model.document.selection);
         }
 
-        // Đưa con trỏ focus lại vào CKEditor sau khi chèn
         editor.editing.view.focus();
     } catch (error) {
         console.error('Lỗi khi chèn ảnh vào CKEditor:', error);
@@ -176,7 +222,6 @@ function insertSelectedImagesToEditor() {
 
     closeMediaModal();
 }
-
 
 // Upload ảnh mới trực tiếp từ trong Popup lên /api/media/upload
 async function handleModalUpload(event) {
@@ -195,7 +240,6 @@ async function handleModalUpload(event) {
             body: formData
         });
         if (res.ok) {
-            // Tải lại danh sách ảnh trong popup sau khi upload xong
             const listRes = await fetch('/api/media');
             modalMediaList = await listRes.json();
             renderModalGrid();
