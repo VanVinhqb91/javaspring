@@ -75,4 +75,9 @@ public class OrderEntity {
 	
 	@Column(name = "receiver_email")
 	public String receiverEmail;
+	
+	@jakarta.persistence.OneToMany(fetch = jakarta.persistence.FetchType.LAZY)
+	@jakarta.persistence.JoinColumn(name = "order_id", referencedColumnName = "id", insertable = false, updatable = false)
+	public java.util.List<OrderItemEntity> items;
+
 }

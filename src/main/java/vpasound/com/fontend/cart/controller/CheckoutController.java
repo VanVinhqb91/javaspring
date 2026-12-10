@@ -23,13 +23,16 @@ import vpasound.com.core.entity.AddressProvinceEntity;
 import vpasound.com.core.entity.AddressWardEntity;
 import vpasound.com.core.entity.OrderEntity;
 import vpasound.com.core.entity.OrderItemEntity;
+import vpasound.com.core.entity.UserEntity;
 import vpasound.com.core.helper.AddressSnapshot;
+import vpasound.com.core.helper.FormatPriceVnd;
 import vpasound.com.core.repository.AddressDistrictRepository;
 import vpasound.com.core.repository.AddressProvinceRepository;
 import vpasound.com.core.repository.AddressWardRepository;
 import vpasound.com.core.repository.OrderItemRepository;
 import vpasound.com.core.repository.OrderRepository;
 import vpasound.com.core.repository.ProductRepository;
+import vpasound.com.core.repository.UserRepository;
 import vpasound.com.fontend.home.service.TelegramSmsService;
 
 @Controller
@@ -44,6 +47,8 @@ public class CheckoutController {
     private final AddressDistrictRepository districtRepository;
     private final AddressWardRepository wardRepository;
     private final TelegramSmsService telegramSmsService;
+    private final UserRepository userRepository;
+    private final FormatPriceVnd formatPriceVnd;
 
     private static final String CART_SESSION_KEY = "VPA_CART";
 
@@ -53,8 +58,8 @@ public class CheckoutController {
     }
 
     // 1. Hiển thị trang Thanh toán (/thanh-toan)
-    @GetMapping("/thanh-toan")
-    public String showCheckoutPage(HttpSession session, Model model) {
+    @GetMapping("/thanh-toaned")
+    public String showCheckoutPaged(HttpSession session, Model model) {
         Map<Long, ResponseCartItem> cart = getCartMap(session);
         if (cart == null || cart.isEmpty()) {
             return "redirect:/danh-muc";
@@ -71,6 +76,48 @@ public class CheckoutController {
 
         return "fontend/cart/checkout";
     }
+    
+ // 1. Hiển thị trang Thanh toán (/thanh-toan)
+    @GetMapping("/thanh-toan")
+    public String showCheckoutPage(HttpSession session, Model model) {
+        Map<Long, ResponseCartItem> cart = getCartMap(session);
+        if (cart == null || cart.isEmpty()) {
+            return "redirect:/danh-muc";
+        }
+
+        List<ResponseCartItem> items = new ArrayList<>(cart.values());
+        int totalQuantity = items.stream().mapToInt(ResponseCartItem::getQty).sum();
+        long totalAmount = items.stream().mapToLong(ResponseCartItem::getSubTotal).sum();
+
+        model.addAttribute("cartItems", items);
+        model.addAttribute("totalQuantity", totalQuantity);
+        model.addAttribute("totalAmount", totalAmount);
+        model.addAttribute("provinces", addressService.getAllProvinces());
+
+        // Lấy thông tin User & AddressSnapshot mới nhất từ DB nếu đã đăng nhập
+        UserEntity sessionUser = (UserEntity) session.getAttribute("user");
+        if (sessionUser != null) {
+            UserEntity freshUser = userRepository.findById(sessionUser.getId()).orElse(sessionUser);
+            session.setAttribute("user", freshUser);
+            model.addAttribute("loggedUser", freshUser);
+
+            // Nếu user đã lưu AddressSnapshot -> Nạp sẵn danh sách Quận/Huyện & Phường/Xã để chọn ngay trên HTML
+            if (freshUser.getAddress() != null) {
+                AddressSnapshot addr = freshUser.getAddress();
+                model.addAttribute("savedAddr", addr);
+
+                if (addr.getProvinceId() != null) {
+                    model.addAttribute("districts", addressService.getDistrictsByProvince(addr.getProvinceId().longValue()));
+                }
+                if (addr.getDistrictId() != null) {
+                    model.addAttribute("wards", addressService.getWardsByDistrict(addr.getDistrictId().longValue()));
+                }
+            }
+        }
+
+        return "fontend/cart/checkout";
+    }
+
 
     // 2. Xử lý Submit Đặt hàng
     @PostMapping("/thanh-toan")
@@ -145,6 +192,10 @@ public class CheckoutController {
 
         // Sinh mã đơn hàng duy nhất theo ID vừa lưu
         Integer orderCode = 100000 + savedOrder.getId().intValue();
+        
+        String orderOldString = "#" + orderCode.toString();
+        String totalPriceString = formatPriceVnd.formatPrice(savedOrder.getFinalPrice());
+        
         savedOrder.setOrderCode(orderCode);
         orderRepository.save(savedOrder);
 
@@ -165,9 +216,9 @@ public class CheckoutController {
             orderItemRepository.save(orderItem);
         }
         
-        // Thông báo qua Telegram Bot khi có đơn hàng mới
+     // Thông báo qua Telegram Bot khi có đơn hàng mới
         CompletableFuture.runAsync(() -> {
-        	telegramSmsService.sendNotificationSms("Đơn hàng mới", "#"+orderCode, savedOrder.getFinalPrice().toString());
+        	telegramSmsService.sendNotificationSms("Đơn hàng mới", orderOldString, totalPriceString);
         });
         
         // Xóa giỏ hàng khỏi Session sau khi đặt hàng thành công

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://ultraq.net.nz"
+      layout:decorate="~{fontend/layout}">
+<head>
+    <title>Đơn hàng của tôi - VPA Sound &amp; Lighting</title>
+</head>
+<body>
+<div layout:fragment="content" class="bg-[#f8f9fa] min-h-screen pb-16 text-slate-800">
+
+    <!-- BREADCRUMB -->
+    <div class="bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-xs text-slate-500">
+            <nav class="flex items-center gap-2">
+                <a th:href="@{/}" class="hover:text-brand-red transition">Trang chủ</a>
+                <span class="text-slate-300">/</span>
+                <a th:href="@{/tai-khoan}" class="hover:text-brand-red transition">Tài khoản</a>
+                <span class="text-slate-300">/</span>
+                <span class="font-bold text-slate-900">Đơn hàng của tôi</span>
+            </nav>
+            <span class="hidden sm:inline font-mono text-[11px] text-slate-400">MY ORDERS HISTORY</span>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 pt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- CỘT TRÁI (3 CỘT): SIDEBAR MENU TÀI KHOẢN -->
+            <aside class="lg:col-span-3 bg-white border border-slate-200 shadow-2xs">
+                <div class="p-5 bg-slate-950 text-white border-b-4 border-b-brand-red">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 block">Thành viên VPA Sound</span>
+                    <h2 class="text-base font-extrabold uppercase mt-1 truncate"
+                        th:text="${!#strings.isEmpty(user.username) ? user.username : (!#strings.isEmpty(user.username) ? user.username : user.email)}">
+                        Thành viên VPA Sound
+                    </h2>
+                    <span class="text-xs text-slate-400 font-mono block truncate mt-0.5" th:text="${user.email}">email@example.com</span>
+                </div>
+
+                <nav class="divide-y divide-slate-100 text-xs font-bold uppercase tracking-wider">
+                    <a th:href="@{/tai-khoan}"
+                       class="flex items-center gap-3 px-5 py-3.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red border-l-4 border-l-transparent transition">
+                        <i class="fa-regular fa-id-card w-4"></i>
+                        <span>Thông tin tài khoản</span>
+                    </a>
+                    <a th:href="@{/tai-khoan/don-hang}"
+                       class="flex items-center gap-3 px-5 py-3.5 bg-red-50 text-brand-red border-l-4 border-l-brand-red">
+                        <i class="fa-solid fa-box w-4"></i>
+                        <span>Đơn hàng của tôi</span>
+                    </a>
+                    <a th:href="@{/fontend/logout}"
+                       class="flex items-center gap-3 px-5 py-3.5 text-slate-500 hover:bg-red-50 hover:text-red-600 border-l-4 border-l-transparent transition">
+                        <i class="fa-solid fa-right-from-bracket w-4"></i>
+                        <span>Đăng xuất</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- CỘT PHẢI (9 CỘT): DANH SÁCH ĐƠN HÀNG (THÔNG TIN TRÊN - SẢN PHẨM DƯỚI) -->
+            <div class="lg:col-span-9 space-y-6">
+
+                <!-- Tiêu đề đầu trang -->
+                <div class="bg-white border border-slate-200 px-6 py-4 flex items-center justify-between shadow-2xs">
+                    <div>
+                        <h1 class="text-base font-extrabold uppercase tracking-wider text-slate-900">
+                            Đơn Hàng Của Tôi ([[${orders != null ? orders.size() : 0}]])
+                        </h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Theo dõi trạng thái xử lý, vận chuyển và chi tiết thiết bị đã đặt mua</p>
+                    </div>
+                    <a th:href="@{/danh-muc}"
+                       class="bg-slate-900 hover:bg-brand-red text-white text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 transition">
+                        + Mua thêm thiết bị
+                    </a>
+                </div>
+
+                <!-- Trạng thái chưa có đơn hàng -->
+                <div th:if="${orders == null or orders.isEmpty()}" class="bg-white border border-slate-200 p-12 text-center space-y-3">
+                    <p class="text-sm font-bold text-slate-800 uppercase">Bạn chưa có đơn hàng nào trên hệ thống</p>
+                    <p class="text-xs text-slate-500">Khám phá các dòng củ loa rời, loa thùng, cục đẩy và bàn mixer chính hãng tại VPA Sound.</p>
+                    <a th:href="@{/danh-muc}"
+                       class="inline-block bg-brand-red hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider px-6 py-2.5 transition">
+                        Xem Danh Mục Thiết Bị
+                    </a>
+                </div>
+
+                <!-- VÒNG LẶP TỪNG ĐƠN HÀNG -->
+                <div th:if="${orders != null and !orders.isEmpty()}" class="space-y-6">
+                    <article th:each="ord : ${orders}"
+                             class="bg-white border border-slate-300 shadow-2xs overflow-hidden">
+                        
+                        <!-- PHẦN TRÊN: THÔNG TIN CHUNG CỦA ĐƠN HÀNG -->
+                        <div class="text-black px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-4 text-xs">
+                                <div>
+                                    <span class="text-[10px] uppercase block">Mã đơn hàng</span>
+                                    <strong class="font-mono text-sm font-black">
+                                        #[[${ord.orderCode != null ? ord.orderCode : ord.id}]]
+                                    </strong>
+                                </div>
+                                <span>|</span>
+                                <div>
+                                    <span class="text-[10px] uppercase block">Ngày đặt hàng</span>
+                                    <span class="font-mono font-semibold"
+                                          th:text="${ord.createdAt != null ? #dates.format(ord.createdAt, 'dd/MM/yyyy HH:mm') : 'Đang cập nhật'}">
+                                    </span>
+                                </div>
+                                <span class="hidden sm:inline">|</span>
+                                <div class="hidden sm:block">
+                                    <span class="text-[10px] uppercase block">Người nhận</span>
+                                    <span class="font-bold">[[${ord.receiverName}]] • [[${ord.receiverPhone}]]</span>
+                                </div>
+                            </div>
+
+                            <!-- Trạng thái đơn hàng -->
+                            <div>
+                                <span class="px-3 py-1 bg-white text-slate-950 border border-slate-200 font-extrabold text-[11px] uppercase tracking-wider">
+                                    [[${ord.status}]]
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin địa chỉ & thanh toán tóm tắt -->
+                        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <div>
+                                <strong class="text-slate-800">Địa chỉ giao hàng:</strong>
+                                <th:block th:if="${ord.shippingAddress != null}">
+                                    <span>[[${ord.shippingAddress.fullAddress}]]</span><span th:if="${ord.shippingAddress.provinceName != null}">, [[${ord.shippingAddress.provinceName}]]</span>
+                                </th:block>
+                                <span th:if="${ord.shippingAddress == null}">Nhận tại cửa hàng / Đang cập nhật</span>
+                            </div>
+                            <div class="font-mono text-[11px]">
+                                Thanh toán: <strong>[[${ord.paymentMethod == 1 ? 'COD Thanh toán nhận hàng' : 'Chuyển khoản qua ngân hàng'}]]</strong>
+                            </div>
+                        </div>
+
+                        <!-- PHẦN DƯỚI: LIỆT KÊ TẤT CẢ SẢN PHẨM TRONG ĐƠN HÀNG -->
+                        <div class="divide-y divide-slate-100" th:if="${ord.items != null and !ord.items.isEmpty()}">
+                            <div th:each="item : ${ord.items}"
+                                 class="px-5 py-3.5 flex items-center justify-between gap-4 transition">
+                                
+                                <!-- Ảnh & Tên thiết bị -->
+                                <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                                    <a th:href="${item.product != null ? '/san-pham/' + item.product.slug + '-sid' + item.product.id + '.html' : '#'}"
+                                       class="w-16 h-16 bg-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0">
+                                        <img th:src="${item.product != null and !#strings.isEmpty(item.product.urlImage) ? item.product.urlImage : '/images/no-image.png'}"
+                                             th:alt="${item.productName}"
+                                             onerror="this.onerror=null; this.src='/images/no-image.png';"
+                                             class="max-w-full max-h-full object-contain">
+                                    </a>
+                                    <div class="min-w-0">
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 line-clamp-2 hover:text-brand-red transition">
+                                            <a th:href="${item.product != null ? '/san-pham/' + item.product.slug + '-sid' + item.product.id + '.html' : '#'}"
+                                               th:text="${!#strings.isEmpty(item.productName) ? item.productName : 'Thiết bị #' + item.productId}">
+                                                Tên thiết bị âm thanh
+                                            </a>
+                                        </h3>
+                                        <div class="flex flex-wrap items-center gap-3 mt-1 text-[11px] text-slate-500 font-mono">
+                                            <span th:if="${!#strings.isEmpty(item.productSku)}">SKU: [[${item.productSku}]]</span>
+                                            <span>Đơn giá: <strong class="text-slate-700" th:text="${#numbers.formatInteger(item.price ?: 0, 1, 'POINT') + ' đ'}"></strong></span>
+                                            <span class="bg-slate-100 border border-slate-200 px-1.5 py-0.5 font-bold text-slate-900">
+                                                x[[${item.quantity}]]
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Thành tiền từng dòng sản phẩm -->
+                                <div class="text-right shrink-0">
+                                    <span class="text-[10px] text-slate-400 block uppercase">Thành tiền</span>
+                                    <strong class="text-xs sm:text-sm font-extrabold text-slate-900"
+                                            th:text="${#numbers.formatInteger(item.subtotal != null ? item.subtotal : ((item.price ?: 0) * (item.quantity ?: 1)), 1, 'POINT') + ' đ'}">
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer tổng tiền đơn hàng -->
+                        <div class="px-5 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-[11px] text-slate-500">
+                                Hỗ trợ kỹ thuật &amp; bảo hành: <strong class="text-slate-800">0901 139 401</strong>
+                            </span>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-xs font-bold uppercase text-slate-600">Tổng thanh toán:</span>
+                                <span class="text-base sm:text-lg font-black text-brand-red"
+                                      th:text="${#numbers.formatInteger(ord.totalPrice ?: 0, 1, 'POINT') + ' đ'}">
+                                </span>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

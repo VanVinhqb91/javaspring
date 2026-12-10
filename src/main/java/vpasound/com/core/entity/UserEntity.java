@@ -8,6 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,6 +19,8 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import vpasound.com.core.helper.AddressConverter;
+import vpasound.com.core.helper.AddressSnapshot;
 
 @Entity
 @Table(name = "customer_users")
@@ -41,6 +44,9 @@ public class UserEntity implements UserDetails{
 	
 	@Column(name = "password")
 	private String password;
+	
+	@Column(name = "phone")
+	private String phone;
 	
 	@Column(name = "image")
 	private String image;
@@ -66,7 +72,9 @@ public class UserEntity implements UserDetails{
 
     @Override
     public String getUsername() {
-        return this.email; // Hoặc return this.username tùy thuộc bạn dùng trường nào để đăng nhập
+    	if (this.username == null)
+    		return this.email;
+    	return this.username;
     }
 
     @Override
@@ -89,4 +97,8 @@ public class UserEntity implements UserDetails{
         // Nếu status = 1 là hoạt động, bạn có thể viết: return this.status == 1;
         return true; 
     }
+    
+    @Column(name = "address", columnDefinition = "json")
+    @Convert(converter = AddressConverter.class)
+    private AddressSnapshot address;
 }

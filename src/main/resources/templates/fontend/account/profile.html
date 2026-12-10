@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://ultraq.net.nz"
+      layout:decorate="~{fontend/layout}">
+<head>
+    <title>Thông tin tài khoản - VPA Sound &amp; Lighting</title>
+</head>
+<body>
+<div layout:fragment="content" class="bg-[#f8f9fa] min-h-screen pb-16 text-slate-800">
+
+    <!-- BREADCRUMB -->
+    <div class="bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between text-xs text-slate-500">
+            <nav class="flex items-center gap-2">
+                <a th:href="@{/}" class="hover:text-brand-red transition">Trang chủ</a>
+                <span class="text-slate-300">/</span>
+                <span class="font-bold text-slate-900">Tài khoản thành viên</span>
+            </nav>
+            <span class="hidden sm:inline font-mono text-[11px] text-slate-400">VPA SOUND CUSTOMER PORTAL</span>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 pt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- CỘT TRÁI (3 CỘT): SIDEBAR MENU TÀI KHOẢN -->
+            <aside class="lg:col-span-3 bg-white border border-slate-200 shadow-2xs">
+                <div class="p-5 bg-slate-950 text-white border-b-4 border-b-brand-red">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400 block">Thành viên VPA Sound</span>
+                    <h2 class="text-base font-extrabold uppercase mt-1 truncate" th:text="${user.username}">Nguyễn Văn A</h2>
+                    <span class="text-xs text-slate-400 font-mono block truncate mt-0.5" th:text="${user.email}">email@example.com</span>
+                </div>
+
+                <nav class="divide-y divide-slate-100 text-xs font-bold uppercase tracking-wider">
+                    <a th:href="@{/tai-khoan}"
+                       class="flex items-center gap-3 px-5 py-3.5 bg-red-50 text-brand-red border-l-4 border-l-brand-red">
+                        <i class="fa-regular fa-id-card w-4"></i>
+                        <span>Thông tin tài khoản</span>
+                    </a>
+                    <a th:href="@{/tai-khoan/don-hang}"
+                       class="flex items-center gap-3 px-5 py-3.5 text-slate-700 hover:bg-slate-50 hover:text-brand-red border-l-4 border-l-transparent transition">
+                        <i class="fa-solid fa-box w-4"></i>
+                        <span>Đơn hàng của tôi</span>
+                    </a>
+                    <a th:href="@{/fontend/logout}"
+                       class="flex items-center gap-3 px-5 py-3.5 text-slate-500 hover:bg-red-50 hover:text-red-600 border-l-4 border-l-transparent transition">
+                        <i class="fa-solid fa-right-from-bracket w-4"></i>
+                        <span>Đăng xuất</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- CỘT PHẢI (9 CỘT): FORM CẬP NHẬT HỒ SƠ & ĐỔI MẬT KHẨU -->
+            <div class="lg:col-span-9 space-y-6">
+
+                <!-- Thông báo -->
+                <div th:if="${successMessage}" class="p-4 bg-emerald-50 border-l-4 border-l-emerald-600 text-emerald-800 text-xs font-bold">
+                    [[${successMessage}]]
+                </div>
+                <div th:if="${errorMessage}" class="p-4 bg-red-50 border-l-4 border-l-brand-red text-red-700 text-xs font-bold">
+                    [[${errorMessage}]]
+                </div>
+
+                <!-- KHỐI 1: THÔNG TIN CÁ NHÂN -->
+                <section class="bg-white border border-slate-200 p-6 shadow-2xs">
+                    <div class="pb-3 mb-5 border-b border-slate-200 flex items-center justify-between">
+                        <h1 class="text-base font-extrabold uppercase tracking-wider text-slate-900">
+                            Thông Tin Cá Nhân &amp; Địa Chỉ Nhận Hàng
+                        </h1>
+                        <span class="font-mono text-[11px] text-slate-400">ACCOUNT PROFILE</span>
+                    </div>
+
+                    <form th:action="@{/tai-khoan/update-profile}" method="post" class="space-y-4 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Họ và tên <span class="text-brand-red">*</span></label>
+                                <input type="text" name="fullName" required th:value="${user.username ?: user.username}"
+                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Email đăng nhập (Cố định)</label>
+                                <input type="email" th:value="${user.email}" readonly
+                                       class="w-full border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-mono text-slate-500 cursor-not-allowed">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Số điện thoại / Zalo</label>
+                                <input type="tel" name="phone" th:value="${user.phone}" placeholder="VD: 0901 139 401"
+                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Địa chỉ giao nhận thiết bị</label>
+                                <div class="flex items-stretch gap-2">
+                                    <div id="displayFullAddress"
+                                         class="flex-1 border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 font-medium min-h-[42px] flex items-center">
+                                        <span th:if="${user.address != null and !#strings.isEmpty(user.address.fullAddress)}"
+                                              th:text="${user.address.fullAddress}">
+                                        </span>
+                                        <span th:if="${user.address == null or #strings.isEmpty(user.address.fullAddress)}"
+                                              class="text-slate-400 italic text-xs">
+                                            Chưa thiết lập địa chỉ giao hàng mặc định
+                                        </span>
+                                    </div>
+                                    <button type="button" onclick="openAddressModal()"
+                                            class="bg-slate-900 hover:bg-brand-red text-white font-bold text-xs px-4 uppercase tracking-wider shrink-0 transition cursor-pointer">
+                                        Edit Address
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex justify-end">
+                            <button type="submit"
+                                    class="bg-slate-900 hover:bg-brand-red text-white font-extrabold text-xs uppercase tracking-wider px-6 py-3 transition cursor-pointer">
+                                Lưu Thay Đổi Hồ Sơ
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- POPUP MODAL CHỌN ĐỊA CHỈ TỈNH / QUẬN / PHƯỜNG (100% GÓC VUÔNG SẮC NÉT) -->
+                    <div id="userAddressModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+                        <div class="bg-white border border-slate-300 w-full max-w-lg shadow-2xl">
+                            
+                            <!-- Header Modal -->
+                            <div class="bg-slate-950 text-white px-5 py-3.5 border-b-2 border-b-brand-red flex items-center justify-between">
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider">Cập Nhật Địa Chỉ Giao Nhận</h3>
+                                <button type="button" onclick="closeAddressModal()" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">✕</button>
+                            </div>
+
+                            <form onsubmit="submitUserAddress(event)" class="p-5 space-y-4 text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block font-bold text-slate-700 mb-1">Tỉnh / Thành phố <span class="text-brand-red">*</span></label>
+                                        <select id="addrProvince" required onchange="onProvinceChange()"
+                                                class="w-full border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold focus:outline-none focus:border-brand-red">
+                                            <option value="">-- Chọn Tỉnh/TP --</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block font-bold text-slate-700 mb-1">Quận / Huyện <span class="text-brand-red">*</span></label>
+                                        <select id="addrDistrict" required onchange="onDistrictChange()" disabled
+                                                class="w-full border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold disabled:bg-slate-100 focus:outline-none focus:border-brand-red">
+                                            <option value="">-- Chọn Quận/Huyện --</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block font-bold text-slate-700 mb-1">Phường / Xã <span class="text-brand-red">*</span></label>
+                                        <select id="addrWard" required disabled
+                                                class="w-full border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold disabled:bg-slate-100 focus:outline-none focus:border-brand-red">
+                                            <option value="">-- Chọn Phường/Xã --</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Số nhà, tên đường cụ thể <span class="text-brand-red">*</span></label>
+                                    <input type="text" id="addrDetail" required
+                                           th:value="${user.address != null ? user.address.detailAddress : ''}"
+                                           placeholder="VD: 126 Bùi Thị Xuân"
+                                           class="w-full border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:border-brand-red">
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+                                    <button type="button" onclick="closeAddressModal()"
+                                            class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold uppercase cursor-pointer">
+                                        Hủy
+                                    </button>
+                                    <button id="saveAddrBtn" type="submit"
+                                            class="px-5 py-2 bg-brand-red hover:bg-red-700 text-white font-extrabold uppercase tracking-wider cursor-pointer">
+                                        Lưu Địa Chỉ
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KHỐI 2: ĐỔI MẬT KHẨU -->
+                <section class="bg-white border border-slate-200 p-6 shadow-2xs">
+                    <div class="pb-3 mb-5 border-b border-slate-200 flex items-center justify-between">
+                        <h2 class="text-base font-extrabold uppercase tracking-wider text-slate-900">
+                            Đổi Mật Khẩu Bảo Mật
+                        </h2>
+                        <span class="font-mono text-[11px] text-slate-400">SECURITY</span>
+                    </div>
+
+                    <form th:action="@{/tai-khoan/change-password}" method="post" class="space-y-4 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Mật khẩu hiện tại <span class="text-brand-red">*</span></label>
+                                <input type="password" name="currentPassword" required
+                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Mật khẩu mới (≥ 6 ký tự) <span class="text-brand-red">*</span></label>
+                                <input type="password" name="newPassword" required minlength="6"
+                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">Nhập lại mật khẩu mới <span class="text-brand-red">*</span></label>
+                                <input type="password" name="confirmPassword" required minlength="6"
+                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex justify-end">
+                            <button type="submit"
+                                    class="bg-brand-red hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider px-6 py-3 transition cursor-pointer">
+                                Cập Nhật Mật Khẩu
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        const savedAddress = /*[[${user.address}]]*/ null;
+        let provincesLoaded = false;
+
+        async function openAddressModal() {
+            const modal = document.getElementById('userAddressModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!provincesLoaded) {
+                await loadProvinces();
+                provincesLoaded = true;
+            }
+        }
+
+        function closeAddressModal() {
+            const modal = document.getElementById('userAddressModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function loadProvinces() {
+            const provSelect = document.getElementById('addrProvince');
+            const res = await fetch('/api/v1/address/provinces');
+            const list = await res.json();
+
+            provSelect.innerHTML = '<option value="">-- Chọn Tỉnh/TP --</option>';
+            list.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                provSelect.appendChild(opt);
+            });
+
+            // Nếu user đã có địa chỉ lưu sẵn -> tự động chọn lại đúng Tỉnh -> Huyện -> Xã
+            if (savedAddress && savedAddress.provinceId) {
+                provSelect.value = savedAddress.provinceId;
+                await onProvinceChange(savedAddress.districtId, savedAddress.wardId);
+            }
+        }
+
+        async function onProvinceChange(preselectDistrictId = null, preselectWardId = null) {
+            const provId = document.getElementById('addrProvince').value;
+            const distSelect = document.getElementById('addrDistrict');
+            const wardSelect = document.getElementById('addrWard');
+
+            distSelect.innerHTML = '<option value="">-- Chọn Quận/Huyện --</option>';
+            wardSelect.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+            wardSelect.disabled = true;
+
+            if (!provId) {
+                distSelect.disabled = true;
+                return;
+            }
+
+            const res = await fetch(`/api/v1/address/districts?province_id=${provId}`);
+            const list = await res.json();
+
+            list.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d.id;
+                opt.textContent = d.name;
+                distSelect.appendChild(opt);
+            });
+            distSelect.disabled = false;
+
+            if (preselectDistrictId) {
+                distSelect.value = preselectDistrictId;
+                await onDistrictChange(preselectWardId);
+            }
+        }
+
+        async function onDistrictChange(preselectWardId = null) {
+            const distId = document.getElementById('addrDistrict').value;
+            const wardSelect = document.getElementById('addrWard');
+
+            wardSelect.innerHTML = '<option value="">-- Chọn Phường/Xã --</option>';
+            if (!distId) {
+                wardSelect.disabled = true;
+                return;
+            }
+
+            const res = await fetch(`/api/v1/address/wards?district_id=${distId}`);
+            const list = await res.json();
+
+            list.forEach(w => {
+                const opt = document.createElement('option');
+                opt.value = w.id;
+                opt.textContent = w.name;
+                wardSelect.appendChild(opt);
+            });
+            wardSelect.disabled = false;
+
+            if (preselectWardId) {
+                wardSelect.value = preselectWardId;
+            }
+        }
+
+        function submitUserAddress(e) {
+            e.preventDefault();
+            const provSel = document.getElementById('addrProvince');
+            const distSel = document.getElementById('addrDistrict');
+            const wardSel = document.getElementById('addrWard');
+            const detail = document.getElementById('addrDetail').value.trim();
+
+            const provinceName = provSel.options[provSel.selectedIndex].text.trim();
+            const districtName = distSel.options[distSel.selectedIndex].text.trim();
+            const wardName = wardSel.options[wardSel.selectedIndex].text.trim();
+            const fullAddress = `${detail}, ${wardName}, ${districtName}, ${provinceName}`;
+
+            // Tạo object khớp 100% cấu trúc JSON yêu cầu
+            const snapshot = {
+                provinceId: Number(provSel.value),
+                districtId: Number(distSel.value),
+                wardId: Number(wardSel.value),
+                provinceName: provinceName,
+                districtName: districtName,
+                wardName: wardName,
+                detailAddress: detail,
+                fullAddress: fullAddress
+            };
+
+            const btn = document.getElementById('saveAddrBtn');
+            btn.disabled = true;
+            btn.textContent = 'ĐANG LƯU...';
+
+            fetch('/tai-khoan/update-address', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(snapshot)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Lỗi lưu địa chỉ');
+                return res.json();
+            })
+            .then(data => {
+                document.getElementById('displayFullAddress').innerHTML = 
+                    `<span class="text-slate-900 font-semibold">${data.fullAddress}</span>`;
+                // Cập nhật biến local để lần sau mở lại popup vẫn giữ đúng giá trị vừa chọn
+                window.savedAddress = snapshot; 
+                closeAddressModal();
+            })
+            .catch(() => alert('Không thể lưu địa chỉ, vui lòng thử lại!'))
+            .finally(() => {
+                btn.disabled = false;
+                btn.textContent = 'LƯU ĐỊA CHỈ';
+            });
+        }
+
+    </script>
+</div>
+</body>
+</html>

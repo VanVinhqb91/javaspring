@@ -9,9 +9,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" th:href="@{/css/fontend_chatbox.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -43,12 +44,12 @@
             }
         }
     </script>
-    
+
     <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
             const sortSelect = document.getElementById("sortSelect");
             if (sortSelect) {
-                sortSelect.addEventListener("change", function() {
+                sortSelect.addEventListener("change", function () {
                     const url = new URL(window.location.href);
                     url.searchParams.set('sort', this.value);
                     url.searchParams.set('page', '0');
@@ -56,9 +57,9 @@
                 });
             }
         });
-        
-        
-        
+
+
+
         // 1. Hàm tự động định dạng số thành chuẩn VNĐ (VD: 1500000 -> 1.500.000)
         function formatVndInput(input) {
             // Xóa bỏ tất cả ký tự không phải là số
@@ -75,21 +76,21 @@
         function handlePriceStep(event, input, step) {
             if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
                 event.preventDefault(); // Ngăn con trỏ chuột chạy về đầu/cuối dòng
-                
+
                 let currentVal = parseInt(input.value.replace(/\D/g, ''), 10) || 0;
                 if (event.key === 'ArrowUp') {
                     currentVal += step;
                 } else {
                     currentVal = Math.max(0, currentVal - step); // Không cho nhỏ hơn 0
                 }
-                
+
                 input.value = currentVal > 0 ? currentVal.toLocaleString('vi-VN') : '';
             } else if (event.key === 'Enter') {
                 event.preventDefault();
                 applyFilters();
             }
         }
-        
+
         // Hàm xử lý khi click nút ▲ / ▼ để tăng hoặc giảm 500.000đ
         function adjustPrice(inputId, delta) {
             const input = document.getElementById(inputId);
@@ -97,10 +98,10 @@
 
             // Lấy giá trị số hiện tại (bỏ dấu chấm), nếu trống thì tính là 0
             let currentVal = parseInt(input.value.replace(/\D/g, ''), 10) || 0;
-            
+
             // Cộng hoặc trừ bước nhảy (không cho nhỏ hơn 0)
             let newVal = Math.max(0, currentVal + delta);
-            
+
             // Định dạng lại theo tiền VNĐ (nếu về 0 thì trả về ô trống)
             input.value = newVal > 0 ? newVal.toLocaleString('vi-VN') : '';
         }
@@ -108,7 +109,7 @@
         // 3. Cập nhật hàm applyFilters() để lọc bỏ dấu chấm trước khi gửi số nguyên lên Server
         function applyFilters() {
             const url = new URL(window.location.href);
-            
+
             // Gom danh mục
             url.searchParams.delete('categoryIds');
             document.querySelectorAll('input[name="categoryIds"]:checked').forEach(cb => {
@@ -124,7 +125,7 @@
             // Gom khoảng giá (Xóa sạch dấu chấm để lấy số nguyên thuần gửi về Spring Boot)
             const rawMin = document.getElementById('minPriceInput')?.value.replace(/\D/g, '');
             const rawMax = document.getElementById('maxPriceInput')?.value.replace(/\D/g, '');
-            
+
             if (rawMin && parseInt(rawMin, 10) > 0) {
                 url.searchParams.set('minPrice', rawMin);
             } else {
@@ -172,13 +173,14 @@
             </a>
 
             <!-- SEARCH AUTO BY ELASTIC ('header_block_search_elastic') -->
-            <div class="flex-1 max-w-[440px] flex items-center py-1 pr-1.5 pl-[18px] border border-slate-200 transition duration-200 focus-within:bg-white focus-within:border-sky-600">
+            <div
+                class="flex-1 max-w-[440px] flex items-center py-1 pr-1.5 pl-[18px] border border-slate-200 transition duration-200 focus-within:bg-white focus-within:border-sky-600">
                 <form th:action="@{/tim-kiem}" method="get" class="relative flex w-full">
                     <input id="elastic-search-input" type="text" th:value="${keyword}" autocomplete="off"
-                           placeholder="Nhập từ khóa tìm kiếm ..."
-                           class="flex-1 border-none bg-transparent outline-none text-sm text-slate-900" />
+                        placeholder="Nhập từ khóa tìm kiếm ..."
+                        class="flex-1 border-none bg-transparent outline-none text-sm text-slate-900" />
                     <button type="submit"
-                            class="bg-slate-100 hover:bg-brand-dark text-black hover:text-white border-none py-2 px-[18px] font-semibold text-[13px] cursor-pointer transition">
+                        class="bg-slate-100 hover:bg-brand-dark text-black hover:text-white border-none py-2 px-[18px] font-semibold text-[13px] cursor-pointer transition">
                         <span>Tìm kiếm</span>
                     </button>
                     <ul id="elastic-suggestion-box"
@@ -189,22 +191,62 @@
 
             <!-- Account (Đăng nhập | Đăng ký) & Cart -->
             <div class="order-2 md:order-3 flex items-center gap-4">
-                <!-- Khối Đăng nhập | Đăng ký -->
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <!-- 1. KHỐI ĐĂNG NHẬP | ĐĂNG KÝ (Chỉ hiện khi CHƯA đăng nhập: session.user == null) -->
+                <div th:if="${session.user == null}" id="guest-account-box" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                         </svg>
                     </div>
                     <div class="hidden sm:block text-left leading-tight">
                         <span class="block text-[11px] text-slate-500 font-medium">Tài khoản</span>
                         <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-0.5">
-                            <button class="hover:text-brand-red transition" onclick="openAuthModal('login')">Đăng nhập</button>
+                            <button type="button" class="hover:text-brand-red transition cursor-pointer" onclick="openAuthModal('login')">Đăng nhập</button>
                             <span class="text-slate-300 font-normal">|</span>
-                            <button class="hover:text-brand-red transition" onclick="openAuthModal('register')">Đăng ký</button>
+                            <button type="button" class="hover:text-brand-red transition cursor-pointer" onclick="openAuthModal('register')">Đăng ký</button>
                         </div>
                     </div>
                 </div>
+
+                <!-- 2. KHỐI HIỂN THỊ USERNAME (Chỉ hiện khi ĐÃ đăng nhập: session.user != null) -->
+                <div th:if="${session.user != null}" id="logged-in-account-box" class="relative group flex items-center gap-2.5 cursor-pointer py-1">
+                    <div class="w-10 h-10 bg-slate-900 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <div class="hidden sm:block text-left leading-tight">
+                        <span class="block text-[11px] text-slate-500 font-medium">Xin chào,</span>
+                        <div class="flex items-center gap-1 text-xs font-bold text-slate-900 mt-0.5">
+                            <span id="display-username"
+                                  th:text="${!#strings.isEmpty(session.user.username) ? session.user.username : session.user.fullName}">
+                                Nguyễn Văn A
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:text-slate-700 transition-transform group-hover:rotate-180"></i>
+                        </div>
+                    </div>
+
+                    <!-- Menu Dropdown xổ xuống khi di chuột vào tên user -->
+                    <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute right-0 top-full pt-2 w-48 z-50">
+                        <div class="bg-white shadow-lg border border-slate-200 py-1.5 text-xs">
+                            <a th:href="@{/tai-khoan}" class="flex items-center gap-2.5 px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-medium">
+                                <i class="fa-regular fa-id-card text-slate-400 w-3.5"></i>
+                                <span>Thông tin tài khoản</span>
+                            </a>
+                            <a th:href="@{/tai-khoan/don-hang}" class="flex items-center gap-2.5 px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-medium">
+                                <i class="fa-solid fa-box text-slate-400 w-3.5"></i>
+                                <span>Đơn hàng của tôi</span>
+                            </a>
+                            <div class="border-t border-slate-100 my-1"></div>
+                            <a th:href="@{/fontend/logout}" class="flex items-center gap-2.5 px-3.5 py-2 text-red-600 hover:bg-red-50 font-semibold">
+                                <i class="fa-solid fa-right-from-bracket w-3.5"></i>
+                                <span>Đăng xuất</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
 
                 <!-- Nút Giỏ hàng (Chỉ Icon to + Badge góc trên) -->
                 <button type="button" onclick="toggleCart(true)" aria-label="Giỏ hàng"
@@ -212,11 +254,12 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="9" cy="21" r="1" />
                         <circle cx="20" cy="21" r="1" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                     </svg>
                     <span id="cartBadge"
-                          th:text="${session.VPA_CART != null ? #aggregates.sum(session.VPA_CART.values().![qty]) : 0}"
-                          class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center bg-brand-red text-white text-[11px] font-bold rounded-full shadow-sm">
+                        th:text="${session.VPA_CART != null ? #aggregates.sum(session.VPA_CART.values().![qty]) : 0}"
+                        class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center bg-brand-red text-white text-[11px] font-bold rounded-full shadow-sm">
                         0
                     </span>
                 </button>
@@ -265,7 +308,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- 1. TẦNG TRÊN: KHỐI SHOWROOM & BẢN ĐỒ GOOGLE MAPS CHIA ĐÔI 50/50 -->
         <div class="max-w-7xl mx-auto px-4 pt-4">
             <div class="border border-slate-200 grid grid-cols-1 lg:grid-cols-12 overflow-hidden shadow-sm">
@@ -342,9 +385,11 @@
                 </div>
 
                 <!-- Nửa phải (6 cột): Bản đồ Google Maps lớn tràn viền -->
-                <div class="lg:col-span-6 relative min-h-[280px] lg:min-h-full bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200">
-                    <iframe title="Bản đồ Showroom" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d582.0804087718877!2d106.5891833692162!3d17.541805010667826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3147591f482fbd45%3A0x42d20f2fc771d340!2zVmluaCBI4buTIEF1ZGlv!5e0!3m2!1svi!2s!4v1796138524043!5m2!1svi!2s" 
-                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" 
+                <div
+                    class="lg:col-span-6 relative min-h-[280px] lg:min-h-full bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200">
+                    <iframe title="Bản đồ Showroom"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d582.0804087718877!2d106.5891833692162!3d17.541805010667826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3147591f482fbd45%3A0x42d20f2fc771d340!2zVmluaCBI4buTIEF1ZGlv!5e0!3m2!1svi!2s!4v1796138524043!5m2!1svi!2s"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full min-h-[280px] border-0">
                     </iframe>
                 </div>
@@ -429,7 +474,8 @@
         <!-- 3. DẢI THƯƠNG HIỆU PHÂN PHỐI & BẢN QUYỀN DƯỚI CÙNG -->
         <div
             class="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p>© 2026 <strong class="text-slate-900"> VPA Sound & Lighting</strong>. Bản quyền thuộc về Thiết Bị Âm Thanh Ánh
+            <p>© 2026 <strong class="text-slate-900"> VPA Sound & Lighting</strong>. Bản quyền thuộc về Thiết Bị Âm
+                Thanh Ánh
                 Sáng VPA Sound & Lighting.</p>
 
             <!-- Huy hiệu các hãng phân phối -->
@@ -449,113 +495,115 @@
             </div>
         </div>
     </footer>
-    
 
-    <!-- POPUP MODAL ĐĂNG NHẬP / ĐĂNG KÝ SAN TRỌNG -->
+
+    <!-- POPUP MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
     <div id="auth-modal"
-        class="fixed inset-0 bg-black/60 z-50 invisible opacity-0 transition-all duration-300 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md shadow-2xl overflow-hidden relative border border-zinc-200 transform scale-95 transition-all duration-300"
-            id="auth-modal-card">
-            <!-- Nút Đóng -->
-            <button id="close-auth-btn"
-                class="absolute top-4 right-4 w-8 h-8 bg-zinc-100 hover:bg-black hover:text-white flex items-center justify-center text-zinc-500 transition-colors z-10">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-
-            <div class="p-8">
-                <!-- Header Tab Chuyển Đổi Đăng Nhập / Đăng Ký -->
-                <div class="flex border-b border-zinc-200 mb-6">
-                    <button id="tab-login-btn" onclick="switchTab('login')"
-                        class="pb-3 text-sm font-extrabold uppercase tracking-wider border-b-2 border-black text-black w-1/2 text-center transition-colors">
-                        Đăng Nhập</button>
-                    <button id="tab-register-btn" onclick="switchTab('register')"
-                        class="pb-3 text-sm font-extrabold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-black w-1/2 text-center transition-colors">
-                        Đăng Ký</button>
+         class="fixed inset-0 bg-black/50 z-50 invisible opacity-0 transition-all duration-200 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div id="auth-modal-card"
+             class="bg-white w-full max-w-[400px] shadow-[0_12px_28px_0_rgba(0,0,0,0.2)] overflow-hidden relative transform scale-95 transition-all duration-200">
+            
+            <!-- Header Modal -->
+            <div class="px-5 pt-4 pb-3 border-b border-gray-200 flex items-center justify-between">
+                <div>
+                    <h2 id="modal-title" class="text-[22px] font-bold text-[#1c1e21] leading-tight">Đăng nhập</h2>
+                    <p id="modal-subtitle" class="text-[11px] text-[#606770] mt-0.5">
+                        Đăng nhập để mua hàng nhanh hơn, quản lý đơn hàng và nhận ưu đãi thành viên.
+                    </p>
                 </div>
+                <button id="close-auth-btn" type="button" onclick="closeAuthModal()"
+                        class="w-9 h-9 bg-slate-100 hover:bg-[#d8dadf] flex items-center justify-center text-black transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5">
+                <!-- Thông báo lỗi / thành công ngay trong Popup -->
+                <div id="auth-alert-box" class="hidden mb-3 px-3 py-2 text-xs font-semibold border"></div>
 
                 <!-- FORM ĐĂNG NHẬP -->
-                <form th:object="${formLogin}" th:action="@{/fontend/login}" method="POST" id="form-login"
-                    class="space-y-4">
+                <form onsubmit="submitFrontendLogin(event)" id="form-login" class="space-y-3">
                     <div>
-                        <label
-                            class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Email</label>
-                        <input type="text" th:field="*{email}" placeholder="Nguyen Van A"
-                            class="w-full bg-zinc-50 border border-zinc-200 px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                        <input id="login-email" type="email" required placeholder="Email đăng nhập"
+                               class="w-full bg-white border border-[#dddfe2] px-3.5 py-3 text-[15px] text-[#1c1e21] placeholder:text-[#8d949e] focus:outline-none focus:border-black transition-all" />
                     </div>
                     <div>
-                        <div class="flex justify-between items-center mb-1">
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500">Mật
-                                Khẩu</label> <a href="#" class="text-[10px] text-zinc-400 hover:text-black">Quên mật
-                                khẩu?</a>
-                        </div>
-                        <input type="text" th:field="*{password}" placeholder="••••••••"
-                            class="w-full bg-zinc-50 border border-zinc-200 px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                        <input id="login-password" type="password" required placeholder="Mật khẩu"
+                               class="w-full bg-white border border-[#dddfe2] px-3.5 py-3 text-[15px] text-[#1c1e21] placeholder:text-[#8d949e] focus:outline-none focus:border-black transition-all" />
                     </div>
-                    <button type="submit"
-                        class="w-full bg-black text-white text-xs font-bold py-3.5 hover:bg-zinc-800 transition-colors uppercase tracking-wider shadow-lg">
-                        Đăng Nhập Ngay</button>
+                    <button id="btn-login-submit" type="submit"
+                            class="w-full bg-black hover:bg-brand-red text-white text-[16px] font-bold py-2.5 transition-colors cursor-pointer">
+                        Đăng nhập
+                    </button>
+                    <div class="text-center pt-1">
+                        <a href="#" class="text-[13px] text-[#1877f2] hover:underline font-medium">Quên mật khẩu?</a>
+                    </div>
+                    <div class="border-t border-[#dadde1] my-4"></div>
+                    <div class="text-center pt-1">
+                        <button type="button" onclick="switchTab('register')"
+                                class="bg-[#f5f5f5] hover:bg-slate-200 border border-slate-300 text-black text-[14px] font-bold px-5 py-2.5 transition-colors cursor-pointer">
+                            Tạo tài khoản mới
+                        </button>
+                    </div>
                 </form>
 
                 <!-- FORM ĐĂNG KÝ -->
-                <form method="POST" id="form-register" class="space-y-4 hidden">
+                <form onsubmit="submitFrontendRegister(event)" id="form-register" class="space-y-3 hidden">
                     <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Họ
-                            và Tên</label> <input type="text" placeholder="Nguyễn Văn A"
-                            class="w-full bg-zinc-50 border border-zinc-200 px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                        <input id="reg-fullname" type="text" required placeholder="Họ và tên"
+                               class="w-full bg-white border border-[#ccd0d5] px-3.5 py-2.5 text-[15px] text-[#1c1e21] focus:outline-none focus:border-black transition-all" />
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Địa
-                            chỉ Email</label> <input type="email" placeholder="nam@example.com"
-                            class="w-full bg-zinc-50 border border-zinc-200 px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                        <input id="reg-email" type="email" required placeholder="Email đăng ký"
+                               class="w-full bg-white border border-[#ccd0d5] px-3.5 py-2.5 text-[15px] text-[#1c1e21] focus:outline-none focus:border-black transition-all" />
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Mật
-                            Khẩu</label> <input type="password" placeholder="Tối thiểu 6 ký tự"
-                            class="w-full bg-zinc-50 border border-zinc-200 px-4 py-3 text-xs text-black focus:outline-none focus:border-black transition-colors" />
+                        <input id="reg-password" type="password" required minlength="6" placeholder="Mật khẩu mới (tối thiểu 6 ký tự)"
+                               class="w-full bg-white border border-[#ccd0d5] px-3.5 py-2.5 text-[15px] text-[#1c1e21] focus:outline-none focus:border-black transition-all" />
                     </div>
-                    <button type="submit"
-                        class="w-full bg-black text-white text-xs font-bold py-3.5 hover:bg-zinc-800 transition-colors uppercase tracking-wider shadow-lg">
-                        Tạo Tài Khoản</button>
+                    <p class="text-[11px] text-[#777] leading-normal pt-1">
+                        Bằng cách nhấp vào Đăng ký, bạn đồng ý với Điều khoản và Chính sách bảo mật của VPA Sound.
+                    </p>
+                    <div class="pt-2 text-center">
+                        <button id="btn-reg-submit" type="submit"
+                                class="w-full bg-black hover:bg-brand-red text-white text-[16px] font-bold py-2.5 transition-colors cursor-pointer">
+                            Đăng ký
+                        </button>
+                    </div>
+                    <div class="text-center pt-2">
+                        <button type="button" onclick="switchTab('login')"
+                                class="text-[14px] text-[#1877f2] hover:underline font-medium cursor-pointer">
+                            Bạn đã có tài khoản? Đăng nhập
+                        </button>
+                    </div>
                 </form>
-
-                <!-- Đăng nhập Mạng xã hội -->
-                <div class="mt-6 pt-6 border-t border-zinc-100 text-center">
-                    <span class="text-[10px] text-zinc-400 block mb-3 uppercase tracking-wider">Hoặc
-                        tiếp tục với</span>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button
-                            class="flex items-center justify-center space-x-2 border border-zinc-200 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors">
-                            <i class="fa-brands fa-google text-red-500"></i> <span>Google</span>
-                        </button>
-                        <button
-                            class="flex items-center justify-center space-x-2 border border-zinc-200 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors">
-                            <i class="fa-brands fa-facebook text-blue-600"></i> <span>Facebook</span>
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
-    
+
+
+
     <!-- POPUP GIỎ HÀNG TRƯỢT TỪ BÊN PHẢI (CART DRAWER) -->
     <div id="cart-drawer-overlay" onclick="toggleCart(false)"
-         class="fixed inset-0 bg-black/60 z-50 hidden opacity-0 transition-opacity duration-300"></div>
+        class="fixed inset-0 bg-black/60 z-50 hidden opacity-0 transition-opacity duration-300"></div>
 
     <aside id="cart-drawer"
-           class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
-        
+        class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+
         <!-- Header của Popup -->
         <div class="bg-brand-white text-black px-5 py-4 flex items-center justify-between border-slate-800">
             <div class="flex items-center gap-2">
                 <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
                 </span>
                 <h3 class="text-sm font-extrabold tracking-wider">
                     Giỏ Hàng Thiết Bị (<span id="drawer-cart-count">0</span>)
                 </h3>
             </div>
-            <button type="button" onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-xl leading-none px-2 cursor-pointer">
+            <button type="button" onclick="toggleCart(false)"
+                class="text-slate-400 hover:text-white text-xl leading-none px-2 cursor-pointer">
                 ✕
             </button>
         </div>
@@ -573,11 +621,11 @@
             </div>
             <div class="grid grid-cols-2 gap-2.5">
                 <button type="button" onclick="toggleCart(false)"
-                        class="py-2.5 px-4 border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 uppercase tracking-wider transition cursor-pointer">
+                    class="py-2.5 px-4 border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 uppercase tracking-wider transition cursor-pointer">
                     Mua thêm
                 </button>
                 <a th:href="@{/thanh-toan}"
-                   class="py-2.5 px-4 bg-brand-red hover:bg-red-700 text-white text-xs font-bold text-center uppercase tracking-wider transition">
+                    class="py-2.5 px-4 bg-brand-red hover:bg-red-700 text-white text-xs font-bold text-center uppercase tracking-wider transition">
                     Đặt Hàng Ngay →
                 </a>
             </div>
@@ -664,9 +712,9 @@
             fetch(`/api/cart/update?productId=${productId}&qty=${newQty}`, {
                 method: 'POST'
             })
-            .then(res => res.json())
-            .then(data => updateCartUI(data))
-            .catch(err => console.error('Lỗi cập nhật số lượng:', err));
+                .then(res => res.json())
+                .then(data => updateCartUI(data))
+                .catch(err => console.error('Lỗi cập nhật số lượng:', err));
         }
 
 
@@ -685,16 +733,16 @@
             fetch(`/api/cart/add?productId=${productId}&qty=1`, {
                 method: 'POST'
             })
-            .then(res => res.json())
-            .then(data => {
-                updateCartUI(data);
-                toggleCart(true); // Tự động trượt mở Popup giỏ hàng bên phải
-            })
-            .catch(err => console.error('Lỗi thêm giỏ hàng:', err))
-            .finally(() => {
-                btn.textContent = originalText;
-                btn.disabled = false;
-            });
+                .then(res => res.json())
+                .then(data => {
+                    updateCartUI(data);
+                    toggleCart(true); // Tự động trượt mở Popup giỏ hàng bên phải
+                })
+                .catch(err => console.error('Lỗi thêm giỏ hàng:', err))
+                .finally(() => {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                });
         });
 
         // Xóa sản phẩm trong Popup
@@ -702,8 +750,8 @@
             fetch(`/api/cart/remove?productId=${productId}`, {
                 method: 'POST'
             })
-            .then(res => res.json())
-            .then(data => updateCartUI(data));
+                .then(res => res.json())
+                .then(data => updateCartUI(data));
         }
 
         // Load dữ liệu giỏ hàng hiện tại khi tải trang
@@ -712,7 +760,7 @@
                 .then(res => res.json())
                 .then(data => updateCartUI(data));
         });
-        
+
         // Save search log in to Database
         function trackAndGoToProduct(productUrl, currentKeyword, totalResults) {
             if (currentKeyword && currentKeyword.trim().length >= 2) {
@@ -727,14 +775,14 @@
     </script>
 
     <!-- PHẦN KHUNG HỘP CHAT CHÍNH ('footer_block_chat_online') -->
-    <th:block th:if="${cmsBlock != null}" 
-              th:utext="${cmsBlock.getBlock('footer_block_chat_online')}">
+    <th:block th:if="${cmsBlock != null}" th:utext="${cmsBlock.getBlock('footer_block_chat_online')}">
     </th:block>
-    
+
     <!-- SCRIPT ĐIỀU KHIỂN SLIDER RTL & SEARCH MODAL -->
     <script th:src="@{/js/fontend_login.js}"></script>
     <script th:src="@{/js/fontend_elasticsearch.js}"></script>
     <script th:src="@{/js/fontend_chatbox.js}"></script>
     <th:block layout:fragment="page-js"></th:block>
 </body>
+
 </html>
