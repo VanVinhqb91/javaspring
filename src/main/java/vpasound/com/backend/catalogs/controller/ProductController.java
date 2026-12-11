@@ -26,6 +26,7 @@ import vpasound.com.core.entity.ProductAttributeValueEntity;
 import vpasound.com.core.entity.ProductEntity;
 import vpasound.com.core.repository.CategoryAttributeRepository;
 import vpasound.com.core.repository.CategoryRepository;
+import vpasound.com.core.repository.ProductMediaRepository;
 import vpasound.com.core.entity.CategoryEntity;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -53,6 +54,7 @@ public class ProductController {
 	private final SecretUrlKeyAdmin secretUrlKeyAdmin;
 	private final CategoryRepository categoryRepository;
 	private final CategoryAttributeRepository attributeRepository;
+	private final ProductMediaRepository productMediaRepository;
 	
 	@GetMapping("")
 	public String getProduct(
@@ -175,6 +177,7 @@ public class ProductController {
 	    model.addAttribute("id", id);
 	    List<BrandEntity> brands = brandService.getAllBrand();
 	    model.addAttribute("brands", brands);
+	    model.addAttribute("mediaList", productMediaRepository.findByProductIdOrderBySortOrderAscIdAsc(id));
 
 	    return "backend/catalogs/product/update";
 	}
@@ -186,6 +189,7 @@ public class ProductController {
 			@RequestParam(value = "action", required = true) String action,
 			@ModelAttribute("updateProduct") ProductEntity product,
 			@RequestParam(name = "status-product", defaultValue = "0") String statusProduct,
+			@RequestParam(value = "galleryUrls", required = false) List<String> galleryUrls,
 			RedirectAttributes redirectAttributes
 	) throws IOException {
 		
@@ -208,7 +212,7 @@ public class ProductController {
 		}
 
 		product.setStatus("1".equals(statusProduct) ? 1 : 0);
-		productService.updateProduct(id, product);
+		productService.updateProduct(id, product, galleryUrls);
 		redirectAttributes.addFlashAttribute("successMessage", "Cập nhật sản phẩm thành công!");
 		
 		if ("updateAndClose".equals(action)) {

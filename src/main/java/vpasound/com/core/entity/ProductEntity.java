@@ -162,4 +162,21 @@ public class ProductEntity {
 	            .limit(4)
 	            .collect(java.util.stream.Collectors.toList());
 	}
+	
+	@jakarta.persistence.Transient
+	public String getYoutubeVideoId() {
+	    if (this.urlVideo == null || this.urlVideo.isBlank()) {
+	        return null;
+	    }
+	    java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
+	        "(?:youtube\\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?|shorts)/|.*[?&]v=)|youtu\\.be/)([^\"&?/\\s]{11})"
+	    );
+	    java.util.regex.Matcher matcher = pattern.matcher(this.urlVideo.trim());
+	    return matcher.find() ? matcher.group(1) : null;
+	}
+	
+	// Tự động trả về URL ảnh bìa chất lượng cao từ YouTube
+    public String getThumbnailYoutube() {
+        return "https://i.ytimg.com/vi/" + this.urlVideo + "/default.jpg";
+    }
 }

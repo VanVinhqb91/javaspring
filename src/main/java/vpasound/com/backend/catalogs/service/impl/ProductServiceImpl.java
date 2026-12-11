@@ -14,7 +14,9 @@ import lombok.RequiredArgsConstructor;
 import vpasound.com.backend.catalogs.service.ProductService;
 import vpasound.com.core.entity.ProductAttributeValueEntity;
 import vpasound.com.core.entity.ProductEntity;
+import vpasound.com.core.entity.ProductMediaEntity;
 import vpasound.com.core.helper.SlugUtils;
+import vpasound.com.core.repository.ProductMediaRepository;
 import vpasound.com.core.repository.ProductRepository;
 import vpasound.com.core.service.KafkaService;
 import vpasound.com.fontend.elastic.ProductElastic;
@@ -26,6 +28,7 @@ public class ProductServiceImpl implements ProductService{
 	private final ProductRepository productRepository;
 	private final KafkaService kafkaService;
 	private final SlugUtils slugUtils;
+	private final ProductMediaRepository productMediaRepository;
 
 	@Override
 	public Page<ProductEntity> getAllProduct(int page, int size, String sortBy, String sortDir) {
@@ -76,7 +79,7 @@ public class ProductServiceImpl implements ProductService{
 	
 	@Override
 	@Transactional
-	public void updateProduct(@NonNull Long id, ProductEntity product) {
+	public void updateProduct(@NonNull Long id, ProductEntity product, List<String> galleryUrls) {
 		ProductEntity productUpdate = productRepository.findById(id)
 				.orElseThrow(()-> new RuntimeException("Khong tim thay san pham co id: = " + id));
 
@@ -149,7 +152,8 @@ public class ProductServiceImpl implements ProductService{
 			}
 		}
 		
-		productRepository.save(productUpdate);
+		ProductEntity savedProduct = productRepository.save(productUpdate);
+		this.saveProductGallery(savedProduct, galleryUrls);
 	}
 	
 	@Override
@@ -177,5 +181,39 @@ public class ProductServiceImpl implements ProductService{
 	public ProductEntity findById(Long id) {
 		return productRepository.findById(id)
 	            .orElseThrow(() -> new RuntimeException("Không tìm thấy sản phẩm có id: " + id));
+	}
+	
+	public void saveProductGallery(ProductEntity savedProduct, List<String> galleryUrls) {
+	    Long productId = savedProduct.getId();
+
+	    // 1. Xóa các bản ghi ảnh cũ của sản phẩm này trong bảng product_media
+	    productMediaRepository.deleteByProductId(productId);
+
+	    // 2. Nếu có chọn danh sách ảnh mới -> lưu tuần tự theo đúng thứ tự trên giao diện
+	    if (galleryUrls != null && !galleryUrls.isEmpty()) {
+	        List<ProductMediaEntity> mediaEntities = new ArrayList<>();
+	        int order = 0;
+
+	        for (String url : galleryUrls) {
+	            if (url != null && !url.isBlank()) {
+	                ProductMediaEntity media = new ProductMediaEntity();
+	                media.setProductId(productId);
+	                media.setMediaType("IMAGE");
+	                media.setMediaUrl(url.trim());
+	                media.setSortOrder(order++);
+	                mediaEntities.add(media);
+	            }
+	        }
+
+	        if (!mediaEntities.isEmpty()) {
+	            productMediaRepository.saveAll(mediaEntities);
+
+	            // Đảm bảo ảnh đầu tiên luôn đồng bộ làm ảnh đại diện chính (urlImage) của ProductEntity
+	            if (savedProduct.getUrlImage() == null || savedProduct.getUrlImage().isBlank()) {
+	                savedProduct.setUrlImage(mediaEntities.get(0).getMediaUrl());
+	                productRepository.save(savedProduct);
+	            }
+	        }
+	    }
 	}
 }

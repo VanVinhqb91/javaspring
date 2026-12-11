@@ -30,8 +30,10 @@ import vpasound.com.core.dto.response.fontend.ProductViewKafkaResponseDto;
 import vpasound.com.core.entity.BrandEntity;
 import vpasound.com.core.entity.CategoryEntity;
 import vpasound.com.core.entity.ProductEntity;
+import vpasound.com.core.entity.ProductMediaEntity;
 import vpasound.com.core.entity.ProductReviewEntity;
 import vpasound.com.core.repository.CategoryRepository;
+import vpasound.com.core.repository.ProductMediaRepository;
 import vpasound.com.core.repository.ProductRepository;
 import vpasound.com.core.repository.ProductReviewRepository;
 import vpasound.com.core.service.KafkaService;
@@ -48,6 +50,7 @@ public class ProductController {
 	public final CategoryRepository categoryRepository;
 	public final BrandService brandService;
 	public final ProductReviewRepository productReviewRepository;
+	public final ProductMediaRepository productMediaRepository;
 	
 	@GetMapping("/san-pham")
 	public String listProducts(
@@ -148,9 +151,14 @@ public class ProductController {
 		
 		List<ProductEntity> relatedProducts = productRepository
 		        .findTop5ByCategoryIdAndIdNotAndStatus(product.getCategoryId(), id, 1);
-		model.addAttribute("relatedProducts", relatedProducts);
 		
+		model.addAttribute("relatedProducts", relatedProducts);
 		model.addAttribute("product", product);
+		
+		// Lấy danh sách ảnh phụ của sản phẩm từ bảng product_media
+		List<ProductMediaEntity> mediaList = productMediaRepository.findByProductIdOrderBySortOrderAscIdAsc(product.getId());
+		model.addAttribute("mediaList", mediaList);
+
 		
 		return "fontend/products/product_detail";
 	}

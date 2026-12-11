@@ -14,7 +14,7 @@ public interface ProductService {
 	
 	public ProductEntity findById(Long id);
 	
-	public void updateProduct(Long id, ProductEntity product);
+	public void updateProduct(Long id, ProductEntity product, List<String> galleryUrls);
 	
 	public void deleteProduct(Long id);
 	

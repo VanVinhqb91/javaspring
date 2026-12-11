@@ -13,26 +13,71 @@
             <a th:href="@{/san-pham}" class="hover:text-primary"><strong>Sản Phẩm</strong></a> <span class="mx-2">/</span>
             <strong th:text="${product.name}">Fane Colossus Prime 18XS</strong>
         </div>
+        
         <!-- 1. CHI TIẾT SẢN PHẨM CHÍNH -->
         <section class="bg-white max-w-7xl mx-auto px-4 py-4 p-7 shadow-[0_2px_12px_rgba(0,0,0,0.04)] grid grid-cols-[1fr_1.15fr] gap-9 mb-[30px] max-[992px]:grid-cols-1">
             <!-- Cột trái: Hình ảnh -->
             <div>
+                <!-- KHUNG HIỂN THỊ ẢNH LỚN (Lấy từ product.urlImage) -->
                 <div class="group border border-line rounded-vpa bg-slate-100 h-[400px] flex items-center justify-center overflow-hidden relative">
-                    <img id="mainProductImg" src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Fane Colossus Prime 18XS"
-                         class="max-w-[85%] max-h-[85%] object-contain transition-transform duration-300 ease-in-out group-hover:scale-105">
+                    <img id="mainProductImg"
+                         th:src="${!#strings.isEmpty(product.urlImage) ? product.urlImage : '/product_images/product_default.png'}"
+                         onerror="this.onerror=null; this.src='https://placehold.co';"
+                         th:alt="${product.name}"
+                         class="max-w-[100%] max-h-[100%] object-contain transition-transform duration-300 ease-in-out group-hover:scale-105">
+                         <!-- 2. Khung phát Video YouTube (Hiện ra khi click thumbnail video ở cuối) -->
+                     <div id="mainProductVideoBox" class="hidden w-full h-full bg-black">
+                         <iframe id="mainProductYoutubeFrame"
+                                 class="w-full h-full"
+                                 src=""
+                                 title="Video sản phẩm"
+                                 frameborder="0"
+                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                 allowfullscreen>
+                         </iframe>
+                     </div>
                 </div>
-                <div class="flex gap-3 mt-3.5">
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-primary rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
-                        <img src="/media/gallery/products/h1.png" onerror="this.src='https://placehold.co'" alt="Góc 1" class="max-w-full max-h-full object-contain">
+
+                <!-- HÀNG THUMBNAIL BÊN DƯỚI (Ảnh chính + Danh sách ảnh từ bảng product_media) -->
+                <div class="flex flex-wrap gap-3 mt-3.5">
+                    
+                    <!-- Thumbnail 1: Ảnh chính từ bảng product -->
+                    <div th:if="${!#strings.isEmpty(product.urlImage)}"
+                         th:data-src="${product.urlImage}"
+                         onclick="changeImg(this, this.dataset.src)"
+                         class="thumb-item w-[76px] h-[76px] border-2 border-primary p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary">
+                        <img th:src="${product.urlImage}"
+                             onerror="this.onerror=null; this.src='https://placehold.co';"
+                             th:alt="${product.name}"
+                             class="max-w-full max-h-full object-contain">
                     </div>
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
-                        <img src="/media/gallery/products/h1.png" alt="Góc 2" class="max-w-full max-h-full object-contain">
+
+                    <!-- Các Thumbnail tiếp theo: Lấy từ bảng product_media -->
+                    <div th:each="media : ${mediaList}"
+                         th:if="${media.mediaUrl != product.urlImage}"
+                         th:data-src="${media.mediaUrl}"
+                         onclick="changeImg(this, this.dataset.src)"
+                         class="thumb-item w-[76px] h-[76px] border-2 border-line p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary">
+                        <img th:src="${media.mediaUrl}"
+                             onerror="this.onerror=null; this.src='https://placehold.co';"
+                             alt="Ảnh chi tiết"
+                             class="max-w-full max-h-full object-contain">
                     </div>
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
-                        <img src="/media/gallery/products/h1.png" alt="Góc 3" class="max-w-full max-h-full object-contain">
-                    </div>
-                    <div class="thumb-item w-[76px] h-[76px] border-2 border-line rounded-lg p-1.5 cursor-pointer bg-white flex items-center justify-center hover:border-primary" onclick="changeImg(this, '/media/gallery/products/h1.png')">
-                        <img src="/media/gallery/products/h1.png" alt="Góc 4" class="max-w-full max-h-full object-contain">
+                    
+                    <!-- 3. VIDEO YOUTUBE Ở CUỐI (Lấy từ cột link_youtube trong bảng product) -->
+                    <div th:if="${product.urlVideo != null}"
+                         th:data-ytid="${product.urlVideo}"
+                         onclick="playYoutubeInMain(this, this.dataset.ytid)"
+                         class="thumb-item relative w-[76px] h-[76px] border-2 border-line overflow-hidden cursor-pointer bg-black flex items-center justify-center hover:border-primary">
+                        <img th:src="${product.thumbnailYoutube}"
+                             alt="Video YouTube sản phẩm"
+                             class="w-full h-full object-cover opacity-85">
+                        <!-- Nút Play đỏ nổi bật giữa thumbnail -->
+                        <span class="absolute inset-0 flex items-center justify-center bg-black/20">
+                            <span class="w-7 h-5 bg-red-600 text-white rounded flex items-center justify-center text-[10px] shadow">
+                                <i class="fa-solid fa-play"></i>
+                            </span>
+                        </span>
                     </div>
                 </div>
             </div>
@@ -413,102 +458,144 @@
 
             </div>
         </section>
+        <!-- SCRIPT XỬ LÝ SỰ KIỆN GỬI KAFKA -->
+        <script th:inline="javascript">
+            // Lấy thông tin từ Thymeleaf Model truyền vào Javascript
+            const currentProductId = /*[[${product.id}]]*/ 1;
+            const currentUserId = /*[[${currentUser}]]*/ 'GUEST';
 
-    </div>
-    
-    <!-- SCRIPT XỬ LÝ SỰ KIỆN GỬI KAFKA -->
-    <script th:inline="javascript">
-        // Lấy thông tin từ Thymeleaf Model truyền vào Javascript
-        const currentProductId = /*[[${product.id}]]*/ 1;
-        const currentUserId = /*[[${currentUser}]]*/ 'GUEST';
+            // Hàm gọi API ngầm gửi sang Controller xử lý
+            function sendTrackingEvent(activityType) {
+                const payload = {
+                    userId: currentUserId,
+                    id: currentProductId,
+                    name: "iphone 15",
+                    qty: 11,
+                    price: 240,
+                    activityType: activityType
+                };
 
-        // Hàm gọi API ngầm gửi sang Controller xử lý
-        function sendTrackingEvent(activityType) {
-            const payload = {
-                userId: currentUserId,
-                id: currentProductId,
-                name: "iphone 15",
-                qty: 11,
-                price: 240,
-                activityType: activityType
-            };
+                fetch('/product/api/tracking/activity', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(response => response.text())
+                .then(data => console.log('Server phản hồi:', data))
+                .catch(error => console.error('Lỗi kết nối tracking API:', error));
+            }
 
-            fetch('/product/api/tracking/activity', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            })
-            .then(response => response.text())
-            .then(data => console.log('Server phản hồi:', data))
-            .catch(error => console.error('Lỗi kết nối tracking API:', error));
-        }
-
-        // KỊCH BẢN 1: Tự động chạy ngay khi load trang xong (PRODUCT_VIEW)
-        document.addEventListener('DOMContentLoaded', function() {
-            sendTrackingEvent('PRODUCT_VIEW');
-        });
-    </script>
-    
-    <!-- JAVASCRIPT TƯƠNG TÁC -->
-    <script>
-        // 1. Đổi ảnh thumbnail (trạng thái active = viền primary, còn lại = viền line)
-        function changeImg(el, src) {
-            document.getElementById('mainProductImg').src = src;
-            document.querySelectorAll('.thumb-item').forEach(item => {
-                item.classList.remove('border-primary');
-                item.classList.add('border-line');
+            // KỊCH BẢN 1: Tự động chạy ngay khi load trang xong (PRODUCT_VIEW)
+            document.addEventListener('DOMContentLoaded', function() {
+                sendTrackingEvent('PRODUCT_VIEW');
             });
-            el.classList.remove('border-line');
-            el.classList.add('border-primary');
-        }
+        </script>
 
-        // 2. Tăng giảm số lượng
-        function updateQty(delta) {
-            const input = document.getElementById('qtyInput');
-            let val = parseInt(input.value) + delta;
-            if (val < 1) val = 1;
-            input.value = val;
-        }
+        <!-- JAVASCRIPT TƯƠNG TÁC -->
+        <script>
+            // 1. Đổi ảnh thumbnail (trạng thái active = viền primary, còn lại = viền line)
+            function changeImg(el, src) {
+                const mainImg = document.getElementById('mainProductImg');
+                if (mainImg && src) {
+                    mainImg.src = src;
+                }
 
-        // 3. Thêm vào giỏ hàng
-        let cartTotal = 0;
-        function addToCart() {
-            const qty = parseInt(document.getElementById('qtyInput').value);
-            cartTotal += qty;
-            document.getElementById('cartCount').innerText = cartTotal;
-            alert(`Đã thêm ${qty} x Củ Loa Fane Colossus Prime 18XS vào giỏ hàng!`);
-        }
+                // Cập nhật viền active cho thumbnail vừa bấm
+                document.querySelectorAll('.thumb-item').forEach(item => {
+                    item.classList.remove('border-primary');
+                    item.classList.add('border-line');
+                });
+                el.classList.remove('border-line');
+                el.classList.add('border-primary');
+            }
+            
+            function setActiveThumb(el) {
+                document.querySelectorAll('.thumb-item').forEach(item => {
+                    item.classList.remove('border-primary');
+                    item.classList.add('border-line');
+                });
+                el.classList.remove('border-line');
+                el.classList.add('border-primary');
+            }
 
-        // 4. Gửi bình luận trực tiếp
-        function submitComment(e) {
-            e.preventDefault();
-            const name = document.getElementById('cmtName').value.trim();
-            const rating = document.getElementById('cmtRating').value;
-            const content = document.getElementById('cmtContent').value.trim();
-            const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+            // Chuyển sang xem Ảnh (tự động tắt video YouTube nếu đang phát)
+            function changeImg(el, src) {
+                const mainImg = document.getElementById('mainProductImg');
+                const videoBox = document.getElementById('mainProductVideoBox');
+                const ytFrame = document.getElementById('mainProductYoutubeFrame');
 
-            const list = document.getElementById('commentList');
-            const newItem = document.createElement('div');
-            newItem.className = 'border-b border-line pb-[18px]';
-            newItem.innerHTML = `
-                <div class="flex items-center justify-between mb-1.5">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 bg-sky-600 text-white rounded-full flex items-center justify-center font-bold text-sm">${initials}</div>
-                        <div>
-                            <strong>${name}</strong>
-                            <span class="text-xs text-muted"> • Vừa xong</span>
+                if (ytFrame) ytFrame.src = '';
+                if (videoBox) videoBox.classList.add('hidden');
+
+                if (mainImg && src) {
+                    mainImg.src = src;
+                    mainImg.classList.remove('hidden');
+                }
+                setActiveThumb(el);
+            }
+
+            // Chuyển sang phát Video YouTube ở khung lớn bên trên
+            function playYoutubeInMain(el, youtubeId) {
+                const mainImg = document.getElementById('mainProductImg');
+                const videoBox = document.getElementById('mainProductVideoBox');
+                const ytFrame = document.getElementById('mainProductYoutubeFrame');
+
+                if (mainImg) mainImg.classList.add('hidden');
+                if (videoBox && ytFrame && youtubeId) {
+                    ytFrame.src = `https://youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+                    videoBox.classList.remove('hidden');
+                }
+                setActiveThumb(el);
+            }
+
+            // 2. Tăng giảm số lượng
+            function updateQty(delta) {
+                const input = document.getElementById('qtyInput');
+                let val = parseInt(input.value) + delta;
+                if (val < 1) val = 1;
+                input.value = val;
+            }
+
+            // 3. Thêm vào giỏ hàng
+            let cartTotal = 0;
+            function addToCart() {
+                const qty = parseInt(document.getElementById('qtyInput').value);
+                cartTotal += qty;
+                document.getElementById('cartCount').innerText = cartTotal;
+                alert(`Đã thêm ${qty} x Củ Loa Fane Colossus Prime 18XS vào giỏ hàng!`);
+            }
+
+            // 4. Gửi bình luận trực tiếp
+            function submitComment(e) {
+                e.preventDefault();
+                const name = document.getElementById('cmtName').value.trim();
+                const rating = document.getElementById('cmtRating').value;
+                const content = document.getElementById('cmtContent').value.trim();
+                const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+
+                const list = document.getElementById('commentList');
+                const newItem = document.createElement('div');
+                newItem.className = 'border-b border-line pb-[18px]';
+                newItem.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 bg-sky-600 text-white rounded-full flex items-center justify-center font-bold text-sm">${initials}</div>
+                            <div>
+                                <strong>${name}</strong>
+                                <span class="text-xs text-muted"> • Vừa xong</span>
+                            </div>
                         </div>
+                        <span class="text-accent font-bold">${rating}</span>
                     </div>
-                    <span class="text-accent font-bold">${rating}</span>
-                </div>
-                <div class="text-sm text-slate-700 pl-[46px]">${content}</div>
-            `;
-            list.prepend(newItem);
-            e.target.reset();
-        }
-    </script>
+                    <div class="text-sm text-slate-700 pl-[46px]">${content}</div>
+                `;
+                list.prepend(newItem);
+                e.target.reset();
+            }
+        </script>
+    </div>
 </body>
 </html>
     
