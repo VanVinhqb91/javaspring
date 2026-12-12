@@ -2,337 +2,955 @@
 <urlset xmlns="http://sitemaps.org">
   <url>
     <loc>http://vpasound.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/thuong-hieu</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/tin-tuc</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/cuc-day-nguon-xuyen</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/slug</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/slug</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/slug</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/slug</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/slug</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/slug</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/cuc-day-nguon-xuyen</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/mixer</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-thanh-pham</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/Loa Sub 40 cm</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-sub-50-cm</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/cu-loa-roi</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-8-inche</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-10-inche</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-12-inche</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/mixer-midas-m32r-live-ar</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/micro-phd</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/micro-dbacoustic</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/quan-ly-nguon-dien</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-15-inche</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/danh-muc/loa-18-inche</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/danh-muc/mach-phan-tan</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>http://vpasound.com/brand/faital-pro</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/brand/fane-audio</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/brand/dbacoustic</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/brand/midas</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vpasound.com/brand/paudio</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>http://vpasound.com/brand/p-audio</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/brand/celestion</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/brand/phd</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>http://vpasound.com/brand/oem</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>http://vpasound.com/brand/maxo</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid1.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid5.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid6.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid7.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-2-kenh-labgruppent-fp14000q-sid8.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid9.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid10.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid11.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid12.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid13.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-cong-suat-sid14.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-2-kenh-labgruppent-fp14000qef-sid15.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cuc-day-2-kenh-labgruppent-fp14000q-sid16.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/mixer-midas-m32r-live-ar-sid52.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/backup-database-by-cronjob-sid104.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-faitalpro-18xl1800-50cm-1600w-tu-neo-faital18xl1800-sid105.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cu-loa-full-roi-faitalpro-15pr400-40cm-400w-tu-neo-faital15pr400-sid106.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-faitalpro-hf144-hong-14-inch-80w-faitalhf144-sid107.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/cu-loa-sub-roi-fane-colossus-18xb-50cm-1000w-tu-thuong-fanecolossus18xb-sid108.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/san-pham/ban-mixer-ky-thuat-so-midas-m32r-live-40-kenh-midasm32rlive-sid109.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-hoi-paudio-sd-18eln-50cm-1200w-tu-neodymium-paudiosd18eln-sid156.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-roi-paudio-c18-650el-50cm-1200w-tu-thuong-paudioc18650el-sid157.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-paudio-p1802242-50cm-1000w-tu-thuong-paudiop1802242-sid158.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-dong-truc-paudio-bm-15cxa-40cm-450w-tu-neo-paudiobm15cxa-sid159.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-paudio-e15-600s-40cm-600w-coil-100mm-paudioe15600s-sid160.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-paudio-e15-300s-40cm-300w-chinh-hang-paudioe15300s-sid161.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-paudio-sn15-500b-40cm-500w-tu-neo-paudiosn15500b-sid162.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-paudio-e12-300s-30cm-300w-coil-76mm-paudioe12300s-sid163.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-paudio-sn12-300b-30cm-300w-tu-neo-paudiosn12300b-sid164.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-tram-paudio-e10-200s-25cm-200w-chinh-hang-paudioe10200s-sid165.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-paudio-bm-d750-ii-coil-75mm-hong-2-inch-paudiobmd750ii-sid166.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-paudio-bm-d450-ii-coil-44mm-hong-1-inch-paudiobmd450ii-sid167.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-tu-neo-paudio-pre-72n-coil-72mm-paudiopre72n-sid168.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-paudio-pa-de34s-coil-34mm-chinh-hang-paudiopade34s-sid169.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/loa-sieu-treble-paudio-pst-999-hong-coi-nhom-duc-80w-paudiopst999-sid170.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-celestion-cdx1-1747-hong-1-inch-60w-celestioncdx11747-sid207.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-celestion-cdx1-1445-hong-1-inch-40w-celestioncdx11445-sid208.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-celestion-cdx1-1745-hong-1-inch-60w-celestioncdx11745-sid209.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-tu-neo-celestion-cdx14-3050-hong-14-inch-75w-celestioncdx143050-sid210.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-tu-neo-celestion-cdx14-2420-hong-14-inch-60w-celestioncdx142420-sid211.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-tu-neo-celestion-cdx20-3075-hong-2-inch-100w-celestioncdx203075-sid212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-hoi-celestion-ftr18-4080fd-50cm-1000w-tu-thuong-celestionftr184080fd-sid213.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-roi-celestion-ftr18-4080hdx-50cm-1200w-celestionftr184080hdx-sid214.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-tu-neo-celestion-cf1840jd-50cm-1200w-celestioncf1840jd-sid215.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-celestion-ftr15-4080fd-40cm-600w-coil-100mm-celestionftr154080fd-sid216.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-celestion-ftr15-3070c-40cm-400w-coil-75mm-celestionftr153070c-sid217.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-celestion-tf1525-40cm-250w-chinh-hang-celestiontf1525-sid218.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-tu-neo-celestion-cf1530b-40cm-500w-celestioncf1530b-sid219.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-celestion-ftr12-3070c-30cm-350w-coil-75mm-celestionftr123070c-sid220.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-celestion-tf1225-30cm-250w-chinh-hang-celestiontf1225-sid221.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-tu-neo-celestion-cf1225b-30cm-350w-celestioncf1225b-sid222.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-tram-celestion-tf1020-25cm-150w-chinh-hang-celestiontf1020-sid223.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-am-celestion-tf0818-20cm-100w-chinh-hang-celestiontf0818-sid224.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-dong-truc-celestion-ftx1525-40cm-300w-chinh-hang-celestionftx1525-sid225.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-dong-truc-celestion-ftx1225-30cm-250w-chinh-hang-celestionftx1225-sid226.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/name-sku-sid227.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-khung-long-faitalpro-21xl3000-60cm-2000w-tu-neo-faital21xl3000-sid228.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-hoi-faitalpro-18xl1600-50cm-1600w-tu-thuong-faital18xl1600-sid229.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-roi-faitalpro-18hp1060-50cm-1200w-tu-neo-faital18hp1060-sid230.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-roi-faitalpro-18hp1040-50cm-1000w-tu-neo-faital18hp1040-sid231.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-hoi-faitalpro-18hp1022-50cm-1000w-tu-thuong-faital18hp1022-sid232.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-sub-faitalpro-18fh520-50cm-600w-tu-neo-faital18fh520-sid233.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-faitalpro-18fh500-50cm-600w-tu-neo-faital18fh500-sid234.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-4-tac-faitalpro-15xl1400-40cm-1400w-tu-neo-faital15xl1400-sid235.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-sub-faitalpro-15hp1060-40cm-1200w-tu-neo-faital15hp1060-sid236.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-faitalpro-15hp1020-40cm-1000w-tu-neo-faital15hp1020-sid237.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-faitalpro-15fh520-40cm-600w-tu-neo-faital15fh520-sid238.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-faitalpro-15fh500-40cm-500w-tu-neo-faital15fh500-sid239.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-dong-truc-faitalpro-15fx560-40cm-600w-tu-neo-faital15fx560-sid240.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-faitalpro-12fh520-30cm-600w-tu-neo-faital12fh520-sid241.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-faitalpro-12fh500-30cm-500w-tu-neo-faital12fh500-sid242.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-faitalpro-12pr320-30cm-400w-tu-neo-faital12pr320-sid243.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-faitalpro-12pr300-30cm-300w-tu-neo-faital12pr300-sid244.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-tram-faitalpro-10fh520-25cm-400w-tu-neo-faital10fh520-sid245.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-faitalpro-10pr300-25cm-300w-tu-neo-faital10pr300-sid246.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-tram-faitalpro-10fe200-25cm-150w-tu-thuong-faital10fe200-sid247.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-mid-bass-faitalpro-8pr200-20cm-200w-tu-neo-faital8pr200-sid248.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-am-faitalpro-8fe200-20cm-130w-tu-thuong-faital8fe200-sid249.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-mid-cao-cap-faitalpro-6pr122-16cm-160w-tu-neo-faital6pr122-sid250.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-tu-neo-faitalpro-hf206-hong-2-inch-100w-faitalhf206-sid251.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-tu-neo-faitalpro-hf204-hong-2-inch-80w-faitalhf204-sid252.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-tu-neo-faitalpro-hf146-hong-14-inch-80w-faitalhf146-sid253.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-tu-neo-faitalpro-hf108-hong-1-inch-60w-faitalhf108-sid254.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-khung-long-fane-colossus-21xb-60cm-1200w-tu-thuong-fanecolossus21xb-sid255.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-hoi-fane-colossus-18sb-50cm-800w-tu-thuong-fanecolossus18sb-sid256.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-tu-neo-fane-colossus-18neo-50cm-1200w-sieu-nhe-fanecolossus18neo-sid257.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-cong-suat-lon-fane-colossus-prime-18xs-50cm-1600w-fanecolossusprime18xs-sid258.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-4-tac-fane-colossus-15xb-40cm-800w-tu-thuong-fanecolossus15xb-sid259.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-fane-colossus-15mb-40cm-600w-coil-100mm-fanecolossus15mb-sid260.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-tu-neo-fane-colossus-15neo-40cm-700w-fanecolossus15neo-sid261.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-fane-colossus-12mb-30cm-500w-coil-75mm-fanecolossus12mb-sid262.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-sub-roi-fane-sovereign-18-500-50cm-500w-chinh-hang-fanesovereign18500-sid263.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-fane-sovereign-15-600lf-40cm-600w-fanesovereign15600lf-sid264.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-fane-sovereign-15-400-40cm-400w-chinh-hang-fanesovereign15400-sid265.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-toan-dai-fane-sovereign-15-250tc-40cm-250w-fanesovereign15250tc-sid266.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-bass-roi-fane-sovereign-12-500lf-30cm-500w-fanesovereign12500lf-sid267.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-full-roi-fane-sovereign-12-300-30cm-300w-chinh-hang-fanesovereign12300-sid268.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-tram-fane-sovereign-10-300-25cm-300w-fanesovereign10300-sid269.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-trung-am-fane-sovereign-8-225-20cm-225w-chinh-hang-fanesovereign8225-sid270.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-fane-cd-280-hong-2-inch-80w-mang-titanium-fanecd280-sid271.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-fane-cd-150-hong-1-inch-50w-mang-titanium-fanecd150-sid272.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/san-pham/cu-loa-treble-ken-fane-cd-130-hong-1-inch-40w-chinh-hang-uk-fanecd130-sid273.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>http://vpasound.com/tin-tuc/huong-dan-chon-cong-suat-cuc-day-cat-tan-dsp-chuan-cho-cu-loa-sub-18-inched.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/huong-dan-tinh-the-tich-thung-loa-sub-hoi-18-inch-chuan-ky-thuat.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/so-sanh-cu-loa-tu-neodymium-va-tu-thuong-ferrite.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/ban-giao-he-thong-am-thanh-hoi-truong-500-cho-ngoi-tai-dong-hoi.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/cach-cat-tan-so-crossover-chuan-giua-loa-full-va-loa-sub.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/top-5-cu-loa-bass-roi-40cm-15-inch-ban-chay-nhat.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/huong-dan-dau-noi-tro-khang-loa-8-ohm-4-ohm-an-toan-cho-cuc-day.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/bi-quyet-xu-ly-tieng-hu-rit-tren-ban-mixer-so-midas-m32r.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/lap-dat-dan-karaoke-kinh-doanh-cao-cap-voi-loa-dong-truc-celestion.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/cuc-day-nguon-xung-class-d-va-nguon-xuyen-class-h-loai-nao-danh-sub-tot.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/cach-chon-mach-phan-tan-phu-hop-cho-loa-full-doi-40cm-va-treble-750.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/vpa-sound-phan-phoi-cu-loa-faitalpro-fane-audio-day-du-co-cq.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/giai-phap-set-up-he-thong-anh-sang-san-khau-voi-den-beam-450w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/huong-dan-bao-quan-va-ve-sinh-cu-loa-roi-sau-khi-chay-su-kien-ngoai-troi.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/tim-hieu-thong-so-thiele-small-fs-qts-vas-xmax-khi-chon-cu-loa-roi.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/ban-giao-dan-am-thanh-dam-cuoi-su-kien-luu-dong-full-neo-tai-bo-trach.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/cach-can-chinh-limiter-tren-controller-dsp-de-bao-ve-cu-loa.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/so-sanh-hong-ken-treble-1-inch-1-4-inch-va-2-inch.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/huong-dan-su-dung-day-tin-hieu-canon-xlr-can-bang-triet-tieu-nhieu.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/chinh-sach-chiet-khau-dac-biet-danh-cho-xuong-dong-thung-loa-va-dai-ly.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>http://vpasound.com/tin-tuc/ban-giao-he-thong-am-thanh-quan-acoustic-lounge-tai-phong-nha.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>

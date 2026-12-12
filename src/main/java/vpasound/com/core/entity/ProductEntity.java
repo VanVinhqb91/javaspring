@@ -119,6 +119,9 @@ public class ProductEntity {
 	@Column(name = "status")
 	private Integer status;
 	
+	@Column(name = "views")
+	private Long views;
+	
 	@OneToMany(mappedBy = "product", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
 	@org.hibernate.annotations.BatchSize(size = 20)
 	@OrderBy("id ASC")

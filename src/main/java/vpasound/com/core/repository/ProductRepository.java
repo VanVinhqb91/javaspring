@@ -93,4 +93,11 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long>, J
     @EntityGraph(attributePaths = {"brand", "attributeValues", "attributeValues.attribute"})
     @Query("SELECT p FROM ProductEntity p WHERE p.status = 1 AND p.categoryId IN :categoryIds ORDER BY p.id DESC")
     List<ProductEntity> findTop9ByCategoryIds(@Param("categoryIds") List<Integer> categoryIds, Pageable pageable);
+    
+    // Cong don views cua product_id khi Kafka consumer lay ve de luu database
+    @Modifying
+    @Transactional
+    @Query("UPDATE ProductEntity p SET p.views = COALESCE(p.views, 0) + :count WHERE p.id = :productId")
+    void incrementProductViews(@Param("productId") Long productId, @Param("count") int count);
+
 }

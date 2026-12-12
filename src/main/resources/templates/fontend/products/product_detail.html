@@ -463,15 +463,18 @@
             // Lấy thông tin từ Thymeleaf Model truyền vào Javascript
             const currentProductId = /*[[${product.id}]]*/ 1;
             const currentUserId = /*[[${currentUser}]]*/ 'GUEST';
+            const productName = /*[[${product.name}]]*/ 'Iphone 15';
+            const productQty = /*[[${product.qty}]]*/ '10';
+            const productPrice = /*[[${product.price}]]*/ '10000000';
 
             // Hàm gọi API ngầm gửi sang Controller xử lý
             function sendTrackingEvent(activityType) {
                 const payload = {
                     userId: currentUserId,
                     id: currentProductId,
-                    name: "iphone 15",
-                    qty: 11,
-                    price: 240,
+                    name: productName,
+                    qty: productQty,
+                    price: productPrice,
                     activityType: activityType
                 };
 
