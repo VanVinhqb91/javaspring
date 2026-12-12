@@ -87,7 +87,7 @@
                 <h1 class="text-[26px] text-slate-900 mb-2.5 leading-[1.3]">[[${product.name}]]</h1>
 
                 <div class="flex items-center flex-wrap gap-4 text-[13px] text-muted pb-4 border-b border-line mb-[18px]">
-                    <span class="text-accent font-bold">★★★★★ 4.9 (18 đánh giá)</span>
+                    <span class="text-accent text-[#F59E0B]">★★★★★ [[${avgRating + '/5'}]] ([[${reviewCount}]] đánh giá)</span>
                     <span>|</span>
                     <span>Mã SP: <strong>[[${product.sku}]]</strong></span>
                     <span>|</span>
@@ -99,7 +99,7 @@
                         class="text-[28px] font-extrabold text-primary text-red-600">8.650.000 đ</span>
                     <span th:text="${product.originalPrice != null && product.originalPrice > 0 ? #numbers.formatDecimal(product.originalPrice, 0, 'POINT', 0, 'COMMA') + ' đ' : ''}"
                         class="text-base text-muted line-through">9.800.000 đ</span>
-                    <span class="text-sm text-muted ml-auto">Giá sỉ đại lý & xưởng thùng loa, Liên hệ: </span>
+                    <span class="text-sm text-muted ml-auto">Giá sỉ đại lý & xưởng thùng loa, Liên hệ.</span>
                 </div>
 
                 <!-- 4 Thông số nổi bật -->
@@ -115,12 +115,11 @@
 
                 <!-- Số lượng & Nút hành động -->
                 <div class="flex gap-3.5 mb-[22px] flex-wrap">
-                    <div class="flex border border-line rounded-lg overflow-hidden h-12">
-                        <button type="button" class="w-10 bg-slate-100 border-0 text-lg font-bold cursor-pointer" onclick="updateQty(-1)">−</button>
-                        <input type="text" id="qtyInput" value="1" readonly class="w-[50px] text-center border-0 font-bold text-[15px]">
-                        <button type="button" class="w-10 bg-slate-100 border-0 text-lg font-bold cursor-pointer" onclick="updateQty(1)">+</button>
-                    </div>
-                    <button class="flex-1 min-w-[200px] h-12 bg-black text-white border-0 text-[15px] cursor-pointer transition-colors duration-200" onclick="addToCart()">🛒 Thêm vào Giỏ Hàng</button>
+                    <button type="button"
+                        th:data-id="${product.id}"
+                        class="btn-add-cart flex-1 min-w-[200px] h-12 bg-black text-white border-0 text-[15px] cursor-pointer transition-colors duration-200">
+                        🛒 Thêm vào Giỏ Hàng
+                    </button>
                     <button class="h-12 px-5 bg-slate-50 text-black border border-primary text-sm cursor-pointer" onclick="alert('Kỹ sư âm thanh VPA Sound (0901 139 401) sẽ liên hệ báo giá sỉ cho bạn ngay!')">📞 Báo Giá Đại Lý</button>
                 </div>
 
@@ -225,7 +224,7 @@
             <div class="flex items-center gap-8 bg-slate-50 p-5 rounded-lg mb-6 flex-wrap">
                 <div class="text-center pr-7 border-r border-line">
                     <strong class="text-[42px] text-primary block leading-none" th:text="${avgRating + '/5'}">4.9/5</strong>
-                    <div class="text-accent text-lg my-1">★★★★★</div>
+                    <div class="text-accent text-[30px] my-1 text-[#F59E0B]">★★★★★</div>
                     <span class="text-[13px] text-muted">
                         Dựa trên <strong th:text="${reviewCount}">0</strong> đánh giá thực tế
                     </span>
@@ -551,23 +550,6 @@
                     videoBox.classList.remove('hidden');
                 }
                 setActiveThumb(el);
-            }
-
-            // 2. Tăng giảm số lượng
-            function updateQty(delta) {
-                const input = document.getElementById('qtyInput');
-                let val = parseInt(input.value) + delta;
-                if (val < 1) val = 1;
-                input.value = val;
-            }
-
-            // 3. Thêm vào giỏ hàng
-            let cartTotal = 0;
-            function addToCart() {
-                const qty = parseInt(document.getElementById('qtyInput').value);
-                cartTotal += qty;
-                document.getElementById('cartCount').innerText = cartTotal;
-                alert(`Đã thêm ${qty} x Củ Loa Fane Colossus Prime 18XS vào giỏ hàng!`);
             }
 
             // 4. Gửi bình luận trực tiếp
