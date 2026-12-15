@@ -9,12 +9,12 @@
 <body>
     <div layout:fragment="content" class="mb-[80px]">
         <!-- THANH DANH MỤC PHONG CÁCH TỦ MÁY PRO AUDIO RACKMOUNT 19-INCH -->
-        <div class="relative bg-[#111317] text-white mb-7 border-y-2 border-slate-800 shadow-2xl flex items-stretch select-none">
+        <div class="relative bg-white text-black mb-7 flex items-stretch select-none">
             <div class="max-w-7xl mx-auto px-4 flex-1 p-3.5">
                 <!-- BREADCRUMB (LCD STYLE) -->
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-2 mb-0 border-slate-800">
                     <div class="flex items-center gap-3">
-                        <div class="bg-[#071912] py-1.5 shadow-inner flex items-center gap-2.5 flex-wrap">
+                        <div class="bg-white py-1.5 flex items-center gap-2.5 flex-wrap">
                             <!-- Chấm đèn LED đỏ lõi phát sáng -->
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                             <nav class="font-mono text-xs font-bold tracking-widest flex items-center gap-1.5 flex-wrap">
@@ -25,7 +25,7 @@
                                 <a th:href="@{/danh-muc}" class="hover:text-emerald-300 transition">Danh Mục</a>
                                 <th:block th:if="${currentCategory == null}">
                                     <span>/</span>
-                                    <span class="text-white">Tất Cả Danh Mục</span>
+                                    <span class="text-black">Tất Cả Danh Mục</span>
                                 </th:block>
                                 <th:block th:if="${currentCategory != null}">
                                     <!-- Nếu có danh mục cha thì hiện thêm tên danh mục cha -->
@@ -38,7 +38,7 @@
                                         </a>
                                     </th:block>
                                     <span>/</span>
-                                    <span class="text-white" th:text="${currentCategory.name}">Củ Loa Rời</span>
+                                    <span class="text-black" th:text="${currentCategory.name}">Củ Loa Rời</span>
                                 </th:block>
                             </nav>
                         </div>
@@ -49,16 +49,12 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                     
                     <!-- Khối CATE-ALL: Tự động Active sáng đèn đỏ khi currentCategory == null (trang /danh-muc) -->
-                    <div th:classappend="${currentCategory == null} 
-                              ? 'bg-[#261719] border-t-red-500/50 border-x-red-900/60 border-b-brand-red shadow-[0_4px_20px_rgba(220,38,38,0.25)]' 
-                              : 'bg-[#1e2229] hover:bg-[#252a33] border-t-slate-600/40 border-x-slate-800 border-b-black'"
-                         class="group relative flex flex-col justify-between border-t border-x border-b-[3px] p-3.5 transition-all">
+                    <div class="bg-[#f5f5f5] group relative flex flex-col justify-between border-t border-x border-b-[1px] p-3.5 transition-all">
                         
                         <div>
                             <!-- Header kênh + Đèn LED -->
                             <div class="flex items-center justify-between mb-2.5">
-                                <span th:classappend="${currentCategory == null} ? 'text-brand-red bg-black/60 border-red-900/60' : 'text-slate-400 bg-black/40 border-slate-800'"
-                                      class="font-mono text-[10px] font-bold px-1.5 py-0.5 border">
+                                <span class="font-mono ext-black text-[10px] font-bold px-1.5 py-0.5 border bg-white">
                                     CATE-ALL
                                 </span>
                                 
@@ -69,7 +65,7 @@
                             
                             <!-- Link click vào TẤT CẢ DANH MỤC -->
                             <a th:href="@{/danh-muc}" 
-                               th:classappend="${currentCategory == null} ? 'font-extrabold text-white' : 'font-bold text-slate-200 hover:text-brand-red'"
+                               th:classappend="${currentCategory == null} ? 'font-extrabold text-black' : 'font-bold'"
                                class="block text-xs sm:text-[13px] mb-2 transition">
                                 Tất Cả Danh Mục
                             </a>
@@ -78,7 +74,7 @@
                         <!-- Nút con bên dưới -->
                         <div class="flex flex-wrap gap-1.5 pt-2 border-white/10">
                             <a th:href="@{/san-pham}" 
-                               class="text-[11px] px-2 py-0.5 border transition leading-snug bg-black/40 text-slate-300 border-slate-700/80 hover:border-brand-red hover:text-white">
+                               class="text-[11px] px-2 py-0.5 transition leading-snug border border-slate-200 bg-white">
                                 Toàn Bộ Sản Phẩm
                             </a>
                         </div>
@@ -88,17 +84,13 @@
                     <th:block th:each="cate, stat : ${allCategories}">
                         <!-- Active thẻ Cha khi: đang xem chính nó HOẶC đang xem một danh mục Con của nó -->
                         <div th:with="isParentActive=${currentCategory != null and (currentCategory.id == cate.id or (currentCategory.parent != null and currentCategory.parent.id == cate.id))}"
-                             th:classappend="${isParentActive} 
-                                  ? 'bg-[#261719] border-t-red-500/50 border-x-red-900/60 border-b-brand-red shadow-[0_4px_20px_rgba(220,38,38,0.25)]' 
-                                  : 'bg-[#1e2229] hover:bg-[#252a33] border-t-slate-600/40 border-x-slate-800 border-b-black'"
-                             class="group relative flex flex-col justify-between border-t border-x border-b-[3px] p-3.5 transition-all">
-                            
+                             class="bg-[#f5f5f5] group relative flex flex-col justify-between border-t border-x border-b-[1px] p-3.5 transition-all">
                             <div>
                                 <!-- Header kênh + Đèn LED -->
                                 <div class="flex items-center justify-between mb-2.5">
                                     <span th:text="${'CATE-' + (stat.count < 10 ? '0' + stat.count : stat.count)}"
-                                          th:classappend="${isParentActive} ? 'text-brand-red bg-black/60 border-red-900/60' : 'text-slate-400 bg-black/40 border-slate-800'"
-                                          class="font-mono text-[10px] font-bold px-1.5 py-0.5 border">
+                                          th:classappend="${isParentActive} ? 'text-brand-red border-red-900/60' : ''"
+                                          class="font-mono text-[10px] font-bold px-1.5 py-0.5 border bg-white border-slate-200">
                                         CATE-01
                                     </span>
                                     
@@ -110,7 +102,7 @@
                                 <!-- Link click vào DANH MỤC CHA -->
                                 <a th:href="@{|/danh-muc/${cate.slug}-sid${cate.id}.html|}"
                                    th:text="${cate.name}"
-                                   th:classappend="${isParentActive} ? 'font-extrabold text-white' : 'font-bold text-slate-200 hover:text-brand-red'"
+                                   th:classappend="${isParentActive} ? 'font-extrabold text-black' : 'font-bold'"
                                    class="block text-xs sm:text-[13px] mb-2 transition">
                                     Cục Đẩy Công Suất
                                 </a>
@@ -126,8 +118,8 @@
                                        th:href="@{|/danh-muc/${sub.slug}-sid${sub.id}.html|}"
                                        th:text="${sub.name}"
                                        th:classappend="${isSubActive} 
-                                            ? 'bg-brand-red text-white border-brand-red font-bold shadow-[0_0_8px_rgba(220,38,38,0.6)]' 
-                                            : 'bg-black/40 text-slate-300 border-slate-700/80 hover:border-brand-red hover:text-white'"
+                                            ? 'bg-brand-red text-white border-brand-red font-bold' 
+                                            : 'bg-white border-slate-200 hover:border-brand-red hover:text-black'"
                                        class="text-[11px] px-2 py-0.5 border transition leading-snug">
                                         Cục Đẩy 2 Kênh
                                     </a>
@@ -135,17 +127,20 @@
 
                             </div>
 
-                            <!-- Dòng chữ mặc định nếu danh mục cha chưa có danh mục con -->
-                            <span th:if="${cate.children == null or cate.children.isEmpty()}"
-                                  th:classappend="${isParentActive} ? 'text-red-300/90' : 'text-slate-500'"
-                                  class="block text-[11px] mt-1">
-                                Thiết bị chính hãng
-                            </span>
+                            <div th:if="${cate.children == null or cate.children.isEmpty()}"
+                                class="flex flex-wrap gap-1.5 pt-2 border-white/10">
+                                <a th:classappend="${isParentActive} 
+                                    ? 'bg-brand-red text-white border-brand-red font-bold' 
+                                    : 'bg-white border-slate-200 hover:border-brand-red hover:text-black'"
+                                    th:href="@{|/danh-muc/${cate.slug}-sid${cate.id}.html|}" 
+                                    class="text-[11px] px-2 py-0.5 border transition leading-snug">
+                                    Toàn Bộ Sản Phẩm
+                                </a>
+                            </div>
+                            
                         </div>
                     </th:block>
-
                 </div>
-
             </div>
         </div>
                 
@@ -201,7 +196,7 @@
                         <div class="p-3.5">
                             <span th:if="${product.brand?.name != null and !#strings.isEmpty(product.brand?.name)}"
                                   th:text="${product.brand?.name}"
-                                  class="inline-block bg-slate-900 text-white text-[10px] font-bold uppercase px-2 py-0.5 tracking-wider mb-2">
+                                  class="inline-block bg-[#f5f5f5] text-black text-[9px] font-bold uppercase px-2 py-0.5 tracking-wider mb-2">
                                 FANE AUDIO
                             </span>
                             
@@ -239,7 +234,7 @@
                         
                         <button type="button"
                                 th:data-id="${product.id}"
-                                class="btn-add-cart bg-brand-dark hover:bg-brand-red text-white text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
+                                class="btn-add-cart bg-[#f5f5f5] hover:bg-brand-red text-black hover:text-white border border-slate-200 text-xs font-semibold px-2.5 py-2 transition whitespace-nowrap">
                             Giỏ Hàng
                         </button>
                     </div>
