@@ -86,11 +86,16 @@ services:
   rabbitmq:
     image: rabbitmq:3-management
     container_name: rabbitmq-vpa
+    build:
+        context: .
+        dockerfile: Dockerfile.rabbitmq
     ports:
       - "5672:5672"
       - "15672:15672"
       - "61613:61613"
       - "15674:15674"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
     command: >
       sh -c "echo '[rabbitmq_management, rabbitmq_prometheus, rabbitmq_stomp, rabbitmq_web_stomp].' > /etc/rabbitmq/enabled_plugins && exec rabbitmq-server"
 
@@ -115,6 +120,7 @@ services:
 volumes:
     redisinsight_data:
     mysql_vpa_data:
+    rabbitmq_data:
 
         
         

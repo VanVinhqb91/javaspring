@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-[75px] flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+            <!-- HEADER -->
+                <div class="bg-[#413c38] text-white p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-lg font-bold uppercase tracking-wide">Lên lịch Tự động Đăng bài Fanpage Facebook</h1>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Vận hành bằng <strong class="text-amber-400">RabbitMQ Delayed Queue</strong> — Hẹn giờ chính xác từng bài, tự động rải lịch nhiều ngày liên tiếp & chống trùng lặp sản phẩm.
+                        </p>
+                    </div>
+                    <a th:href="@{${urlSecretKey.url('/backend/catalogs/product')}}" class="text-xs bg-white text-black px-3 py-2 font-bold">
+                        ← Quay lại Sản phẩm
+                    </a>
+                </div>
+
+                <!-- THÔNG BÁO -->
+                <div th:if="${successMessage}" class="p-3 bg-emerald-50 border-l-4 border-emerald-600 text-emerald-800 text-xs font-bold" th:text="${successMessage}"></div>
+                <div th:if="${errorMessage}" class="p-3 bg-red-50 border-l-4 border-red-600 text-red-800 text-xs font-bold" th:text="${errorMessage}"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- CỘT TRÁI (5 PHẦN): CHỌN SẢN PHẨM & RẢI LỊCH 10 NGÀY -->
+                    <div class="lg:col-span-5 bg-slate-50 border border-slate-300 p-4">
+                        <h2 class="text-sm font-bold border-b border-slate-200 pb-2.5 mb-3">
+                            1. Chọn sản phẩm & Rải lịch nhiều ngày
+                        </h2>
+
+                        <form th:action="@{${urlSecretKey.url('/backend/marketings/facebook-posts/add')}}" method="post">
+                            <!-- Cấu hình ngày bắt đầu & giờ đăng -->
+                            <div class="grid grid-cols-3 gap-2 mb-3 bg-slate-50 p-2.5 border border-slate-200 text-xs">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Ngày bắt đầu:</label>
+                                    <input type="date" name="startDate" required
+                                           th:value="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}"
+                                           class="w-full border border-slate-300 bg-white px-2 py-1 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Giờ đăng:</label>
+                                    <input type="time" name="postTime" value="09:30" required
+                                           class="w-full border border-slate-300 bg-white px-2 py-1 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Tần suất:</label>
+                                    <select name="postsPerDay" class="w-full border border-slate-300 bg-white px-2 py-1 text-xs">
+                                        <option value="5" selected>5 bài / ngày</option>
+                                        <option value="1">1 bài / ngày</option>
+                                        <option value="2">2 bài / ngày</option>
+                                        <option value="3">3 bài / ngày</option>
+                                        <option value="4">4 bài / ngày</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Ô tìm kiếm nhanh -->
+                            <input type="text" id="filterProductInput" onkeyup="filterProductTable()"
+                                   placeholder="Gõ tên sản phẩm để tìm nhanh..."
+                                   class="w-full border border-slate-300 px-3 py-2 text-xs mb-2 focus:outline-none focus:border-orange-600">
+
+                            <div class="flex items-center justify-between text-xs mb-2 bg-slate-50 p-2 border border-slate-200">
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" name="ignoreDuplicate" value="true" id="allowDuplicateChk" onchange="toggleDuplicateCheckboxes()">
+                                    <span>Cho phép chọn lại sản phẩm đã đăng</span>
+                                </label>
+                                <span class="font-bold text-orange-700">Đã chọn: <span id="selectedProdCount">0</span></span>
+                            </div>
+
+                            <div class="max-h-[940px] overflow-y-auto bg-white border border-slate-200 divide-y divide-slate-200">
+                                <label th:each="p : ${products}"
+                                       th:with="isUsed=${usedProductIds.contains(p.id)}"
+                                       class="product-row flex items-center gap-3 p-2.5 hover:bg-slate-50 cursor-pointer text-xs">
+                                    <input type="checkbox" name="productIds" th:value="${p.id}"
+                                           th:disabled="${isUsed}"
+                                           th:data-used="${isUsed}"
+                                           onchange="updateSelectedCount()"
+                                           class="prod-chk w-4 h-4 accent-orange-600">
+                                    <img th:src="${p.urlImage}" alt="" class="w-10 h-10 object-contain border border-slate-200 bg-white shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="prod-name font-semibold text-slate-800 truncate" th:text="${p.name}"></div>
+                                        <div class="mt-0.5 flex items-center gap-2">
+                                            <span th:if="${isUsed}" class="bg-slate-50 text-slate-600 text-[10px] font-bold px-1.5 py-0.5">
+                                                Đã Đăng / Đã Lên Lịch
+                                            </span>
+                                            <span th:unless="${isUsed}" class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5">
+                                                Chưa Đăng
+                                            </span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <button type="submit"
+                                    class="mt-3 w-full bg-[#eb5202] hover:bg-orange-700 text-white font-bold text-xs uppercase py-2.5 cursor-pointer transition">
+                                + Đưa vào hàng đợi RabbitMQ
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- CỘT PHẢI (7 PHẦN): HÀNG ĐỢI & LỊCH SỬ -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- HÀNG ĐỢI CHỜ ĐĂNG -->
+                        <div class="bg-white border border-slate-300 p-4">
+                            <h2 class="text-sm font-bold border-b border-slate-200 pb-2.5 mb-3 flex items-center justify-between">
+                                <span>2. Danh sách bài đang chờ đến giờ đăng (<span th:text="${pendingQueue.size()}">0</span>)</span>
+                                <span class="text-[11px] font-normal text-slate-500">Có thể sửa giờ riêng từng bài</span>
+                            </h2>
+                            <!-- Nút Xóa tất cả & Dọn sạch RabbitMQ -->
+                            <form th:if="${!pendingQueue.isEmpty()}"
+                                  th:action="@{/backend/marketings/facebook-posts/clear-all-pending}"
+                                  method="post"
+                                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa toàn bộ hàng đợi và dọn sạch tin nhắn đang chờ trên RabbitMQ không?');">
+                                <button type="submit"
+                                        class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer transition">
+                                    🗑 Xóa tất cả & Dọn RabbitMQ
+                                </button>
+                            </form>
+
+                            <div th:if="${pendingQueue.isEmpty()}" class="text-xs text-slate-500 py-6 text-center bg-slate-50 border border-dashed border-slate-300">
+                                Chưa có bài viết nào trong hàng đợi. Hãy chọn sản phẩm ở cột bên trái!
+                            </div>
+
+                            <div class="space-y-3">
+                                <div th:each="item : ${pendingQueue}" class="border border-slate-300 p-3 bg-slate-50">
+                                    <form th:action="@{|/backend/marketings/facebook-posts/update/${item.id}|}" method="post" class="space-y-2">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div class="flex items-center gap-2">
+                                                <span class="text-xs font-bold text-orange-700">Giờ đăng:</span>
+                                                <input type="datetime-local" name="scheduledAt"
+                                                       th:value="${#temporals.format(item.scheduledAt, 'yyyy-MM-dd''T''HH:mm')}"
+                                                       required
+                                                       class="border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-slate-800">
+                                                <span class="text-xs font-bold text-slate-800">ID: [[${item.product.id}]] | </span>
+                                                <span class="text-xs font-bold text-slate-800"
+                                                      th:text="${item.product != null ? item.product.name : 'SP #' + item.productId}"></span>
+                                            </div>
+                                            <button type="submit" class="bg-[#eb5202] hover:bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                                Lưu lịch & Nội dung
+                                            </button>
+                                        </div>
+
+                                        <div class="flex gap-3">
+                                            <img th:src="${item.imageUrl}" alt="" class="w-16 h-16 object-contain border border-slate-300 bg-white shrink-0">
+                                            <textarea name="customCaption" rows="12" th:text="${item.customCaption}"
+                                                      class="w-full border border-slate-300 bg-white p-2 text-xs focus:outline-none focus:border-orange-600"></textarea>
+                                        </div>
+                                    </form>
+
+                                    <div class="mt-2 pt-2 border-t border-slate-200 flex justify-end gap-2">
+                                        <form th:action="@{|/backend/marketings/facebook-posts/publish-now/${item.id}|}" method="post">
+                                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                                Đăng ngay lên FB
+                                            </button>
+                                        </form>
+                                        <form th:action="@{|/backend/marketings/facebook-posts/delete/${item.id}|}" method="post">
+                                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                                Xóa khỏi hàng đợi
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LỊCH SỬ ĐÃ ĐĂNG -->
+                        <div class="bg-white border border-slate-300 p-4">
+                            <h2 class="text-sm font-bold border-b border-slate-200 pb-2.5 mb-3">
+                                3. Lịch sử đã đăng các ngày trước (Chống trùng lặp)
+                            </h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100 border-b border-slate-300">
+                                            <th class="p-2">Sản phẩm</th>
+                                            <th class="p-2">Thời gian đăng</th>
+                                            <th class="p-2">Trạng thái</th>
+                                            <th class="p-2">FB Post ID</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr th:each="h : ${postHistory}">
+                                            <td class="p-2 font-medium" th:text="${h.product != null ? h.product.name : 'SP #' + h.productId}"></td>
+                                            <td class="p-2 text-slate-600" th:text="${h.postedAt != null ? #temporals.format(h.postedAt, 'dd/MM/yyyy HH:mm') : '-'}"></td>
+                                            <td class="p-2">
+                                                <span th:if="${h.status == 'POSTED'}" class="bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 text-[10px]">THÀNH CÔNG</span>
+                                                <span th:if="${h.status == 'FAILED'}" th:title="${h.errorMessage}" class="bg-red-100 text-red-700 font-bold px-1.5 py-0.5 text-[10px] cursor-help">LỖI</span>
+                                            </td>
+                                            <td class="p-2 font-mono text-[11px] text-slate-500" th:text="${h.fbPostId ?: '-'}"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function filterProductTable() {
+                    const kw = document.getElementById('filterProductInput').value.toLowerCase();
+                    document.querySelectorAll('.product-row').forEach(row => {
+                        const name = row.querySelector('.prod-name').textContent.toLowerCase();
+                        row.style.display = name.includes(kw) ? '' : 'none';
+                    });
+                }
+
+                function toggleDuplicateCheckboxes() {
+                    const allow = document.getElementById('allowDuplicateChk').checked;
+                    document.querySelectorAll('.prod-chk').forEach(chk => {
+                        if (chk.dataset.used === 'true') {
+                            chk.disabled = !allow;
+                            if (!allow) chk.checked = false;
+                        }
+                    });
+                    updateSelectedCount();
+                }
+
+                function updateSelectedCount() {
+                    const count = document.querySelectorAll('.prod-chk:checked').length;
+                    document.getElementById('selectedProdCount').textContent = count;
+                }
+            </script>
+        </main>
+    </div>
+</body>
+</html>

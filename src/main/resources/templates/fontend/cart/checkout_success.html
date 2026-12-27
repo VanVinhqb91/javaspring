@@ -63,7 +63,7 @@
                     <div class="grid grid-cols-3 gap-2 text-center relative">
                         <!-- Bước 1: Active -->
                         <div class="relative">
-                            <div class="w-8 h-8 mx-auto bg-brand-red text-white font-mono text-xs font-bold flex items-center justify-center shadow-sm">
+                            <div class="w-8 h-8 mx-auto bg-black text-white font-mono text-xs font-bold flex items-center justify-center shadow-sm">
                                 01
                             </div>
                             <span class="block text-xs font-bold text-slate-900 mt-2">Tiếp Nhận Đơn</span>
@@ -98,23 +98,23 @@
 
                     <div class="divide-y divide-slate-100 text-sm">
                         <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                            <span class="text-slate-500 font-medium">Người nhận hàng:</span>
-                            <span class="sm:col-span-2 font-bold text-slate-900" th:text="${order.receiverName}">
+                            <span class="text-slate-900">Người nhận hàng:</span>
+                            <span class="sm:col-span-2 text-slate-900" th:text="${order.receiverName}">
                                 Nguyễn Văn A - 0909xxxxxx
                             </span>
                         </div>
 
                         <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1"
                              th:if="${order.shippingAddress != null and order.shippingAddress.fullAddress != null}">
-                            <span class="text-slate-500 font-medium">Địa chỉ giao hàng:</span>
-                            <span class="sm:col-span-2 text-slate-800 font-medium" th:text="${order.shippingAddress.fullAddress}">
+                            <span class="text-slate-900">Địa chỉ giao hàng:</span>
+                            <span class="sm:col-span-2 text-slate-900" th:text="${order.shippingAddress.fullAddress}">
                                 Số nhà, Phường/Xã, Quận/Huyện, Tỉnh/Thành
                             </span>
                         </div>
 
                         <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                            <span class="text-slate-500 font-medium">Phương thức thanh toán:</span>
-                            <span class="sm:col-span-2 font-semibold text-slate-900"
+                            <span class="text-slate-900">Phương thức thanh toán:</span>
+                            <span class="sm:col-span-2 text-slate-900"
                                   th:text="${order.paymentMethod == 1 ? 'Thanh toán tiền mặt khi nhận hàng (COD)' : 'Chuyển khoản ngân hàng (QR 24/7)'}">
                                 Thanh toán khi nhận hàng (COD)
                             </span>
@@ -122,8 +122,8 @@
 
                         <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1"
                              th:if="${order.note != null and !#strings.isEmpty(order.note)}">
-                            <span class="text-slate-500 font-medium">Liên hệ & Ghi chú:</span>
-                            <span class="sm:col-span-2 text-slate-700" th:text="${order.note}"></span>
+                            <span class="text-slate-900">Liên hệ & Ghi chú:</span>
+                            <span class="sm:col-span-2 text-slate-900" th:text="${order.note}"></span>
                         </div>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                             Về Trang Chủ
                         </a>
                         <a th:href="@{/danh-muc}"
-                           class="px-5 py-2.5 bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider transition shadow-sm">
+                           class="px-5 py-2.5 bg-[#f5f5f5] text-black border border-slate-300 text-xs font-bold uppercase tracking-wider hover:border-slate-900 transition shadow-sm">
                             Tiếp Tục Mua Sắm →
                         </a>
                     </div>
