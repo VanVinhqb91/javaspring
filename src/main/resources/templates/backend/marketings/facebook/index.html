@@ -25,7 +25,7 @@
                 <div th:if="${successMessage}" class="p-3 bg-emerald-50 border-l-4 border-emerald-600 text-emerald-800 text-xs font-bold" th:text="${successMessage}"></div>
                 <div th:if="${errorMessage}" class="p-3 bg-red-50 border-l-4 border-red-600 text-red-800 text-xs font-bold" th:text="${errorMessage}"></div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-[30px]">
                     
                     <!-- CỘT TRÁI (5 PHẦN): CHỌN SẢN PHẨM & RẢI LỊCH 10 NGÀY -->
                     <div class="lg:col-span-5 bg-slate-50 border border-slate-300 p-4">
@@ -114,11 +114,11 @@
                             </h2>
                             <!-- Nút Xóa tất cả & Dọn sạch RabbitMQ -->
                             <form th:if="${!pendingQueue.isEmpty()}"
-                                  th:action="@{/backend/marketings/facebook-posts/clear-all-pending}"
+                                  th:action="@{${urlSecretKey.url('/backend/marketings/facebook-posts/clear-all-pending')}}"
                                   method="post"
                                   onsubmit="return confirm('Bạn có chắc chắn muốn xóa toàn bộ hàng đợi và dọn sạch tin nhắn đang chờ trên RabbitMQ không?');">
                                 <button type="submit"
-                                        class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer transition">
+                                        class="bg-red-700 hover:bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer transition">
                                     🗑 Xóa tất cả & Dọn RabbitMQ
                                 </button>
                             </form>
@@ -129,21 +129,16 @@
 
                             <div class="space-y-3">
                                 <div th:each="item : ${pendingQueue}" class="border border-slate-300 p-3 bg-slate-50">
-                                    <form th:action="@{|/backend/marketings/facebook-posts/update/${item.id}|}" method="post" class="space-y-2">
+                                    <form id="formUpdated" th:action="@{${urlSecretKey.url('/backend/marketings/facebook-posts/update/' + item.id)}}" method="post" class="space-y-2">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
                                             <div class="flex items-center gap-2">
-                                                <span class="text-xs font-bold text-orange-700">Giờ đăng:</span>
+                                                <span class="text-xs font-medium text-orange-700 w-[80px]">Giờ đăng:</span>
                                                 <input type="datetime-local" name="scheduledAt"
                                                        th:value="${#temporals.format(item.scheduledAt, 'yyyy-MM-dd''T''HH:mm')}"
                                                        required
                                                        class="border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-slate-800">
-                                                <span class="text-xs font-bold text-slate-800">ID: [[${item.product.id}]] | </span>
-                                                <span class="text-xs font-bold text-slate-800"
-                                                      th:text="${item.product != null ? item.product.name : 'SP #' + item.productId}"></span>
+                                                <span class="text-xs font-bold text-slate-800">[ ID: [[${item.product.id}]] ] - [[${item.product != null ? item.product.name : 'SP #' + item.productId}]]</span>
                                             </div>
-                                            <button type="submit" class="bg-[#eb5202] hover:bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
-                                                Lưu lịch & Nội dung
-                                            </button>
                                         </div>
 
                                         <div class="flex gap-3">
@@ -154,13 +149,16 @@
                                     </form>
 
                                     <div class="mt-2 pt-2 border-t border-slate-200 flex justify-end gap-2">
-                                        <form th:action="@{|/backend/marketings/facebook-posts/publish-now/${item.id}|}" method="post">
-                                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                        <button type="submit" form="formUpdated" class="bg-[#413c38] text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                            Lưu lịch & Nội dung
+                                        </button>
+                                        <form th:action="@{${urlSecretKey.url('/backend/marketings/facebook-posts/publish-now/' + item.id)}}" method="post">
+                                            <button type="submit" class="bg-[#413c38] text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
                                                 Đăng ngay lên FB
                                             </button>
                                         </form>
-                                        <form th:action="@{|/backend/marketings/facebook-posts/delete/${item.id}|}" method="post">
-                                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                        <form th:action="@{${urlSecretKey.url('/backend/marketings/facebook-posts/delete/' + item.id)}}" method="post">
+                                            <button type="submit" class="bg-[#413c38] text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
                                                 Xóa khỏi hàng đợi
                                             </button>
                                         </form>
@@ -172,33 +170,38 @@
                         <!-- LỊCH SỬ ĐÃ ĐĂNG -->
                         <div class="bg-white border border-slate-300 p-4">
                             <h2 class="text-sm font-bold border-b border-slate-200 pb-2.5 mb-3">
-                                3. Lịch sử đã đăng các ngày trước (Chống trùng lặp)
+                                3. Lịch sử đã đăng các ngày trước (Chống trùng lặp), Page ID: [[${pageId}]]
                             </h2>
                             <div class="overflow-x-auto">
                                 <table class="w-full text-xs text-left border-collapse">
                                     <thead>
                                         <tr class="bg-slate-100 border-b border-slate-300">
+                                            <th class="p-2">ID</th>
                                             <th class="p-2">Sản phẩm</th>
                                             <th class="p-2">Thời gian đăng</th>
                                             <th class="p-2">Trạng thái</th>
                                             <th class="p-2">FB Post ID</th>
+                                            <th class="p-2">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-200">
                                         <tr th:each="h : ${postHistory}">
+                                            <td class="p-2 font-medium" th:text="${h.product != null ? h.id : 'SP #' + h.productId}"></td>
                                             <td class="p-2 font-medium" th:text="${h.product != null ? h.product.name : 'SP #' + h.productId}"></td>
                                             <td class="p-2 text-slate-600" th:text="${h.postedAt != null ? #temporals.format(h.postedAt, 'dd/MM/yyyy HH:mm') : '-'}"></td>
-                                            <td class="p-2">
-                                                <span th:if="${h.status == 'POSTED'}" class="bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 text-[10px]">THÀNH CÔNG</span>
-                                                <span th:if="${h.status == 'FAILED'}" th:title="${h.errorMessage}" class="bg-red-100 text-red-700 font-bold px-1.5 py-0.5 text-[10px] cursor-help">LỖI</span>
+                                            <td class="p-2 w-[100px]">
+                                                <span th:if="${h.status == 'POSTED'}" class="bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 text-[10px]">Thành Công</span>
+                                                <span th:if="${h.status == 'FAILED'}" th:title="${h.errorMessage}" class="bg-red-100 text-red-700 font-bold px-1.5 py-0.5 text-[10px] cursor-help">Lỗi</span>
                                             </td>
-                                            <td class="p-2 font-mono text-[11px] text-slate-500" th:text="${h.fbPostId ?: '-'}"></td>
+                                            <td class="p-2 font-mono text-[12px] text-slate-600" th:text="${h.fbPostId ?: '-'}"></td>
+                                            <td class="p-2 font-mono text-[12px] text-red-700">
+                                                <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-posts/delete-history/' + h.id)}}">Delete</a>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>

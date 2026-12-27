@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://thymeleaf.org">
+
+<head th:replace="~{backend/fragments/head :: htmlHeadProduct}"></head>
+
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+    <div class="flex flex-1">
+        <div th:replace="~{backend/fragments/leftsidebar :: htmlLeftSideBar}"></div>
+        <main class="ml-[75px] flex-1 bg-[#f5f5f5] p-6 overflow-x-auto">
+            <div th:replace="~{backend/fragments/header :: htmlHeader}"></div>
+            <div class="bg-[#413c38] text-white p-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-lg font-bold uppercase tracking-wide">Quản lý Tự Động Đăng Video (Google Drive → Fanpage)</h1>
+                    <p class="text-xs text-slate-300 mt-1">
+                        Vận hành bằng <strong class="text-amber-400">RabbitMQ Delayed Queue</strong> — Hẹn giờ chính xác từng bài, tự động rải lịch nhiều ngày liên tiếp & chống trùng lặp sản phẩm.
+                    </p>
+                </div>
+                <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-posts')}}"
+                    class="text-xs bg-white text-black px-3 py-2 font-bold">
+                    ← Quay lại Đăng bài Sản phẩm
+                </a>
+            </div>
+
+            <div th:if="${successMessage}"
+                class="bg-emerald-100 border border-emerald-400 text-emerald-800 px-4 py-2 text-xs font-bold"
+                th:text="${successMessage}">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-[30px]">
+                <!-- CỘT TRÁI: NHẬP LINK GOOGLE DRIVE & HẸN GIỜ -->
+                <div class="lg:col-span-5 bg-[#f5f5f5] border border-slate-300 p-4 h-fit">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                        <h2 class="text-sm font-bold">1. Chọn Video từ Google Drive (<span th:text="${driveVideos.size()}">0</span>)</h2>
+                        <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-videos')}}"
+                           class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold px-2 py-1">
+                            ↻ Làm mới Drive
+                        </a>
+                    </div>
+                    <form th:action="@{${urlSecretKey.url('/backend/marketings/facebook-videos/schedule-selected')}}"
+                          method="post" class="space-y-3 text-xs">
+                        <!-- Danh sách video lấy từ thư mục Google Drive -->
+                        <div class="max-h-72 overflow-y-auto border border-slate-300 divide-y divide-slate-200 bg-slate-50">
+                            <div th:if="${driveVideos.isEmpty()}" class="p-4 text-center text-slate-500">
+                                Chưa tìm thấy video nào trong thư mục Google Drive (kiểm tra lại API Key, Folder ID và quyền chia sẻ công khai).
+                            </div>
+
+                            <label th:each="dv : ${driveVideos}" class="flex items-center bg-white gap-2.5 p-2 hover:bg-orange-50 cursor-pointer">
+                                <input type="checkbox" name="selectedFileIds"
+                                    th:value="${dv.fileId}"
+                                    class="w-4 h-4 accent-orange-600 shrink-0">
+
+                                <img th:if="${dv.thumbnailLink != ''}" th:src="${dv.thumbnailLink}" referrerpolicy="no-referrer"
+                                     alt="Thumb" class="w-16 h-10 object-cover border border-slate-300 bg-black shrink-0">
+                                <div th:if="${dv.thumbnailLink == ''}"
+                                     class="w-16 h-10 bg-slate-800 text-white text-[10px] flex items-center justify-center shrink-0">VIDEO</div>
+
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-bold text-slate-800 truncate" th:text="${dv.cleanTitle}"></div>
+                                    <div class="text-[11px] text-slate-500">
+                                        <span th:text="${dv.sizeMb}"></span> • Ngày tải: <span th:text="${dv.createdTime}"></span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold mb-1">Nội dung mô tả bài đăng:</label>
+                            <textarea name="description" rows="8" required class="w-full border border-slate-200 p-2">
+                    🔥 TRẢI NGHIỆM ÂM THANH CHUYÊN NGHIỆP TẠI VINH HỒ AUDIO
+                    ✅ Hàng chính hãng - Bảo hành dài hạn - Giao hàng toàn quốc
+                    👉 Xem thông số chi tiết & đặt hàng tại: https://vpasound.com
+                    📞 Hotline / Zalo tư vấn: 0901.139.401 gặp Vinh
+                    #VPASound #AmThanhChuyenNghiep #DanKaraoke #Audio</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold mb-1">Thời gian đăng video đầu tiên:</label>
+                                <input type="datetime-local" name="startAt" required
+                                       class="w-full border border-slate-200 px-2 py-1.5">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">Giãn cách giữa các video (giờ):</label>
+                                <input type="number" name="intervalHours" value="4" min="1" max="48"
+                                       class="w-full border border-slate-200 px-2 py-1.5">
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 uppercase cursor-pointer">
+                            Lên lịch đăng vào RabbitMQ
+                        </button>
+                    </form>
+
+                </div>
+
+                <!-- CỘT PHẢI: HÀNG ĐỢI & LỊCH SỬ -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-[#f5f5f5] border border-slate-300 p-4">
+                        <h2 class="text-sm font-bold border-b border-slate-200 pb-2 mb-3">
+                            2. Video đang chờ đăng (<span th:text="${pendingVideos.size()}">0</span>)
+                        </h2>
+                        <div class="space-y-4">
+                            <div th:each="v : ${pendingVideos}"
+                                class="border border-slate-300 p-3 bg-white space-y-2">
+                                <form id="formUpdated"
+                                    th:action="@{${urlSecretKey.url('/backend/marketings/facebook-videos/update/' + v.id)}}"
+                                    method="post" class="space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-medium text-orange-700 w-[80px]">Giờ chạy:</span>
+                                            <input type="datetime-local" name="scheduledAt"
+                                                th:value="${#temporals.format(v.scheduledAt, 'yyyy-MM-dd''T''HH:mm')}"
+                                                class="border border-slate-300 bg-white px-2 py-1 text-xs font-bold">
+                                        </div>
+                                        <a th:href="${v.driveUrl}" target="_blank"
+                                            class="text-blue-600 underline text-[11px] font-bold">Mở link Drive ↗</a>
+                                        
+                                    </div>
+
+                                    <input type="text" name="driveUrl" th:value="${v.driveUrl}"
+                                        class="w-full border border-slate-200 bg-white px-2 py-1 text-[11px] font-mono text-blue-700">
+
+                                    <input type="text" name="videoTitle" th:value="${v.videoTitle}"
+                                        class="w-full border border-slate-200 bg-white px-2 py-1 text-xs font-bold">
+
+                                    <textarea name="description" rows="6" th:text="${v.description}"
+                                        class="w-full border border-slate-200 bg-white p-2 text-xs"></textarea>
+                                </form>
+
+                                <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+                                    <a class="text-blue-600 underline text-[11px] font-bold"></a>
+                                    <div class="flex gap-2">
+                                        <button type="submit" form="formUpdated"
+                                            class="bg-[#413c38] text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">
+                                            Lưu thay đổi
+                                        </button>
+                                        <form
+                                            th:action="@{${urlSecretKey.url('/backend/marketings/facebook-videos/publish-now/' + v.id)}}"
+                                            method="post">
+                                            <button type="submit"
+                                                class="bg-[#413c38] text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">Đăng
+                                                ngay</button>
+                                        </form>
+                                        <form
+                                            th:action="@{${urlSecretKey.url('/backend/marketings/facebook-videos/delete/' + v.id)}}"
+                                            method="post">
+                                            <button type="submit"
+                                                class="bg-[#413c38] text-white text-[11px] font-bold px-2.5 py-1 cursor-pointer">Xóa</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LỊCH SỬ -->
+                    <div class="bg-white border border-slate-300 p-4">
+                        <h2 class="text-sm font-bold border-b border-slate-200 pb-2 mb-3">3. Lịch sử Video đã
+                            đăng</h2>
+                        <table class="w-full text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-300 text-left">
+                                    <th class="p-2">ID</th>
+                                    <th class="p-2">Tiêu đề Video</th>
+                                    <th class="p-2">Thời gian</th>
+                                    <th class="p-2">Trạng thái</th>
+                                    <th class="p-2">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="h : ${historyVideos}" class="border-b border-slate-200">
+                                    <td class="p-2 font-medium" th:text="${h.id}"></td>
+                                    <td class="p-2 font-medium" th:text="${h.videoTitle}"></td>
+                                    <td class="p-2 font-medium"
+                                        th:text="${h.postedAt != null ? #temporals.format(h.postedAt, 'dd/MM/yyyy HH:mm') : '-'}">
+                                    </td>
+                                    <td class="p-2 font-medium text-[11px]">
+                                        <span th:if="${h.status == 'POSTED'}"
+                                            class="bg-emerald-100 text-emerald-800 px-2 py-0.5 font-bold">Thành Công</span>
+                                        <a th:if="${h.status == 'POSTED' and h.fbVideoId != null}"
+                                            th:href="@{|https://facebook.com/${pageId}/videos/${h.fbVideoId}|}"
+                                            target="_blank" class="ml-1 text-blue-600 underline font-bold">Xem ↗</a>
+                                        <span th:if="${h.status == 'FAILED'}" th:title="${h.errorMessage}"
+                                            class="bg-red-100 text-red-800 px-2 py-0.5 font-bold cursor-help">Lỗi</span>
+                                    </td>
+                                    <td class="p-2 font-medium text-[12px] text-red-700">
+                                        <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-videos/delete-history/' + h.id)}}">Delete</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

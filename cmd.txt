@@ -22,3 +22,10 @@ chcp 65001
     </p>
   </div>
 </div>
+
+List rabbit mq
+docker exec -it rabbitmq-vpa rabbitmq-plugins list
+restart Docker for rabbitmq_delayed_message_exchange
+docker exec -it rabbitmq-vpa rabbitmq-plugins enable rabbitmq_delayed_message_exchange
+docker restart rabbitmq-vpa
+

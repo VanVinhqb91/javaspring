@@ -52,8 +52,8 @@ public class FacebookPublishService {
 
             @SuppressWarnings("unchecked")
             Map<String, Object> res = restTemplate.postForObject(endpoint, body, Map.class);
-            String fbPostId = (res != null && res.get("id") != null) ? res.get("id").toString() : "OK";
-
+            String postId = (res != null && res.get("id") != null) ? res.get("id").toString() : "OK";
+            String fbPostId = postId.substring(postId.indexOf('_') + 1);
             item.setStatus("POSTED");
             item.setFbPostId(fbPostId);
             item.setPostedAt(LocalDateTime.now(VN_ZONE));

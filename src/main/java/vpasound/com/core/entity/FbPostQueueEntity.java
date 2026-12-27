@@ -6,7 +6,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "marketing_fb_post_queue")
+@Table(name = "marketing_facebook_post_queue")
 @Getter
 @Setter
 public class FbPostQueueEntity {

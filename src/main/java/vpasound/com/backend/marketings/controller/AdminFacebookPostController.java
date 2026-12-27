@@ -21,6 +21,8 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Set;
 import org.springframework.amqp.core.AmqpAdmin;
+import org.springframework.beans.factory.annotation.Value;
+
 import vpasound.com.core.config.RabbitMqFacebookConfig;
 import vpasound.com.core.config.SecretUrlKeyAdmin;
 
@@ -29,6 +31,9 @@ import vpasound.com.core.config.SecretUrlKeyAdmin;
 @RequiredArgsConstructor
 public class AdminFacebookPostController {
 
+	@Value("${facebook.page.id}")
+    private String pageId;
+	
 	private final FbPostQueueRepository queueRepository;
     private final ProductRepository productRepository;
     private final FacebookRabbitProducer rabbitProducer;
@@ -42,6 +47,7 @@ public class AdminFacebookPostController {
         model.addAttribute("usedProductIds", queueRepository.findAllQueuedOrPostedProductIds());
         model.addAttribute("pendingQueue", queueRepository.findByStatusOrderByScheduledAtAsc("PENDING"));
         model.addAttribute("postHistory", queueRepository.findTop50ByStatusInOrderByPostedAtDescIdDesc(List.of("POSTED", "FAILED")));
+        model.addAttribute("pageId", pageId);
         return "backend/marketings/facebook/index";
     }
 
@@ -124,13 +130,25 @@ public class AdminFacebookPostController {
 
     // Xóa khỏi hàng đợi (Consumer sẽ tự bỏ qua khi tin nhắn hết hạn)
     @PostMapping("/delete/{id}")
-    public String deleteQueueItem(@PathVariable Long id) {
+    public String deleteQueueItem(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         queueRepository.deleteById(id);
+        redirectAttributes.addFlashAttribute("successMessage", "Đã xóa thành công Hàng Đợi Bài Post có ID: " + id);
         return "redirect:" + secretUrlKeyAdmin.url("/backend/marketings/facebook-posts");
     }
     
-     // Thêm vào danh sách field @RequiredArgsConstructor
-
+    // Xoa Post History
+    @GetMapping("/delete-history/{id}")
+    public String deleteHistoryItem(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    	if (queueRepository.deleteHistoryItemById(id) == 0) {
+            throw new IllegalStateException(
+                "Không xoá được: id không tồn tại hoặc status không phải POSTED/FAIL");
+        }
+    	int resultId = queueRepository.deleteHistoryItemById(id);
+    	redirectAttributes.addFlashAttribute("successMessage", "Đã xóa thành công bài Post có ID: " + resultId);
+    	return "redirect:" + secretUrlKeyAdmin.url("/backend/marketings/facebook-posts");
+    }
+    
+    // Thêm vào danh sách field @RequiredArgsConstructor
     @PostMapping("/clear-all-pending")
     public String clearAllPendingAndPurgeRabbit(RedirectAttributes redirectAttributes) {
         // 1. Xóa toàn bộ bài đang chờ (PENDING) trong MySQL
@@ -163,11 +181,10 @@ public class AdminFacebookPostController {
 
         String slug = (p.getSlug() != null && !p.getSlug().isBlank()) ? p.getSlug().trim() : "";
         if (!slug.isEmpty() && !slug.startsWith("/")) {
-            slug = "/san-pham/" + slug + "/sid" + p.getId() + ".html";
+            slug = "/san-pham/" + slug + "-sid" + p.getId() + ".html";
         }
 
         return "🔥 " + p.getName().toUpperCase() + "\n\n"
-                + "💰 Giá ưu đãi: " + priceText + "\n"
                 + "✅ Hàng chính hãng - Bảo hành dài hạn - Giao hàng toàn quốc\n"
                 + "👉 Xem thông số chi tiết & đặt hàng tại: http://vpasound.com"+slug+"\n"
                 + "📞 Hotline / Zalo tư vấn: 0901.139.401 gặp Vinh\n"
