@@ -9,10 +9,12 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import vpasound.com.core.entity.FbVideoQueueEntity;
 import vpasound.com.core.repository.FbVideoQueueRepository;
+import vpasound.com.fontend.home.service.TelegramSmsService;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -22,6 +24,8 @@ import java.util.regex.Pattern;
 public class FacebookVideoPublishService {
 
     private final FbVideoQueueRepository videoQueueRepository;
+    private final FacebookRabbitProducer facebookRabbitProducer;
+    private final TelegramSmsService telegramSmsService;
     private final RestTemplate restTemplate = new RestTemplate();
     private static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
@@ -30,6 +34,9 @@ public class FacebookVideoPublishService {
 
     @Value("${facebook.page.access-token}")
     private String pageAccessToken;
+    
+    @Value("${facebook.graph.api-url}")
+    private String graphUrl;
 
     @Value("${google.drive.api-key:}")
     private String googleDriveApiKey;
@@ -63,6 +70,17 @@ public class FacebookVideoPublishService {
             item.setPostedAt(LocalDateTime.now(VN_ZONE));
             item.setErrorMessage(null);
             log.info("✅ [FB-DRIVE-VIDEO] Đăng thành công ID #{} -> FB Video ID: {}", item.getId(), fbVideoId);
+            
+            // Thông báo qua Telegram Bot khi có bài đăng thành công mới
+            CompletableFuture.runAsync(() -> {
+            	telegramSmsService.sendNotificationSms("Đăng Video Facebook", "Đăng Video Auto từ Rabbit Mq thông qua vpasound.com", fbVideoId);
+            });
+            
+            String videoComment = "👉 Xem chi tiết thông số kỹ thuật & đặt hàng online tại:\n"
+                    + "🔗 https://vpasound.com"
+                    + "📞 Hotline / Zalo tư vấn lắp đặt tận nơi: 0901.139.401 gặp Vinh";
+
+            facebookRabbitProducer.scheduleDelayedComment(pageId + "_" + fbVideoId, videoComment, 10);
 
         } catch (Exception e) {
             item.setStatus("FAILED");

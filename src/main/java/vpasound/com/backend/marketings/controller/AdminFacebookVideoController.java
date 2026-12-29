@@ -15,6 +15,7 @@ import vpasound.com.core.entity.FbVideoQueueEntity;
 import vpasound.com.core.repository.FbVideoQueueRepository;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
@@ -38,6 +39,7 @@ public class AdminFacebookVideoController {
         model.addAttribute("driveVideos", googleDriveService.listVideosInFolder()); // Danh sách video từ Drive
         model.addAttribute("pendingVideos", videoQueueRepository.findByStatusOrderByScheduledAtAsc("PENDING"));
         model.addAttribute("historyVideos", videoQueueRepository.findByStatusInOrderByPostedAtDesc(List.of("POSTED", "FAILED")));
+        model.addAttribute("pageId", pageId);
         return "backend/marketings/facebook/videos";
     }
 
@@ -161,6 +163,25 @@ public class AdminFacebookVideoController {
     	int resultId = videoQueueRepository.deleteHistoryItemById(id);
     	
         redirectAttributes.addFlashAttribute("successMessage", "Đã xóa video History khỏi History Post Videos ID: " + resultId);
+        return "redirect:" + secretUrlKeyAdmin.url("/backend/marketings/facebook-videos");
+    }
+    
+    @GetMapping("/re-upload/{id}")
+    public String reuploadVideo(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        videoQueueRepository.findById(id).ifPresent(oldItem -> {
+            FbVideoQueueEntity cloneItem = new FbVideoQueueEntity();
+            cloneItem.setDriveUrl(oldItem.getDriveUrl());
+            cloneItem.setVideoTitle(oldItem.getVideoTitle());
+            cloneItem.setDescription(oldItem.getDescription());
+            cloneItem.setScheduledAt(LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).plusHours(1));
+            cloneItem.setStatus("PENDING");
+
+            FbVideoQueueEntity saved = videoQueueRepository.save(cloneItem);
+            rabbitProducer.scheduleVideo(saved);
+
+            redirectAttributes.addFlashAttribute("successMessage",
+                    "Đã đưa video \"" + oldItem.getVideoTitle() + "\" trở lại hàng đợi (mặc định chạy sau 1 giờ, bạn có thể sửa lại giờ ở trên)!");
+        });
         return "redirect:" + secretUrlKeyAdmin.url("/backend/marketings/facebook-videos");
     }
 }

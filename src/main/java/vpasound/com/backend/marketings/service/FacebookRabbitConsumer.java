@@ -3,11 +3,19 @@ package vpasound.com.backend.marketings.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Map;
 import java.time.temporal.ChronoUnit;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+
 import vpasound.com.core.config.RabbitMqFacebookConfig;
 import vpasound.com.core.repository.FbPostQueueRepository;
 import vpasound.com.core.repository.FbVideoQueueRepository;
@@ -16,11 +24,18 @@ import vpasound.com.core.repository.FbVideoQueueRepository;
 @Component
 @RequiredArgsConstructor
 public class FacebookRabbitConsumer {
+	
+	@Value("${facebook.page.access-token}")
+	private String pageAccessToken;
+	
+	@Value("${facebook.graph.api-url}")
+	private String graphUrl;
 
     private final FbPostQueueRepository queueRepository;
     private final FacebookPublishService fbPublishService;
     private final FbVideoQueueRepository videoQueueRepository;
     private final FacebookVideoPublishService videoPublishService;
+    private final RestTemplate restTemplate = new RestTemplate();
 
     @RabbitListener(queues = RabbitMqFacebookConfig.FB_PUBLISH_QUEUE)
     public void onDelayedMessageExpired(String payload) {
@@ -74,6 +89,35 @@ public class FacebookRabbitConsumer {
 
         } catch (Exception e) {
             log.error("❌ [FB-VIDEO-CONSUMER] Lỗi xử lý message {}: {}", payload, e.getMessage());
+        }
+    }
+    
+    @RabbitListener(queues = RabbitMqFacebookConfig.FB_COMMENT_QUEUE)
+    public void onDelayedCommentMessage(String payload) {
+        try {
+            String[] parts = payload.split("\\|\\|\\|", 2);
+            if (parts.length < 2) return;
+
+            String fullPostId = parts[0].trim();
+            String commentMessage = parts[1].trim();
+
+            String commentEndpoint = graphUrl + "/" + fullPostId + "/comments";
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+
+            MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
+            body.add("access_token", pageAccessToken);
+            body.add("message", commentMessage);
+
+            HttpEntity<MultiValueMap<String, String>> requestEntity = new HttpEntity<>(body, headers);
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> res = restTemplate.postForObject(commentEndpoint, requestEntity, Map.class);
+            log.info("💬 [FB-AUTO-COMMENT] Đã chèn bình luận thành công cho bài {}: {}", fullPostId, res);
+
+        } catch (Exception e) {
+            log.error("❌ [FB-AUTO-COMMENT] Lỗi chèn bình luận trễ: {}", e.getMessage());
         }
     }
 }

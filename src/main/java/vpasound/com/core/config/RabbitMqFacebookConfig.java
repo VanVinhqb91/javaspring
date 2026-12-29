@@ -14,6 +14,8 @@ public class RabbitMqFacebookConfig {
     public static final String FB_ROUTING_KEY = "facebook.post.routing.key";
     public static final String FB_VIDEO_QUEUE = "facebook.video.publish.queue";
     public static final String FB_VIDEO_ROUTING_KEY = "facebook.video.routing.key";
+    public static final String FB_COMMENT_QUEUE = "fb.comment.publish.queue";
+    public static final String FB_COMMENT_ROUTING_KEY = "fb.comment.routing.key";
 
     @Bean
     public CustomExchange fbDelayedExchange() {
@@ -45,6 +47,19 @@ public class RabbitMqFacebookConfig {
         return BindingBuilder.bind(fbVideoQueue)
                 .to(fbDelayedExchange)
                 .with(FB_VIDEO_ROUTING_KEY)
+                .noargs();
+    }
+    
+    @Bean
+    public Queue fbCommentQueue() {
+        return QueueBuilder.durable(FB_COMMENT_QUEUE).build();
+    }
+
+    @Bean
+    public Binding fbCommentBinding(Queue fbCommentQueue, CustomExchange fbDelayedExchange) {
+        return BindingBuilder.bind(fbCommentQueue)
+                .to(fbDelayedExchange)
+                .with(FB_COMMENT_ROUTING_KEY)
                 .noargs();
     }
 }

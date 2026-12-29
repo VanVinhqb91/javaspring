@@ -9,6 +9,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import vpasound.com.backend.marketings.service.FacebookPublishService;
 import vpasound.com.backend.marketings.service.FacebookRabbitProducer;
 import vpasound.com.core.entity.FbPostQueueEntity;
+import vpasound.com.core.entity.FbVideoQueueEntity;
 import vpasound.com.core.entity.ProductEntity;
 import vpasound.com.core.repository.FbPostQueueRepository;
 import vpasound.com.core.repository.ProductRepository;
@@ -18,6 +19,7 @@ import java.text.DecimalFormatSymbols;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
 import org.springframework.amqp.core.AmqpAdmin;
@@ -171,13 +173,33 @@ public class AdminFacebookPostController {
         return "redirect:" + secretUrlKeyAdmin.url("/backend/marketings/facebook-posts");
     }
 
+    @GetMapping("/re-upload/{id}")
+    public String repostItem(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    	queueRepository.findById(id).ifPresent(oldItem -> {
+            FbPostQueueEntity cloneItem = new FbPostQueueEntity();
+            // Gắn lại đối tượng ProductEntity từ bài cũ
+            cloneItem.setProductId(oldItem.getProductId());
+            cloneItem.setImageUrl(oldItem.getImageUrl());
+            cloneItem.setCustomCaption(oldItem.getCustomCaption());
+            cloneItem.setScheduledAt(LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")).plusHours(1));
+            cloneItem.setStatus("PENDING");
+
+            FbPostQueueEntity saved = queueRepository.save(cloneItem);
+            rabbitProducer.schedulePost(saved);
+
+            String displayName = (oldItem.getProduct() != null) ? oldItem.getProduct().getName() : "Bài viết #" + id;
+            redirectAttributes.addFlashAttribute("successMessage",
+                    "Đã đưa bài \"" + displayName + "\" quay lại hàng đợi (mặc định chạy sau 1 giờ, bạn có thể chỉnh lại giờ ở trên)!");
+        });
+    	return "redirect:" + secretUrlKeyAdmin.url("/backend/marketings/facebook-posts");
+    }
 
     private String buildDefaultCaption(ProductEntity p) {
         DecimalFormatSymbols symbols = new DecimalFormatSymbols();
         symbols.setGroupingSeparator('.');
-        String priceText = (p.getPrice() != null && p.getPrice() > 0)
-                ? new DecimalFormat("#,###", symbols).format(p.getPrice()) + " ₫"
-                : "Liên hệ nhận báo giá tốt nhất";
+//        String priceText = (p.getPrice() != null && p.getPrice() > 0)
+//                ? new DecimalFormat("#,###", symbols).format(p.getPrice()) + " ₫"
+//                : "Liên hệ nhận báo giá tốt nhất";
 
         String slug = (p.getSlug() != null && !p.getSlug().isBlank()) ? p.getSlug().trim() : "";
         if (!slug.isEmpty() && !slug.startsWith("/")) {
@@ -186,6 +208,7 @@ public class AdminFacebookPostController {
 
         return "🔥 " + p.getName().toUpperCase() + "\n\n"
                 + "✅ Hàng chính hãng - Bảo hành dài hạn - Giao hàng toàn quốc\n"
+                + "👉 Liên hệ nhận báo giá tốt nhất\n"
                 + "👉 Xem thông số chi tiết & đặt hàng tại: http://vpasound.com"+slug+"\n"
                 + "📞 Hotline / Zalo tư vấn: 0901.139.401 gặp Vinh\n"
                 + "#VPASound #AmThanhChuyenNghiep #DanKaraoke #Audio";

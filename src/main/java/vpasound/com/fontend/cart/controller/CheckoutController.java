@@ -216,7 +216,7 @@ public class CheckoutController {
             orderItemRepository.save(orderItem);
         }
         
-     // Thông báo qua Telegram Bot khi có đơn hàng mới
+        // Thông báo qua Telegram Bot khi có đơn hàng mới
         CompletableFuture.runAsync(() -> {
         	telegramSmsService.sendNotificationSms("Đơn hàng mới", orderOldString, totalPriceString);
         });

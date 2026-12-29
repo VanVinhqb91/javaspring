@@ -21,10 +21,8 @@
                 </a>
             </div>
 
-            <div th:if="${successMessage}"
-                class="bg-emerald-100 border border-emerald-400 text-emerald-800 px-4 py-2 text-xs font-bold"
-                th:text="${successMessage}">
-            </div>
+            <div th:if="${successMessage}" class="p-3 bg-emerald-50 border-l-4 border-emerald-600 text-emerald-800 text-xs font-bold" th:text="${successMessage}"></div>
+            <div th:if="${errorMessage}" class="p-3 bg-red-50 border-l-4 border-red-600 text-red-800 text-xs font-bold" th:text="${errorMessage}"></div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-[30px]">
                 <!-- CỘT TRÁI: NHẬP LINK GOOGLE DRIVE & HẸN GIỜ -->
@@ -157,7 +155,7 @@
                     <!-- LỊCH SỬ -->
                     <div class="bg-white border border-slate-300 p-4">
                         <h2 class="text-sm font-bold border-b border-slate-200 pb-2 mb-3">3. Lịch sử Video đã
-                            đăng</h2>
+                            đăng, Page ID: [[${pageId}]]</h2>
                         <table class="w-full text-xs border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 border-b border-slate-300 text-left">
@@ -169,25 +167,35 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr th:each="h : ${historyVideos}" class="border-b border-slate-200">
-                                    <td class="p-2 font-medium" th:text="${h.id}"></td>
-                                    <td class="p-2 font-medium" th:text="${h.videoTitle}"></td>
-                                    <td class="p-2 font-medium"
-                                        th:text="${h.postedAt != null ? #temporals.format(h.postedAt, 'dd/MM/yyyy HH:mm') : '-'}">
-                                    </td>
-                                    <td class="p-2 font-medium text-[11px]">
-                                        <span th:if="${h.status == 'POSTED'}"
-                                            class="bg-emerald-100 text-emerald-800 px-2 py-0.5 font-bold">Thành Công</span>
-                                        <a th:if="${h.status == 'POSTED' and h.fbVideoId != null}"
-                                            th:href="@{|https://facebook.com/${pageId}/videos/${h.fbVideoId}|}"
-                                            target="_blank" class="ml-1 text-blue-600 underline font-bold">Xem ↗</a>
-                                        <span th:if="${h.status == 'FAILED'}" th:title="${h.errorMessage}"
-                                            class="bg-red-100 text-red-800 px-2 py-0.5 font-bold cursor-help">Lỗi</span>
-                                    </td>
-                                    <td class="p-2 font-medium text-[12px] text-red-700">
-                                        <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-videos/delete-history/' + h.id)}}">Delete</a>
-                                    </td>
-                                </tr>
+                                <th:block th:each="h : ${historyVideos}">
+                                    <tr th:class="${h.status == 'FAILED'} ? 'bg-red-50/70' : 'border-b border-slate-200'">
+                                        <td class="p-2 font-medium" th:text="${h.id}"></td>
+                                        <td class="p-2 font-medium" th:text="${h.videoTitle}"></td>
+                                        <td class="p-2 font-medium"
+                                            th:text="${h.postedAt != null ? #temporals.format(h.postedAt, 'dd/MM/yyyy HH:mm') : '-'}">
+                                        </td>
+                                        <td class="p-2 font-medium text-[11px]">
+                                            <span th:if="${h.status == 'POSTED'}"
+                                                class="bg-emerald-100 text-emerald-800 px-2 py-0.5 font-bold">Thành Công</span>
+                                            <a th:if="${h.status == 'POSTED' and h.fbVideoId != null}"
+                                                th:href="@{|https://www.facebook.com/${pageId}/videos/${h.fbVideoId}|}"
+                                                target="_blank" class="ml-1 text-blue-600 underline font-bold">Xem ↗</a>
+                                            <span th:if="${h.status == 'FAILED'}" th:title="${h.errorMessage}"
+                                                class="bg-red-100 text-red-800 px-2 py-0.5 font-bold cursor-help">Lỗi</span>
+                                        </td>
+                                        <td class="p-2 font-medium text-[12px]">
+                                            <a class="text-red-700" th:href="@{${urlSecretKey.url('/backend/marketings/facebook-videos/delete-history/' + h.id)}}">Delete</a>
+                                            <span> | </span>
+                                            <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-videos/re-upload/' + h.id)}}">ReUpload</a>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${h.status == 'FAILED'}" class="bg-red-50/70 border-b border-slate-200">
+                                        <td colspan="5" class="px-2 pb-2 pt-0.5 text-[11px] text-red-700 font-mono break-all">
+                                            <span class="font-bold">Chi tiết lỗi:</span>
+                                            <span th:text="${h.errorMessage ?: 'Không rõ nguyên nhân'}"></span>
+                                        </td>
+                                    </tr>
+                                </th:block>
                             </tbody>
                         </table>
                     </div>
