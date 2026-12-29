@@ -31,15 +31,12 @@
   line-height: 1;
   cursor: pointer;
   user-select: none;
-  transition: all 0.2s ease;
 }
 
 /* Hiệu ứng khi di chuột vào */
 #chatBox .close-btn:hover {
-  background-color: #ef4444;
-  border-color: #ef4444;
+  background-color: black;
   color: #ffffff;
-  transform: rotate(90deg);
 }
 
 
@@ -48,8 +45,8 @@
 /* --- KHUNG HỘP CHAT CHÍNH --- */
 .chat-box {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 10px;
+    right: 10px;
     width: 350px;
     height: 450px;
     background-color: white;
@@ -73,7 +70,7 @@
 
 /* --- TIÊU ĐỀ BOX CHAT --- */
 .chat-header {
-    background-color: #0f172a;
+    background-color: #ea580c;
     color: white;
     padding: 15px;
     display: flex;
@@ -141,19 +138,17 @@
 }
 .chat-footer input {
     flex: 1;
-    padding: 10px;
+    padding: 8px;
     border: 1px solid #ccd0d5;
-    border-radius: 20px;
     outline: none;
     font-size: 14px;
 }
 .chat-footer button {
-    background-color: #0f172a;
+    background-color: #ea580c;
     color: white;
     border: none;
-    padding: 0 15px;
-    border-radius: 20px;
+    padding: 0 20px;
     cursor: pointer;
     font-weight: bold;
 }
-.chat-footer button:hover { background-color: #0056b3; }
+.chat-footer button:hover { background-color: black; }

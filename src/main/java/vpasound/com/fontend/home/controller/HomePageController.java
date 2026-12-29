@@ -22,6 +22,7 @@ import vpasound.com.core.entity.CategoryEntity;
 import vpasound.com.core.entity.ProductEntity;
 import vpasound.com.core.repository.BrandRepository;
 import vpasound.com.core.repository.CategoryRepository;
+import vpasound.com.core.repository.HomeSliderRepository;
 import vpasound.com.core.repository.NewsRepository;
 import vpasound.com.core.repository.VideoYoutubeRepository;
 import vpasound.com.core.repository.ProductRepository;
@@ -41,6 +42,7 @@ public class HomePageController {
 	private final ProductRepository productRepository;
 	private final VideoYoutubeRepository videoYoutubeRepository;
 	private final NewsRepository newsRepository;
+	private final HomeSliderRepository sliderRepository;
 	
 	@Value("${app.rabbitmq.exchange}")
     private String exchange;
@@ -50,11 +52,6 @@ public class HomePageController {
 	
 	@GetMapping("/")
 	public String homePage(HttpSession httpSession, Model model) {
-		
-		model.addAttribute("webTitle", homePageService.getConfigByKey("web_title"));
-		model.addAttribute("title", "TRANG CHỦ");
-		model.addAttribute("bestProducts", productService.getBestProductHomePage());
-		model.addAttribute("brands", homePageService.listAllBrand());
 		
 		List<CategoryEntity> gridCats = categoryRepository.findHomeGridCategories();
 		Map<Integer, CategoryEntity> homeCats = gridCats.stream()
@@ -112,12 +109,19 @@ public class HomePageController {
 		                .build());
 		    }
 		}
+		
+		model.addAttribute("webTitle", homePageService.getConfigByKey("web_title"));
+		model.addAttribute("title", "TRANG CHỦ");
+		model.addAttribute("bestProducts", productService.getBestProductHomePage());
+		model.addAttribute("brands", homePageService.listAllBrand());
+		
 		model.addAttribute("latestNews", newsRepository.findTop4ByStatusOrderByIsFeaturedDescCreatedAtDesc(1));
 		model.addAttribute("categorySections", categorySections);
 		model.addAttribute("homeCats", homeCats);
 		model.addAttribute("totalCategoryCount", categoryRepository.countByStatus(1));
 		model.addAttribute("featuredCategories", gridCats);
 		model.addAttribute("videos", videoYoutubeRepository.findAllByStatusOrderByOrderByAscIdDesc(1));
+		model.addAttribute("heroSliders", sliderRepository.findByActiveTrueOrderBySortOrderAscIdAsc());
 
 		return "fontend/homepage";
 	}

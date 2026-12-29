@@ -9,8 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" th:href="@{/css/fontend_chatbox.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" th:href="@{/css/fontend_homepage.css}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,137 +17,7 @@
 
     <script th:src="@{/js/sockjs.min.js}"></script>
     <script th:src="@{/js/stomp.min.js}"></script>
-    <script type="text/javascript">
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        //sans: ['Inter', 'sans-serif'],
-                        mono: ['Roboto Mono', 'monospace']
-                        //sans: ['"CPN", "Be Vietnam Pro"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0f172a',
-                            darker: '#090d16',
-                            red: '#d91e2a',
-                            redhover: '#b8141f',
-                            gold: '#f59e0b',
-                            gray: '#f4f6f9'
-                        }
-                    },
-                    maxWidth: {
-                        '7xl': '76rem',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function () {
-            const sortSelect = document.getElementById("sortSelect");
-            if (sortSelect) {
-                sortSelect.addEventListener("change", function () {
-                    const url = new URL(window.location.href);
-                    url.searchParams.set('sort', this.value);
-                    url.searchParams.set('page', '0');
-                    window.location.href = url.toString();
-                });
-            }
-        });
-
-
-
-        // 1. Hàm tự động định dạng số thành chuẩn VNĐ (VD: 1500000 -> 1.500.000)
-        function formatVndInput(input) {
-            // Xóa bỏ tất cả ký tự không phải là số
-            let rawValue = input.value.replace(/\D/g, '');
-            if (!rawValue) {
-                input.value = '';
-                return;
-            }
-            // Định dạng dấu chấm phân cách hàng nghìn theo chuẩn Việt Nam
-            input.value = Number(rawValue).toLocaleString('vi-VN');
-        }
-
-        // 2. Hàm xử lý bước nhảy 500.000 khi bấm phím Mũi tên Lên / Xuống & Enter
-        function handlePriceStep(event, input, step) {
-            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-                event.preventDefault(); // Ngăn con trỏ chuột chạy về đầu/cuối dòng
-
-                let currentVal = parseInt(input.value.replace(/\D/g, ''), 10) || 0;
-                if (event.key === 'ArrowUp') {
-                    currentVal += step;
-                } else {
-                    currentVal = Math.max(0, currentVal - step); // Không cho nhỏ hơn 0
-                }
-
-                input.value = currentVal > 0 ? currentVal.toLocaleString('vi-VN') : '';
-            } else if (event.key === 'Enter') {
-                event.preventDefault();
-                applyFilters();
-            }
-        }
-
-        // Hàm xử lý khi click nút ▲ / ▼ để tăng hoặc giảm 500.000đ
-        function adjustPrice(inputId, delta) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-
-            // Lấy giá trị số hiện tại (bỏ dấu chấm), nếu trống thì tính là 0
-            let currentVal = parseInt(input.value.replace(/\D/g, ''), 10) || 0;
-
-            // Cộng hoặc trừ bước nhảy (không cho nhỏ hơn 0)
-            let newVal = Math.max(0, currentVal + delta);
-
-            // Định dạng lại theo tiền VNĐ (nếu về 0 thì trả về ô trống)
-            input.value = newVal > 0 ? newVal.toLocaleString('vi-VN') : '';
-        }
-
-        // 3. Cập nhật hàm applyFilters() để lọc bỏ dấu chấm trước khi gửi số nguyên lên Server
-        function applyFilters() {
-            const url = new URL(window.location.href);
-
-            // Gom danh mục
-            url.searchParams.delete('categoryIds');
-            document.querySelectorAll('input[name="categoryIds"]:checked').forEach(cb => {
-                url.searchParams.append('categoryIds', cb.value);
-            });
-
-            // Gom thương hiệu
-            url.searchParams.delete('brandIds');
-            document.querySelectorAll('input[name="brandIds"]:checked').forEach(cb => {
-                url.searchParams.append('brandIds', cb.value);
-            });
-
-            // Gom khoảng giá (Xóa sạch dấu chấm để lấy số nguyên thuần gửi về Spring Boot)
-            const rawMin = document.getElementById('minPriceInput')?.value.replace(/\D/g, '');
-            const rawMax = document.getElementById('maxPriceInput')?.value.replace(/\D/g, '');
-
-            if (rawMin && parseInt(rawMin, 10) > 0) {
-                url.searchParams.set('minPrice', rawMin);
-            } else {
-                url.searchParams.delete('minPrice');
-            }
-
-            if (rawMax && parseInt(rawMax, 10) > 0) {
-                url.searchParams.set('maxPrice', rawMax);
-            } else {
-                url.searchParams.delete('maxPrice');
-            }
-
-            url.searchParams.set('page', '0');
-            window.location.href = url.toString();
-        }
-
-        function applySort(sortValue) {
-            const url = new URL(window.location.href);
-            url.searchParams.set('sort', sortValue);
-            url.searchParams.set('page', '0');
-            window.location.href = url.toString();
-        }
-    </script>
+    
 </head>
 
 <body class="bg-white text-slate-800 antialiased">
@@ -584,8 +453,6 @@
         </div>
     </div>
 
-
-
     <!-- POPUP GIỎ HÀNG TRƯỢT TỪ BÊN PHẢI (CART DRAWER) -->
     <div id="cart-drawer-overlay" onclick="toggleCart(false)"
         class="fixed inset-0 bg-black/60 z-50 hidden opacity-0 transition-opacity duration-300"></div>
@@ -634,158 +501,100 @@
             </div>
         </div>
     </aside>
-
-    <!-- JAVASCRIPT XỬ LÝ GIỎ HÀNG -->
-    <script>
-        const cartOverlay = document.getElementById('cart-drawer-overlay');
-        const cartDrawer = document.getElementById('cart-drawer');
-
-        // Hàm mở/đóng Popup khớp với onclick="toggleCart(true)" trên Header
-        function toggleCart(show) {
-            if (show) {
-                cartOverlay.classList.remove('hidden');
-                setTimeout(() => {
-                    cartOverlay.classList.remove('opacity-0');
-                    cartDrawer.classList.remove('-translate-x-full');
-                }, 10);
-            } else {
-                cartOverlay.classList.add('opacity-0');
-                cartDrawer.classList.add('-translate-x-full');
-                setTimeout(() => {
-                    cartOverlay.classList.add('hidden');
-                }, 300);
-            }
-        }
-
-        function formatVND(amount) {
-            if (!amount || amount <= 0) return 'Liên hệ';
-            return Number(amount).toLocaleString('vi-VN') + ' đ';
-        }
-
-        // Cập nhật số lượng trên #cartBadge + Render danh sách sản phẩm trong Popup (Có nút + / -)
-        function updateCartUI(data) {
-            document.getElementById('cartBadge').textContent = data.totalQuantity;
-            document.getElementById('drawer-cart-count').textContent = data.totalQuantity;
-            document.getElementById('drawer-cart-total').textContent = formatVND(data.totalAmount);
-
-            const container = document.getElementById('cart-drawer-items');
-            if (!data.items || data.items.length === 0) {
-                container.innerHTML = '<p class="text-center text-sm text-slate-500 py-10">Giỏ hàng của bạn đang trống.</p>';
-                return;
-            }
-
-            container.innerHTML = data.items.map(item => `
-                <div class="flex gap-3 bg-white p-3 border border-slate-200 shadow-sm">
-                    <img src="${item.urlImage || '/product_image/product_default.png'}" alt="${item.name}"
-                         class="w-16 h-16 object-contain border border-slate-100 shrink-0 bg-white p-1">
-                    <div class="flex-1 min-w-0">
-                        <a href="/san-pham/${item.slug}-sid${item.productId}.html"
-                           class="block text-xs font-bold text-slate-900 hover:text-brand-red line-clamp-2">
-                            ${item.name}
-                        </a>
-                        <div class="mt-2 flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold text-brand-red">${formatVND(item.price)}</span>
-                            
-                            <!-- Bộ nút Tăng / Giảm số lượng -->
-                            <div class="flex items-center border border-slate-300 bg-slate-50">
-                                <button type="button" onclick="changeCartQty(${item.productId}, ${item.qty - 1})"
-                                        class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-brand-dark hover:text-white font-bold text-xs transition cursor-pointer">
-                                    −
-                                </button>
-                                <span class="w-8 text-center font-mono text-xs font-bold text-slate-900 bg-white border-x border-slate-300 py-0.5">
-                                    ${item.qty}
-                                </span>
-                                <button type="button" onclick="changeCartQty(${item.productId}, ${item.qty + 1})"
-                                        class="w-6 h-6 flex items-center justify-center text-slate-700 hover:bg-brand-dark hover:text-white font-bold text-xs transition cursor-pointer">
-                                    +
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" onclick="removeCartItem(${item.productId})" title="Xóa khỏi giỏ"
-                            class="text-slate-400 hover:text-brand-red text-xs self-start px-1 cursor-pointer">
-                        ✕
-                    </button>
+    
+    <!-- THANH ĐIỀU HƯỚNG NỔI BÊN PHẢI (SCROLL TOP, CHAT, SCROLL BOTTOM) -->
+    <div id="vpa-floating-dock" class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex items-center">
+        <!-- POPUP MENU CHAT NHANH (MỞ SANG BÊN TRÁI THANH ĐIỀU HƯỚNG) -->
+        <div id="vpa-chat-popup"
+             class="hidden mr-2 w-64 bg-white border border-slate-300 shadow-2xl overflow-hidden">
+            <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wide">Vinh Hồ Audio</p>
+                    <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-emerald-400 animate-ping"></span> Sẵn sàng tư vấn
+                    </p>
                 </div>
-            `).join('');
-        }
+                <button type="button" onclick="toggleVpaChat()"
+                        class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+            </div>
 
-        // Hàm gọi API khi bấm nút + hoặc -
-        function changeCartQty(productId, newQty) {
-            fetch(`/api/cart/update?productId=${productId}&qty=${newQty}`, {
-                method: 'POST'
-            })
-                .then(res => res.json())
-                .then(data => updateCartUI(data))
-                .catch(err => console.error('Lỗi cập nhật số lượng:', err));
-        }
+            <div class="p-2 space-y-1.5 text-xs font-semibold">
+                <!-- Chat Zalo -->
+                <a href="https://zalo.me" target="_blank" rel="noopener"
+                   class="flex items-center gap-2.5 p-2 border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 transition">
+                    <span class="w-8 h-8 bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">Zalo</span>
+                    <div>
+                        <div class="font-bold">Chat Zalo Ngay</div>
+                        <div class="text-[11px] text-slate-600 font-normal">0901.139.401 (Gặp Vinh)</div>
+                    </div>
+                </a>
 
+                <!-- Chat Messenger Fanpage -->
+                <a href="https://m.me" target="_blank" rel="noopener"
+                   class="flex items-center gap-2.5 p-2 border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 transition">
+                    <span class="w-8 h-8 bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.008 12.463l-2.548-2.717-4.972 2.717 5.469-5.806 2.61 2.717 4.91-2.717-5.469 5.806z"/></svg>
+                    </span>
+                    <div>
+                        <div class="font-bold">Chat Messenger</div>
+                        <div class="text-[11px] text-slate-600 font-normal">Fanpage Vinh Hồ Audio</div>
+                    </div>
+                </a>
 
-        // Bắt sự kiện click tất cả các nút .btn-add-cart
-        document.addEventListener('click', function (e) {
-            const btn = e.target.closest('.btn-add-cart');
-            if (!btn) return;
+                <!-- Gọi Hotline trực tiếp -->
+                <a href="tel:0901139401"
+                   class="flex items-center gap-2.5 p-2 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition">
+                    <span class="w-8 h-8 bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                    </span>
+                    <div>
+                        <div class="font-bold">Gọi Hotline Tư Vấn</div>
+                        <div class="text-[11px] text-slate-600 font-normal">0901.139.401</div>
+                    </div>
+                </a>
+            </div>
+        </div>
 
-            const productId = btn.getAttribute('data-id');
-            if (!productId) return;
+        <!-- KHỐI CHỮ NHẬT ĐỨNG 3 NÚT (TOP - CHAT - BOTTOM) -->
+        <div class="flex flex-col w-9 bg-white shadow-lg divide-y divide-slate-200">
+            <!-- 1. Scroll Top -->
+            <button type="button" onclick="scrollToTop()" title="Lên đầu trang"
+                    class="h-10 border-t border-l border-slate-200 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-900 hover:text-white transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+                </svg>
+                <span class="text-[9px] font-bold uppercase tracking-tighter mt-0.5">Lên</span>
+            </button>
 
-            const originalText = btn.textContent;
-            btn.textContent = 'Đang thêm...';
-            btn.disabled = true;
+            <!-- 2. Chat -->
+            <button type="button" id="chatLauncher" onclick="toggleChat()" title="Chat tư vấn"
+                    class="h-12 flex flex-col items-center justify-center bg-orange-600 hover:bg-orange-700 text-white transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <span class="text-[9px] font-bold uppercase tracking-tighter mt-0.5">Chat</span>
+            </button>
 
-            fetch(`/api/cart/add?productId=${productId}&qty=1`, {
-                method: 'POST'
-            })
-                .then(res => res.json())
-                .then(data => {
-                    updateCartUI(data);
-                    toggleCart(true); // Tự động trượt mở Popup giỏ hàng bên phải
-                })
-                .catch(err => console.error('Lỗi thêm giỏ hàng:', err))
-                .finally(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                });
-        });
-
-        // Xóa sản phẩm trong Popup
-        function removeCartItem(productId) {
-            fetch(`/api/cart/remove?productId=${productId}`, {
-                method: 'POST'
-            })
-                .then(res => res.json())
-                .then(data => updateCartUI(data));
-        }
-
-        // Load dữ liệu giỏ hàng hiện tại khi tải trang
-        document.addEventListener('DOMContentLoaded', () => {
-            fetch('/api/cart')
-                .then(res => res.json())
-                .then(data => updateCartUI(data));
-        });
-
-        // Save search log in to Database
-        function trackAndGoToProduct(productUrl, currentKeyword, totalResults) {
-            if (currentKeyword && currentKeyword.trim().length >= 2) {
-                const data = new URLSearchParams({
-                    keyword: currentKeyword.trim(),
-                    resultCount: totalResults || 0
-                });
-                navigator.sendBeacon('/api/search/log', data);
-            }
-            window.location.href = productUrl;
-        }
-    </script>
+            <!-- 3. Scroll Bottom -->
+            <button type="button" onclick="scrollToBottom()" title="Xuống cuối trang"
+                    class="h-10 border-b border-l border-slate-200 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-900 hover:text-white transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+                <span class="text-[9px] font-bold uppercase tracking-tighter mt-0.5">Xuống</span>
+            </button>
+        </div>
+    </div>
 
     <!-- PHẦN KHUNG HỘP CHAT CHÍNH ('footer_block_chat_online') -->
-    <th:block th:if="${cmsBlock != null}" th:utext="${cmsBlock.getBlock('footer_block_chat_online')}">
-    </th:block>
+    <th:block th:if="${cmsBlock != null}" th:utext="${cmsBlock.getBlock('footer_block_chat_online')}"></th:block>
 
     <!-- SCRIPT ĐIỀU KHIỂN SLIDER RTL & SEARCH MODAL -->
     <script th:src="@{/js/fontend_login.js}"></script>
     <script th:src="@{/js/fontend_elasticsearch.js}"></script>
     <script th:src="@{/js/fontend_chatbox.js}"></script>
+    <script th:src="@{/js/fontend_layout_homepage.js}"></script>
     <th:block layout:fragment="page-js"></th:block>
 </body>
-
 </html>
