@@ -1,7 +1,17 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 	<head th:replace="~{backend/fragments/head :: htmlHead}"></head>
-    
+    <style>
+        /* Bảng màu đặc trưng Magento 2 Admin */
+        .m2-sidebar { background-color: #373330; }
+        .m2-sidebar-item:hover { background-color: #2c2825; }
+        .m2-sidebar-active { background-color: #262321; border-left: 4px solid #eb5202; color: #ffffff; }
+        .m2-accent-text { color: #eb5202; }
+        .m2-accent-bg { background-color: #eb5202; }
+        .m2-accent-bg:hover { background-color: #ba4000; }
+        .m2-card { background: #ffffff; border: 1px solid #e3e3e3; }
+        .m2-table th { background-color: #514943; color: #ffffff; font-weight: 600; }
+    </style>
 	<body class="text-slate-700 antialiased min-h-screen flex flex-col">
 		
 		<div class="flex flex-1">
@@ -43,6 +53,325 @@
                     </div>
                 </div>
 
+                <!-- TOP BAR CHUẨN MAGENTO 2 -->
+                <header class="bg-white border-b border-[#e3e3e3] px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-light text-[#303030]">Dashboard</h1>
+                        <div class="flex items-center gap-2 mt-1 text-xs text-slate-600">
+                            <span>Scope:</span>
+                            <span class="font-bold text-[#303030] border border-slate-300 px-2 py-0.5 bg-slate-50">
+                                VPA Sound Main Website (vpasound.com)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-xs">
+                        <a href="/" target="_blank"
+                           class="border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 font-semibold text-slate-700">
+                            Xem Trang Chủ ↗
+                        </a>
+                        <a th:href="@{${urlSecretKey.url('/backend/marketings/facebook-posts')}}"
+                           class="m2-accent-bg text-white px-3.5 py-1.5 font-bold">
+                            + Lên Lịch Đăng FB
+                        </a>
+                        <div class="pl-3 border-l border-slate-300 font-bold text-slate-700">
+                            Admin: Vinh Hồ
+                        </div>
+                    </div>
+                </header>
+
+                <!-- MAIN WORKSPACE -->
+                <main class="p-6 space-y-6">
+
+                    <!-- BỐ CỤC 2 CỘT TRÁI (35%) - PHẢI (65%) ĐẶC TRƯNG MAGENTO 2 -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+                        <!-- CỘT TRÁI: LIFETIME SALES + AVERAGE ORDER + LAST ORDERS + SEARCH TERMS -->
+                        <div class="xl:col-span-4 space-y-6">
+
+                            <!-- Khối 1: Lifetime Sales & Average Order -->
+                            <div class="m2-card divide-y divide-[#e3e3e3]">
+                                <div class="p-4">
+                                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Lifetime Sales (Tổng doanh thu)</div>
+                                    <div class="text-2xl font-bold m2-accent-text mt-1"
+                                         th:text="${#numbers.formatDecimal(lifetimeSales, 0, 'POINT', 0, 'COMMA') + ' đ'}">
+                                        1.485.600.000 đ
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 divide-x divide-[#e3e3e3]">
+                                    <div class="p-4">
+                                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Average Order</div>
+                                        <div class="text-lg font-bold text-[#303030] mt-1"
+                                             th:text="${#numbers.formatDecimal(averageOrder, 0, 'POINT', 0, 'COMMA') + ' đ'}">
+                                            18.570.000 đ
+                                        </div>
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Auto FB Queue</div>
+                                        <div class="text-lg font-bold text-emerald-700 mt-1"
+                                             th:text="${totalAutoPosts + ' bài / video'}">
+                                            24 bài / video
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Khối 2: Last Orders (Đơn hàng gần nhất) -->
+                            <div class="m2-card">
+                                <div class="px-4 py-3 border-b border-[#e3e3e3] flex items-center justify-between">
+                                    <h2 class="text-sm font-bold text-[#303030]">Last Orders (Đơn hàng mới nhất)</h2>
+                                    <span class="text-[11px] font-bold text-[#eb5202]" th:text="${totalOrdersCount + ' đơn'}"></span>
+                                </div>
+                                <table class="w-full text-xs text-left border-collapse m2-table">
+                                    <thead>
+                                    <tr>
+                                        <th class="p-2.5">Khách hàng</th>
+                                        <th class="p-2.5 text-center">SL</th>
+                                        <th class="p-2.5 text-right">Tổng tiền</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#e3e3e3]">
+                                    <tr th:each="o : ${lastOrders}" class="hover:bg-orange-50/40">
+                                        <td class="p-2.5">
+                                            <div class="font-bold text-[#303030]" th:text="${o.customer}"></div>
+                                            <div class="text-[11px] text-slate-500" th:text="${o.code + ' • ' + o.status}"></div>
+                                        </td>
+                                        <td class="p-2.5 text-center font-semibold" th:text="${o.items}"></td>
+                                        <td class="p-2.5 text-right font-bold text-[#303030]" th:text="${o.total}"></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Khối 3: Last Search Terms (Từ khóa tìm kiếm Elasticsearch) -->
+                            <div class="m2-card">
+                                <div class="px-4 py-3 border-b border-[#e3e3e3]">
+                                    <h2 class="text-sm font-bold text-[#303030]">Top Search Terms (Từ khóa tìm kiếm)</h2>
+                                </div>
+                                <table class="w-full text-xs text-left border-collapse m2-table">
+                                    <thead>
+                                    <tr>
+                                        <th class="p-2.5">Từ khóa tìm kiếm</th>
+                                        <th class="p-2.5 text-center">Kết quả</th>
+                                        <th class="p-2.5 text-right">Lượt tìm</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#e3e3e3]">
+                                    <tr th:each="s : ${lastSearchTerms}" class="hover:bg-slate-50">
+                                        <td class="p-2.5 font-semibold text-[#303030]" th:text="${s.term}"></td>
+                                        <td class="p-2.5 text-center text-slate-600" th:text="${s.results}"></td>
+                                        <td class="p-2.5 text-right font-bold m2-accent-text" th:text="${s.uses}"></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                        <!-- CỘT PHẢI: BIỂU ĐỒ DOANH THU / ĐƠN HÀNG + 4 TABS THỐNG KÊ CHI TIẾT -->
+                        <div class="xl:col-span-8 space-y-6">
+
+                            <!-- Khối 1: Biểu đồ Orders & Revenue (Có bộ lọc Period chuẩn Magento 2) -->
+                            <div class="m2-card p-5">
+                                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3e3e3] pb-3 mb-4">
+                                    <div>
+                                        <h2 class="text-base font-bold text-[#303030]">Biểu Đồ Doanh Thu & Đơn Hàng</h2>
+                                        <p class="text-xs text-slate-500">Đơn vị doanh thu: Triệu VNĐ</p>
+                                    </div>
+
+                                    <!-- Bộ lọc thời gian giống Select Range của Magento 2 -->
+                                    <div class="flex items-center gap-2 text-xs">
+                                        <label class="font-bold text-slate-600">Select Range:</label>
+                                        <div class="inline-flex border border-slate-300 divide-x divide-slate-300">
+                                            <a th:href="@{${urlSecretKey.url('/backend/dashboard')}(period='24h')}"
+                                               th:classappend="${period == '24h'} ? 'bg-[#514943] text-white' : 'bg-white text-slate-700 hover:bg-slate-100'"
+                                               class="px-3 py-1.5 font-semibold">Last 24 Hours</a>
+                                            <a th:href="@{${urlSecretKey.url('/backend/dashboard')}(period='7d')}"
+                                               th:classappend="${period == '7d'} ? 'bg-[#514943] text-white' : 'bg-white text-slate-700 hover:bg-slate-100'"
+                                               class="px-3 py-1.5 font-semibold">Last 7 Days</a>
+                                            <a th:href="@{${urlSecretKey.url('/backend/dashboard')}(period='1m')}"
+                                               th:classappend="${period == '1m'} ? 'bg-[#514943] text-white' : 'bg-white text-slate-700 hover:bg-slate-100'"
+                                               class="px-3 py-1.5 font-semibold">Current Month</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Canvas Chart.js -->
+                                <div class="h-72 w-full">
+                                    <canvas id="m2DashboardChart"></canvas>
+                                </div>
+
+                                <!-- 4 Ô tóm tắt ngay dưới biểu đồ (Chuẩn Magento 2) -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5 pt-4 border-t border-[#e3e3e3] text-center">
+                                    <div>
+                                        <div class="text-xs text-slate-500 font-semibold">Revenue (Kỳ này)</div>
+                                        <div class="text-lg font-bold m2-accent-text mt-0.5">295.800.000 đ</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-500 font-semibold">Tax / VAT</div>
+                                        <div class="text-lg font-bold text-[#303030] mt-0.5">0 đ</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-500 font-semibold">Shipping</div>
+                                        <div class="text-lg font-bold text-[#303030] mt-0.5">2.450.000 đ</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-500 font-semibold">Quantity (Đơn)</div>
+                                        <div class="text-lg font-bold text-[#303030] mt-0.5">22</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Khối 2: 4 Tabs Chi tiết chuẩn Magento 2 (Bestsellers / Most Viewed / New Customers / Marketing) -->
+                            <div class="m2-card">
+                                <!-- Thanh Tabs -->
+                                <div class="flex border-b border-[#e3e3e3] bg-[#f1f1f1] text-xs font-bold">
+                                    <button type="button" onclick="switchM2Tab('tab-bestsellers', this)"
+                                            class="m2-tab-btn px-4 py-3 bg-white border-t-2 border-t-[#eb5202] text-[#303030] cursor-pointer">
+                                        Bestsellers (Bán chạy)
+                                    </button>
+                                    <button type="button" onclick="switchM2Tab('tab-mostviewed', this)"
+                                            class="m2-tab-btn px-4 py-3 text-slate-600 hover:text-[#303030] cursor-pointer">
+                                        Most Viewed Products
+                                    </button>
+                                    <button type="button" onclick="switchM2Tab('tab-customers', this)"
+                                            class="m2-tab-btn px-4 py-3 text-slate-600 hover:text-[#303030] cursor-pointer">
+                                        New Customers
+                                    </button>
+                                </div>
+
+                                <!-- Nội dung Tab 1: Bestsellers -->
+                                <div id="tab-bestsellers" class="m2-tab-panel">
+                                    <table class="w-full text-xs text-left border-collapse m2-table">
+                                        <thead>
+                                        <tr>
+                                            <th class="p-3">Tên Sản Phẩm</th>
+                                            <th class="p-3 text-right">Đơn giá</th>
+                                            <th class="p-3 text-right">Số lượng đã bán</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#e3e3e3]">
+                                        <tr th:each="p : ${bestsellers}" class="hover:bg-orange-50/40">
+                                            <td class="p-3 font-bold text-[#303030]" th:text="${p.name}"></td>
+                                            <td class="p-3 text-right text-slate-600" th:text="${p.price}"></td>
+                                            <td class="p-3 text-right font-bold m2-accent-text" th:text="${p.qty}"></td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Nội dung Tab 2: Most Viewed -->
+                                <div id="tab-mostviewed" class="m2-tab-panel hidden">
+                                    <table class="w-full text-xs text-left border-collapse m2-table">
+                                        <thead>
+                                        <tr>
+                                            <th class="p-3">Sản Phẩm Xem Nhiều</th>
+                                            <th class="p-3 text-right">Giá bán</th>
+                                            <th class="p-3 text-right">Lượt xem</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#e3e3e3]">
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="p-3 font-bold">Cấu Hình Line Array & Sub Hơi MAXO</td>
+                                            <td class="p-3 text-right">85.000.000 đ</td>
+                                            <td class="p-3 text-right font-bold">1.420</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="p-3 font-bold">Củ Loa Rời Fane Sovereign 15-400</td>
+                                            <td class="p-3 text-right">4.650.000 đ</td>
+                                            <td class="p-3 text-right font-bold">985</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Nội dung Tab 3: New Customers -->
+                                <div id="tab-customers" class="m2-tab-panel hidden">
+                                    <table class="w-full text-xs text-left border-collapse m2-table">
+                                        <thead>
+                                        <tr>
+                                            <th class="p-3">Khách Hàng Mới</th>
+                                            <th class="p-3">Số điện thoại</th>
+                                            <th class="p-3 text-right">Ngày đăng ký</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-[#e3e3e3]">
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="p-3 font-bold">Karaoke Hoàng Gia</td>
+                                            <td class="p-3">0912.xxx.889</td>
+                                            <td class="p-3 text-right">30/12/2026</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="p-3 font-bold">Lê Văn Cường</td>
+                                            <td class="p-3">0988.xxx.412</td>
+                                            <td class="p-3 text-right">29/12/2026</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </main>
+                
+                <!-- SCRIPT KHỞI TẠO BIỂU ĐỒ & CHUYỂN TAB MAGENTO 2 -->
+                <script th:inline="javascript">
+                    const labels = /*[[${chartLabels}]]*/ ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+                    const revenueData = /*[[${chartRevenue}]]*/ [24.5, 38.0, 19.2, 54.6, 42.0, 68.5, 49.0];
+                    const orderData = /*[[${chartOrders}]]*/ [2, 3, 1, 4, 3, 5, 4];
+
+                    const ctx = document.getElementById('m2DashboardChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                {
+                                    label: 'Doanh thu (Triệu VNĐ)',
+                                    data: revenueData,
+                                    backgroundColor: 'rgba(235, 82, 2, 0.85)',
+                                    borderColor: '#eb5202',
+                                    borderWidth: 1,
+                                    yAxisID: 'y'
+                                },
+                                {
+                                    label: 'Số đơn hàng',
+                                    data: orderData,
+                                    type: 'line',
+                                    borderColor: '#373330',
+                                    backgroundColor: '#373330',
+                                    borderWidth: 2,
+                                    tension: 0.3,
+                                    yAxisID: 'y1'
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            scales: {
+                                y: { type: 'linear', position: 'left', beginAtZero: true },
+                                y1: { type: 'linear', position: 'right', beginAtZero: true, grid: { drawOnChartArea: false } }
+                            }
+                        }
+                    });
+
+                    function switchM2Tab(panelId, btn) {
+                        document.querySelectorAll('.m2-tab-panel').forEach(p => p.classList.add('hidden'));
+                        document.getElementById(panelId).classList.remove('hidden');
+
+                        document.querySelectorAll('.m2-tab-btn').forEach(b => {
+                            b.classList.remove('bg-white', 'border-t-2', 'border-t-[#eb5202]', 'text-[#303030]');
+                            b.classList.add('text-slate-600');
+                        });
+                        btn.classList.add('bg-white', 'border-t-2', 'border-t-[#eb5202]', 'text-[#303030]');
+                        btn.classList.remove('text-slate-600');
+                    }
+                </script>
+                
                 
 	            <!-- Metric Cards -->
 	            <div class="metrics-grid">

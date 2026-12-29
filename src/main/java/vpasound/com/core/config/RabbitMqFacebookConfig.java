@@ -14,8 +14,8 @@ public class RabbitMqFacebookConfig {
     public static final String FB_ROUTING_KEY = "facebook.post.routing.key";
     public static final String FB_VIDEO_QUEUE = "facebook.video.publish.queue";
     public static final String FB_VIDEO_ROUTING_KEY = "facebook.video.routing.key";
-    public static final String FB_COMMENT_QUEUE = "fb.comment.publish.queue";
-    public static final String FB_COMMENT_ROUTING_KEY = "fb.comment.routing.key";
+    public static final String FB_COMMENT_QUEUE = "facebook.comment.publish.queue";
+    public static final String FB_COMMENT_ROUTING_KEY = "facebook.comment.routing.key";
 
     @Bean
     public CustomExchange fbDelayedExchange() {

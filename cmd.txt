@@ -1,6 +1,6 @@
 
 https://vlxvn.date/
-
+C:\Users\vinhqb\Desktop\img_paudio>python download_paudio_full.py
 # Tim va xoa Port dang chay
 C:\EclipseJava\vpasound>netstat -ano | findstr :80
 C:\EclipseJava\vpasound>taskkill /F /PID 3988
