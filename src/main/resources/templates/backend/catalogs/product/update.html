@@ -167,23 +167,13 @@
                         <section class="panel">
                             <div class="panel-header" onclick="togglePanel(this)">Images
                                 and Videos</div>
-                            <div class="panel-body">
-                                <div class="upload-zone">
-                                    <input type="file" name="image-file">
-                                    <p>
-                                        <label class="text-[#eb5202] font-bold">Product Image</label> 
-                                        <strong>Browse files</strong> or drag & drop images here
-                                    </p>
-                                    <span class="field-note">Supports JPG, PNG, GIF files.</span>
-                                </div>
-                            </div>
                             <div class="panel-body space-y-4">
                                 <!-- Input ẩn lưu ảnh đại diện chính (ảnh đầu tiên) -->
-                                <input type="hidden" id="thumbnailUrlInput" name="urlImage" th:value="${item != null ? item.urlImage : ''}">
+                                <input type="hidden" id="thumbnailUrlInput" name="urlImage" value="">
 
                                 <!-- Khu vực bấm mở Media Gallery chọn nhiều ảnh -->
                                 <div class="upload-zone border-2 border-dashed border-slate-300 hover:border-[#eb5202] bg-slate-50 p-5 text-center cursor-pointer transition"
-                                     onclick="openMultiMediaGallery('productGalleryContainer', 'thumbnailUrlInput', 'products')">
+                                     onclick="openMultiMediaGallery('productGalleryContainer', 'thumbnailUrlInput', '')">
                                     <input type="file" onmousedown="event.preventDefault()" onclick="event.preventDefault()" tabindex="-1" class="sr-only">
                                     <p>
                                         <span class="inline-block text-white text-xs font-bold uppercase tracking-wider bg-[#eb5202] px-3 py-1.5">
@@ -328,6 +318,7 @@
             </div>
         </div>
     </div>
+    
     <script type="text/javascript" th:src="@{/js/admin_product_media.js}"></script>
     <script type="text/javascript" th:src="@{/js/admin_render_product_attribute.js}"></script>
 </body>

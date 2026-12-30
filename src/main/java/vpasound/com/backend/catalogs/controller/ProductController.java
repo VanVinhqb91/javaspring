@@ -59,7 +59,7 @@ public class ProductController {
 	@GetMapping("")
 	public String getProduct(
 		@RequestParam(value = "page", defaultValue = "0") int page,
-        @RequestParam(value = "size", defaultValue = "10") int size,
+        @RequestParam(value = "size", defaultValue = "20") int size,
         @RequestParam(value = "sortBy", defaultValue = "id") String sortBy,
         @RequestParam(value = "sortDir", defaultValue = "desc") String sortDir,
 		Model model

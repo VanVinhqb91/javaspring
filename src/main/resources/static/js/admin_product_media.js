@@ -1,185 +1,267 @@
-let productModalMediaList = [];
-let productModalSelectedUrls = new Set();
-let productTargetContainerId = 'productGalleryContainer';
-let productMainInputId = 'thumbnailUrlInput';
-let productTargetFolder = 'products';
+// media-gallery.js: popup thư viện ảnh dùng chung (CKEditor, ảnh đại diện, lưới ảnh sản phẩm)
 
-// 1. Mở Popup Media Gallery ở chế độ chọn nhiều ảnh cho Sản phẩm
-async function openMultiMediaGallery(containerId = 'productGalleryContainer', mainInputId = 'thumbnailUrlInput', folder = 'products') {
-    productTargetContainerId = containerId;
-    productMainInputId = mainInputId;
-    productTargetFolder = folder;
+const media = {
+    mode: 'editor',          // 'editor' | 'field' | 'product'
+    target: null,            // editor, hoặc thông tin ô nhận ảnh
+    folder: null,
+    list: [],
+    selected: new Set()
+};
+// Dùng khi xóa ảnh trong lưới mà chưa mở popup lần nào
+let productTarget = { containerId: 'productGalleryContainer', mainInputId: 'thumbnailUrlInput' };
 
+/* ---------- CKEditor ---------- */
+function initCustomEditor(selector) {
+    const element = document.querySelector(selector);
+    if (!element) return;
+
+    ClassicEditor
+        .create(element, {
+            licenseKey: 'GPL',
+            image: {
+                insert: { type: 'block' },
+                resizeUnit: '%',
+                resizeOptions: [
+                    { name: 'resizeImage:original', value: null, label: 'Original' },
+                    { name: 'resizeImage:25', value: '25', label: '25%' },
+                    { name: 'resizeImage:50', value: '50', label: '50%' },
+                    { name: 'resizeImage:75', value: '75', label: '75%' }
+                ],
+                toolbar: [
+                    'imageStyle:alignLeft', 'imageStyle:alignCenter', 'imageStyle:alignRight', 'imageStyle:block',
+                    '|', 'resizeImage', '|', 'toggleImageCaption', 'imageTextAlternative'
+                ]
+            }
+        })
+        .then(editor => {
+            editor.editing.view.change(writer => {
+                writer.setStyle('min-height', '250px', editor.editing.view.document.getRoot());
+            });
+
+            editor.ui.view.toolbar.element.querySelectorAll(
+                'button[data-cke-tooltip-text="media" i], button[data-cke-tooltip-text*="phương tiện" i], .ck-file-dialog-button'
+            ).forEach(btn => {
+                btn.addEventListener('click', e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showMediaModal('editor', editor, null);
+                }, true);
+            });
+        })
+        .catch(error => console.error('Lỗi khởi tạo CKEditor:', error));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initCustomEditor('#editorShort');
+    initCustomEditor('#editorDescription');
+});
+
+/* ---------- Các cách mở popup ---------- */
+function openMediaGalleryForField(inputId, imgId, boxId, textId, folder = null) {
+    showMediaModal('field', { inputId, imgId, boxId, textId }, folder);
+}
+
+function openMultiMediaGallery(containerId = 'productGalleryContainer', mainInputId = 'thumbnailUrlInput', folder = 'products') {
+    productTarget = { containerId, mainInputId };
+    showMediaModal('product', productTarget, folder);
+}
+
+async function showMediaModal(mode, target, folder) {
     const modal = document.getElementById('mediaGalleryModal');
-    if (!modal) {
-        console.error('Không tìm thấy #mediaGalleryModal trên trang!');
-        return;
-    }
+    if (!modal) return console.error('Không tìm thấy #mediaGalleryModal trên trang!');
 
+    Object.assign(media, { mode, target, folder, list: [] });
+    media.selected.clear();
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-
-    productModalSelectedUrls.clear();
     updateModalSelectionUI();
-
-    try {
-        const apiUrl = folder ? `/api/media?folder=${encodeURIComponent(folder)}` : '/api/media';
-        const res = await fetch(apiUrl);
-        productModalMediaList = await res.json();
-        renderModalGrid();
-    } catch (err) {
-        console.error('Lỗi tải danh sách ảnh sản phẩm:', err);
-    }
+    renderModalGrid();
+    await loadMediaList();
 }
 
-// 2. Đóng Popup Media Gallery
 function closeMediaModal() {
     const modal = document.getElementById('mediaGalleryModal');
-    if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+/* ---------- Danh sách ảnh ---------- */
+async function loadMediaList() {
+    const folder = media.folder;
+    const url = folder ? `/api/media?folder=${encodeURIComponent(folder)}` : '/api/media';
+    try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const list = await res.json();
+        if (folder !== media.folder) return; // popup đã chuyển sang thư mục khác
+        media.list = list;
+        renderModalGrid();
+    } catch (err) {
+        console.error('Lỗi tải danh sách ảnh:', err);
     }
 }
 
-// 3. Hiển thị lưới ảnh trong Popup
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
 function renderModalGrid() {
     const grid = document.getElementById('modalMediaGrid');
     if (!grid) return;
+    const keyword = (document.getElementById('modalSearchInput')?.value || '').toLowerCase();
 
-    const searchInput = document.getElementById('modalSearchInput');
-    const keyword = searchInput ? searchInput.value.toLowerCase() : '';
+    grid.replaceChildren(...media.list
+        .filter(item => (item.title || '').toLowerCase().includes(keyword))
+        .map(item => {
+            const selected = media.selected.has(item.url);
+            const card = el('div', 'cursor-pointer bg-white border-2 overflow-hidden transition ' +
+                (selected ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200 hover:border-slate-400'));
+            card.addEventListener('click', () => toggleModalImage(item.url));
 
-    const filtered = productModalMediaList.filter(item =>
-        (item.title || '').toLowerCase().includes(keyword)
-    );
+            const frame = el('div', 'aspect-square bg-slate-100 relative flex items-center justify-center overflow-hidden');
+            const img = el('img', 'object-cover w-full h-full');
+            img.loading = 'lazy';
+            img.src = item.url;
+            img.alt = item.title || '';
+            const check = el('input', 'absolute top-2 left-2 w-4 h-4 pointer-events-none accent-orange-600');
+            check.type = 'checkbox';
+            check.checked = selected;
+            frame.append(img, check);
 
-    grid.innerHTML = filtered.map(item => {
-        const isSelected = productModalSelectedUrls.has(item.url);
-        return `
-            <div onclick="toggleModalImage('${item.url}')"
-                 class="cursor-pointer bg-white border-2 overflow-hidden transition ${isSelected ? 'border-orange-600 ring-2 ring-orange-200' : 'border-slate-200 hover:border-slate-400'}">
-                <div class="aspect-square bg-slate-100 relative flex items-center justify-center overflow-hidden">
-                    <img src="${item.url}" alt="${item.title || ''}" class="object-cover w-full h-full" loading="lazy">
-                    <input type="checkbox" ${isSelected ? 'checked' : ''}
-                           class="absolute top-2 left-2 w-4 h-4 pointer-events-none accent-orange-600">
-                </div>
-                <div class="p-2">
-                    <div class="text-xs font-medium text-slate-700 truncate" title="${item.title || ''}">${item.title || 'Không tiêu đề'}</div>
-                    <div class="text-[11px] text-slate-400">${item.format || ''} &bull; ${item.width || 0}x${item.height || 0}</div>
-                </div>
-            </div>
-        `;
-    }).join('');
+            const info = el('div', 'p-2');
+            const title = el('div', 'text-xs font-medium text-slate-700 truncate', item.title || 'Không tiêu đề');
+            title.title = item.title || '';
+            info.append(title, el('div', 'text-[11px] text-slate-400',
+                `${item.format || ''} • ${item.width || 0}x${item.height || 0}`));
+
+            card.append(frame, info);
+            return card;
+        }));
 }
 
-// 4. Tích chọn / Bỏ chọn nhiều ảnh
 function toggleModalImage(url) {
-    if (productModalSelectedUrls.has(url)) {
-        productModalSelectedUrls.delete(url);
+    if (media.selected.has(url)) {
+        media.selected.delete(url);
     } else {
-        productModalSelectedUrls.add(url);
+        if (media.mode === 'field') media.selected.clear(); // ảnh đại diện chỉ chọn 1
+        media.selected.add(url);
     }
     updateModalSelectionUI();
     renderModalGrid();
 }
 
-// 5. Cập nhật số lượng ảnh đang chọn trên nút xác nhận
 function updateModalSelectionUI() {
-    const count = productModalSelectedUrls.size;
+    const count = media.selected.size;
     const countEl = document.getElementById('modalSelectedCount');
-    const insertBtn = document.getElementById('btnInsertSelected');
-
+    const button = document.getElementById('btnInsertSelected');
     if (countEl) countEl.innerText = count;
-    if (insertBtn) insertBtn.disabled = (count === 0);
+    if (button) button.disabled = count === 0;
 }
 
-// 6. Xác nhận chèn tất cả ảnh đã chọn vào lưới Product Media
+/* ---------- Chèn ảnh đã chọn ---------- */
 function insertSelectedImagesToEditor() {
-    if (productModalSelectedUrls.size === 0) return;
+    const urls = Array.from(media.selected);
+    if (urls.length === 0) return;
 
-    const container = document.getElementById(productTargetContainerId);
-    if (!container) return;
+    if (media.mode === 'field') insertIntoField(urls[0]);
+    else if (media.mode === 'product') insertIntoProductGrid(urls);
+    else insertIntoEditor(media.target, urls);
 
-    const urls = Array.from(productModalSelectedUrls);
-    urls.forEach(url => {
-        // Bỏ qua nếu ảnh đã tồn tại trong lưới
-        const exists = Array.from(container.querySelectorAll('input[name="galleryUrls"]'))
-            .some(inp => inp.value === url);
-
-        if (!exists) {
-            const card = document.createElement('div');
-            card.className = 'gallery-item-card relative aspect-square border border-slate-300 bg-white p-1.5 flex items-center justify-center group';
-            card.innerHTML = `
-                <input type="hidden" name="galleryUrls" value="${url}">
-                <img src="${url}" alt="Product Media" class="max-w-full max-h-full object-contain">
-                <button type="button" onclick="removeGalleryItem(this)"
-                        class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold px-1.5 py-0.5 cursor-pointer">
-                    ✕
-                </button>
-            `;
-            container.appendChild(card);
-        }
-    });
-
-    syncMainProductImage();
     closeMediaModal();
 }
 
-// 7. Xóa 1 ảnh khỏi lưới Product Media
-function removeGalleryItem(btn) {
-    const card = btn.closest('.gallery-item-card');
-    if (card) card.remove();
-    syncMainProductImage();
+function insertIntoField(url) {
+    const { inputId, imgId, boxId, textId } = media.target;
+    const input = document.getElementById(inputId);
+    const img = document.getElementById(imgId);
+    const box = document.getElementById(boxId);
+    const text = document.getElementById(textId);
+    if (input) input.value = url;
+    if (img) img.src = url;
+    if (box) box.classList.remove('hidden');
+    if (text) text.textContent = url.split('/').pop();
 }
 
-// 8. Tự động gán ảnh đầu tiên làm Ảnh chính (urlImage)
-function syncMainProductImage() {
-    const container = document.getElementById(productTargetContainerId);
-    const mainInput = document.getElementById(productMainInputId);
-    if (!container || !mainInput) return;
-
-    container.querySelectorAll('.main-badge').forEach(b => b.remove());
-
-    const cards = container.querySelectorAll('.gallery-item-card');
-    if (cards.length > 0) {
-        const firstInput = cards[0].querySelector('input[name="galleryUrls"]');
-        if (firstInput) mainInput.value = firstInput.value;
-
-        const badge = document.createElement('span');
-        badge.className = 'main-badge absolute bottom-0 left-0 right-0 bg-slate-900/85 text-white text-[10px] font-bold text-center py-0.5 uppercase';
-        badge.textContent = 'Ảnh chính';
-        cards[0].appendChild(badge);
-    } else {
-        mainInput.value = '';
+function insertIntoEditor(editor, urls) {
+    try {
+        editor.execute('insertImage', { source: urls });
+        editor.editing.view.focus();
+    } catch (error) {
+        console.error('Lỗi khi chèn ảnh vào CKEditor:', error);
     }
 }
 
-// 9. Upload nhiều ảnh mới từ máy tính vào thẳng thư mục products
+function clearSelectedMedia(inputId, boxId, textId) {
+    const input = document.getElementById(inputId);
+    const box = document.getElementById(boxId);
+    const text = document.getElementById(textId);
+    if (input) input.value = '';
+    if (box) box.classList.add('hidden');
+    if (text) text.textContent = 'Chưa chọn tệp nào';
+}
+
+/* ---------- Lưới ảnh sản phẩm ---------- */
+function insertIntoProductGrid(urls) {
+    const container = document.getElementById(productTarget.containerId);
+    if (!container) return;
+
+    const existing = new Set(Array.from(container.querySelectorAll('input[name="galleryUrls"]'), i => i.value));
+    urls.filter(url => !existing.has(url)).forEach(url => {
+        const card = el('div', 'gallery-item-card relative aspect-square border border-slate-300 bg-white p-1.5 flex items-center justify-center group');
+
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'galleryUrls';
+        input.value = url;
+
+        const img = el('img', 'max-w-full max-h-full object-contain');
+        img.src = url;
+        img.alt = 'Product Media';
+
+        const remove = el('button', 'absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold px-1.5 py-0.5 cursor-pointer', '✕');
+        remove.type = 'button';
+        remove.addEventListener('click', () => removeGalleryItem(remove));
+
+        card.append(input, img, remove);
+        container.appendChild(card);
+    });
+
+    syncMainProductImage();
+}
+
+function removeGalleryItem(btn) {
+    btn.closest('.gallery-item-card')?.remove();
+    syncMainProductImage();
+}
+
+function syncMainProductImage() {
+    const container = document.getElementById(productTarget.containerId);
+    const mainInput = document.getElementById(productTarget.mainInputId);
+    if (!container || !mainInput) return;
+
+    container.querySelectorAll('.main-badge').forEach(b => b.remove());
+    const first = container.querySelector('.gallery-item-card');
+    mainInput.value = first?.querySelector('input[name="galleryUrls"]')?.value || '';
+    first?.appendChild(el('span', 'main-badge absolute bottom-0 left-0 right-0 bg-slate-900/85 text-white text-[10px] font-bold text-center py-0.5 uppercase', 'Ảnh chính'));
+}
+
+/* ---------- Upload ---------- */
 async function handleModalUpload(event) {
     const files = event.target.files;
     if (!files || files.length === 0) return;
 
     const formData = new FormData();
-    for (let file of files) {
-        formData.append('files', file);
-    }
-    formData.append('folder', productTargetFolder);
+    for (const file of files) formData.append('files', file);
+    formData.append('folder', media.folder || 'media_gallery');
 
     try {
-        const res = await fetch('/api/media/upload', {
-            method: 'POST',
-            body: formData
-        });
-        if (res.ok) {
-            const listUrl = productTargetFolder
-                ? `/api/media?folder=${encodeURIComponent(productTargetFolder)}`
-                : '/api/media';
-            const listRes = await fetch(listUrl);
-            productModalMediaList = await listRes.json();
-            renderModalGrid();
-        } else {
-            alert('Upload ảnh thất bại!');
-        }
+        const res = await fetch('/api/media/upload', { method: 'POST', body: formData });
+        if (!res.ok) return alert('Upload ảnh thất bại!');
+        await loadMediaList();
     } catch (err) {
         console.error('Lỗi upload:', err);
     } finally {
