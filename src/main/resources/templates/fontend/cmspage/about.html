@@ -7,39 +7,6 @@
 
 <body>
     <div layout:fragment="content">
-        <!-- 1. HERO SECTION -->
-        <section class="py-14 lg:py-20 bg-zinc-50/60 border-b border-zinc-200/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-                    <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-600 mb-3">
-                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                            Trung tâm tài nguyên kỹ thuật
-                        </div>
-                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
-                            Kho Phần Mềm, Driver &amp; Preset Âm Thanh
-                        </h1>
-                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
-                            Tổng hợp bộ cài đặt phần mềm điều khiển Vang số, Crossover DSP, phần mềm đo đạc đáp tuyến âm học, điều khiển ánh sáng DMX và thư viện thông số đóng thùng loa chuẩn từ <strong class="text-zinc-900 font-semibold">VPA Sound &amp; Lighting</strong>.
-                        </p>
-                    </div>
-
-                    <!-- Quick Anchor Navigation -->
-                    <div class="flex flex-wrap gap-2 shrink-0">
-                        <a href="#dsp-vangso" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-                            🎛️ Vang số &amp; DSP
-                        </a>
-                        <a href="#do-dac" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-                            📊 Đo đạc &amp; Thùng loa
-                        </a>
-                        <a href="#anh-sang" class="bg-white hover:border-zinc-900 border border-zinc-200 text-zinc-800 text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-                            💡 Ánh sáng DMX
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 2. CON SỐ ẤN TƯỢNG -->
         <section class="py-12 bg-white border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -73,7 +40,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     <!-- Left Story Card -->
-                    <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-8">
+                    <div class="lg:col-span-5 bg-slate-50 border border-slate-200 p-8">
                         <h3 class="text-xl font-bold text-slate-900 mb-4">Khởi nguồn từ đam mê âm thanh thực chất</h3>
                         <p class="text-sm text-slate-600 leading-relaxed mb-4">
                             <strong class="text-slate-900">VPA Sound & Lighting</strong> được thành lập tại Quảng Trị với khát vọng mang đến cho anh em làm nghề sự kiện, các xưởng sản xuất loa Việt Nam và chủ đầu tư dự án những thiết bị có <strong class="text-slate-900">thông số thật – chất lượng thật</strong>.
@@ -81,7 +48,7 @@
                         <p class="text-sm text-slate-600 leading-relaxed mb-6">
                             Nhận thấy thị trường tồn tại nhiều linh kiện trôi nổi sai lệch thông số kỹ thuật, đội ngũ sáng lập VPA đã trực tiếp kết nối với các nhà phân phối ủy quyền của các hãng củ loa danh tiếng từ Anh Quốc, Ý và Thái Lan để đảm bảo nguồn hàng chuẩn mực nhất.
                         </p>
-                        <blockquote class="bg-white border-l-4 border-red-600 p-5 rounded-r-xl shadow-sm">
+                        <blockquote class="bg-white border-l-4 border-red-600 p-5 shadow-sm">
                             <p class="italic text-sm text-slate-800 leading-relaxed">
                                 “Một hệ thống âm thanh hay không chỉ nằm ở thiết bị đắt tiền, mà nằm ở sự chính xác trong thông số kỹ thuật và tâm huyết của người kỹ sư phối ghép.”
                             </p>
@@ -94,8 +61,8 @@
                     <!-- Right Timeline -->
                     <div class="lg:col-span-7 pl-6 border-l-2 border-slate-200 space-y-9">
                         <div class="relative">
-                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
-                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Giai đoạn Khởi Đầu</span>
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 mb-2">Giai đoạn Khởi Đầu</span>
                             <h4 class="text-lg font-bold text-slate-900 mb-1.5">Đặt nền móng tại Quảng Trị</h4>
                             <p class="text-sm text-slate-600 leading-relaxed">
                                 Thành lập cơ sở kỹ thuật đầu tiên tại Xã Nam Trạch, Tỉnh Quảng Trị. Tập trung nghiên cứu đo đạc thông số thùng loa, cung cấp củ loa rời và sửa chữa chuyên sâu cho các đội âm thanh lưu động khu vực miền Trung.
@@ -103,8 +70,8 @@
                         </div>
 
                         <div class="relative">
-                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
-                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Giai đoạn Mở Rộng</span>
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 mb-2">Giai đoạn Mở Rộng</span>
                             <h4 class="text-lg font-bold text-slate-900 mb-1.5">Hợp tác phân phối các thương hiệu quốc tế</h4>
                             <p class="text-sm text-slate-600 leading-relaxed">
                                 Trở thành đối tác cung ứng chiến lược các dòng củ loa Bass, Treble, Phân tần và Cục đẩy công suất từ <strong class="text-slate-800">Fane Audio (UK), Celestion (UK), FaitalPRO (Italy), P.Audio</strong> với đầy đủ chứng nhận CO/CQ.
@@ -112,8 +79,8 @@
                         </div>
 
                         <div class="relative">
-                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
-                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Giai đoạn Bứt Phá</span>
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-slate-900 text-white text-xs font-bold px-3 py-1 mb-2">Giai đoạn Bứt Phá</span>
                             <h4 class="text-lg font-bold text-slate-900 mb-1.5">Thi công dự án Hội trường, Sân khấu & Bar/Club</h4>
                             <p class="text-sm text-slate-600 leading-relaxed">
                                 Mở rộng đội ngũ kỹ sư âm học, triển khai trọn gói từ khảo sát không gian, mô phỏng phủ âm 3D, cung cấp hệ thống Line Array, ánh sáng sân khấu đến căn chỉnh DSP bằng phần mềm chuyên dụng.
@@ -121,8 +88,8 @@
                         </div>
 
                         <div class="relative">
-                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-red-600"></span>
-                            <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-md mb-2">Hiện Tại & Tương Lai</span>
+                            <span class="absolute -left-[33px] top-1.5 w-4 h-4 bg-white border-4 border-red-600"></span>
+                            <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 mb-2">Hiện Tại & Tương Lai</span>
                             <h4 class="text-lg font-bold text-slate-900 mb-1.5">Hệ thống cung ứng & hỗ trợ kỹ thuật toàn quốc</h4>
                             <p class="text-sm text-slate-600 leading-relaxed">
                                 Xây dựng kho hàng quy mô lớn sẵn sàng đáp ứng nhanh cho các xưởng đóng thùng loa và đơn vị tổ chức sự kiện trên cả 3 miền Bắc – Trung – Nam.
@@ -144,24 +111,24 @@
 
                 <!-- 3 Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-                    <div class="bg-white border border-slate-200 hover:border-red-600 rounded-2xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-5">🎯</div>
+                    <div class="bg-white border border-slate-200 hover:border-red-600 p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
+                        <div class="w-12 h-12 bg-red-50 text-red-600 flex items-center justify-center text-2xl mb-5">🎯</div>
                         <h3 class="text-xl font-extrabold text-slate-900 mb-3">Mục Tiêu Chiến Lược</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">
                             Trở thành điểm đến tin cậy hàng đầu tại Việt Nam về linh kiện củ loa rời chính hãng và giải pháp âm thanh ánh sáng biểu diễn. Đồng hành nâng tầm chất lượng âm thanh cho hơn 1.000 đơn vị sự kiện và hội trường trên cả nước.
                         </p>
                     </div>
 
-                    <div class="bg-white border border-slate-200 hover:border-red-600 rounded-2xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-5">🔭</div>
+                    <div class="bg-white border border-slate-200 hover:border-red-600 p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
+                        <div class="w-12 h-12 bg-red-50 text-red-600 flex items-center justify-center text-2xl mb-5">🔭</div>
                         <h3 class="text-xl font-extrabold text-slate-900 mb-3">Tầm Nhìn Dài Hạn</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">
                             Xây dựng một hệ sinh thái âm thanh chuyên nghiệp, nơi khách hàng không chỉ mua thiết bị mà còn được tiếp cận tri thức kỹ thuật chuẩn quốc tế, phần mềm đo đạc và giải pháp tối ưu chi phí đầu tư.
                         </p>
                     </div>
 
-                    <div class="bg-white border border-slate-200 hover:border-red-600 rounded-2xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-5">🤝</div>
+                    <div class="bg-white border border-slate-200 hover:border-red-600 p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
+                        <div class="w-12 h-12 bg-red-50 text-red-600 flex items-center justify-center text-2xl mb-5">🤝</div>
                         <h3 class="text-xl font-extrabold text-slate-900 mb-3">Sứ Mệnh Cốt Lõi</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">
                             Nói không với hàng giả, hàng nhái kém chất lượng. Cung cấp đúng thiết bị phù hợp nhất với từng không gian và ngân sách, đảm bảo độ bền bỉ tuyệt đối trong mọi điều kiện vận hành khắc nghiệt.
@@ -173,7 +140,7 @@
                 <div>
                     <h3 class="text-xl font-extrabold text-slate-900 mb-6">4 Nguyên Tắc Vận Hành Tại VPA Sound</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                        <div class="bg-white border border-slate-200 p-6 flex gap-4">
                             <span class="text-2xl font-extrabold text-red-600 leading-none">01</span>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1.5">Minh Bạch Thông Số & Nguồn Gốc</h4>
@@ -181,7 +148,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                        <div class="bg-white border border-slate-200 p-6 flex gap-4">
                             <span class="text-2xl font-extrabold text-red-600 leading-none">02</span>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1.5">Tư Vấn Bằng Tư Duy Kỹ Sư</h4>
@@ -189,7 +156,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                        <div class="bg-white border border-slate-200 p-6 flex gap-4">
                             <span class="text-2xl font-extrabold text-red-600 leading-none">03</span>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1.5">Đồng Hành Trọn Đời Sản Phẩm</h4>
@@ -197,7 +164,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 flex gap-4">
+                        <div class="bg-white border border-slate-200 p-6 flex gap-4">
                             <span class="text-2xl font-extrabold text-red-600 leading-none">04</span>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1.5">Tối Ưu Chi Phí Cho Đối Tác</h4>
@@ -219,15 +186,15 @@
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-16">
-                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">FANE AUDIO (UK)</div>
-                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">CELESTION (UK)</div>
-                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">FAITAL PRO (ITALY)</div>
-                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">P.AUDIO PRO</div>
-                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 rounded-xl py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition col-span-2 sm:col-span-1">B&C SPEAKERS</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">FANE AUDIO (UK)</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">CELESTION (UK)</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">FAITAL PRO (ITALY)</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition">P.AUDIO PRO</div>
+                    <div class="bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-900 py-5 px-4 text-center font-extrabold text-sm tracking-wide text-slate-900 transition col-span-2 sm:col-span-1">B&C SPEAKERS</div>
                 </div>
 
                 <!-- Dark CTA Card -->
-                <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div class="bg-slate-900 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Bạn Cần Tư Vấn Cấu Hình Âm Thanh Hoặc Báo Giá Đại Lý?</h2>
                         <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
@@ -235,10 +202,10 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-3 shrink-0">
-                        <a href="tel:0901139401" class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition">
+                        <a href="tel:0901139401" class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3.5 transition">
                             📞 Gọi Ngay: 0901 139 401
                         </a>
-                        <a href="#" class="border border-slate-700 hover:border-white text-white font-bold text-sm px-6 py-3.5 rounded-xl transition">
+                        <a href="#" class="border border-slate-700 hover:border-white text-white font-bold text-sm px-6 py-3.5 transition">
                             Xem Danh Mục Sản Phẩm
                         </a>
                     </div>

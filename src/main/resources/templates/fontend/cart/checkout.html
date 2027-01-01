@@ -6,13 +6,13 @@
 </head>
 
 <body>
-    <div layout:fragment="content" class="bg-zinc-50 py-8">
+    <div layout:fragment="content" class="bg-[#f5f5f5] py-8">
         <div class="max-w-7xl mx-auto px-4">
             <form th:action="@{/thanh-toan}" method="post" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- CỘT TRÁI (7 CỘT): THÔNG TIN NHẬN HÀNG & PHƯƠNG THỨC THANH TOÁN -->
                 <div class="lg:col-span-7 space-y-6">
                     <!-- Khối 01: Thông tin người nhận -->
-                    <div class="bg-white border border-slate-200 p-6 shadow-sm">
+                    <div class="bg-white p-6 shadow-sm">
                         <h2
                             class="text-base font-extrabold text-slate-900 tracking-wide pb-3 mb-5 border-b border-slate-200 flex items-center gap-2">
                             <span>Thông Tin Người Nhận Hàng</span>
@@ -36,7 +36,7 @@
                                 <input type="text" name="receiverName" required
                                        th:value="${loggedUser != null ? (!#strings.isEmpty(loggedUser.username) ? loggedUser.username : loggedUser.username) : ''}"
                                        placeholder="Nhập họ tên người nhận..."
-                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                                       class="w-full border border-slate-300 px-3.5 py-1.5 text-sm focus:outline-none focus:border-brand-red">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">
@@ -45,7 +45,7 @@
                                 <input type="tel" name="customerPhone" required
                                        th:value="${loggedUser != null ? loggedUser.phone : ''}"
                                        placeholder="Nhập số điện thoại liên hệ..."
-                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                                       class="w-full border border-slate-300 px-3.5 py-1.5 text-sm focus:outline-none focus:border-brand-red">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">
@@ -54,7 +54,7 @@
                                 <input type="email" name="customerEmail"
                                        th:value="${loggedUser != null ? loggedUser.email : ''}"
                                        placeholder="example@gmail.com"
-                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                                       class="w-full border border-slate-300 px-3.5 py-1.5 text-sm focus:outline-none focus:border-brand-red">
                             </div>
 
                             <!-- 3 Ô CHỌN ĐỊA GIỚI HÀNH CHÍNH (TỰ ĐỘNG CHỌN SẴN TỪ ADDRESS SNAPSHOT) -->
@@ -64,7 +64,7 @@
                                         Tỉnh / Thành phố <span class="text-brand-red">*</span>
                                     </label>
                                     <select id="provinceSelect" name="provinceId" required
-                                            class="w-full border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-brand-red">
+                                            class="w-full border border-slate-300 px-3 py-1.5 text-sm bg-white focus:outline-none focus:border-brand-red">
                                         <option value="">-- Chọn Tỉnh/Thành --</option>
                                         <option th:each="p : ${provinces}"
                                                 th:value="${p.id}"
@@ -78,7 +78,7 @@
                                         Quận / Huyện <span class="text-brand-red">*</span>
                                     </label>
                                     <select id="districtSelect" name="districtId" required th:disabled="${districts == null}"
-                                            class="w-full border border-slate-300 px-3 py-2.5 text-sm bg-white disabled:bg-slate-100 focus:outline-none focus:border-brand-red">
+                                            class="w-full border border-slate-300 px-3 py-1.5 text-sm bg-white disabled:bg-[#f5f5f5] focus:outline-none focus:border-brand-red">
                                         <option value="">-- Chọn Quận/Huyện --</option>
                                         <option th:each="d : ${districts}"
                                                 th:value="${d.id}"
@@ -92,7 +92,7 @@
                                         Phường / Xã <span class="text-brand-red">*</span>
                                     </label>
                                     <select id="wardSelect" name="wardId" required th:disabled="${wards == null}"
-                                            class="w-full border border-slate-300 px-3 py-2.5 text-sm bg-white disabled:bg-slate-100 focus:outline-none focus:border-brand-red">
+                                            class="w-full border border-slate-300 px-3 py-1.5 text-sm bg-white disabled:bg-[#f5f5f5] focus:outline-none focus:border-brand-red">
                                         <option value="">-- Chọn Phường/Xã --</option>
                                         <option th:each="w : ${wards}"
                                                 th:value="${w.id}"
@@ -110,7 +110,7 @@
                                 <input type="text" name="detailAddress" required
                                        th:value="${savedAddr != null ? savedAddr.detailAddress : ''}"
                                        placeholder="VD: Số 125 Đường Nguyễn Trãi..."
-                                       class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red">
+                                       class="w-full border border-slate-300 px-3.5 py-1.5 text-sm focus:outline-none focus:border-brand-red">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">
@@ -118,14 +118,14 @@
                                 </label>
                                 <textarea name="note" rows="3"
                                           placeholder="VD: Giao giờ hành chính, xuất hóa đơn VAT, cần tư vấn phối ghép thêm..."
-                                          class="w-full border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-red"></textarea>
+                                          class="w-full border border-slate-300 px-3.5 py-1.5 text-sm focus:outline-none focus:border-brand-red"></textarea>
                             </div>
                         </div>
 
                     </div>
 
                     <!-- Khối 02: Phương thức thanh toán -->
-                    <div class="bg-white border border-slate-200 p-6 shadow-sm">
+                    <div class="bg-white p-6 shadow-sm">
                         <h2
                             class="text-base font-extrabold text-slate-900 tracking-wide pb-3 mb-5 border-b border-slate-200 flex items-center gap-2">
                             <span>Phương Thức Thanh Toán</span>
@@ -160,7 +160,7 @@
 
                 <!-- CỘT PHẢI (5 CỘT): TÓM TẮT ĐƠN HÀNG -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white border border-slate-200 p-6 shadow-sm sticky top-24">
+                    <div class="bg-white p-6 shadow-sm sticky top-24">
                         <h2
                             class="text-base font-extrabold text-slate-900 tracking-wide pb-3 mb-4 border-b border-slate-200 flex items-center justify-between">
                             <span>Thiết Bị Đặt Mua (<span th:text="${totalQuantity}">0</span>)</span>
