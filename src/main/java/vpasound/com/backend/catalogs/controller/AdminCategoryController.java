@@ -25,7 +25,7 @@ import vpasound.com.core.entity.CategoryEntity;
 @Controller
 @RequestMapping("/backend/catalogs/category")
 @RequiredArgsConstructor
-public class CategoryController {
+public class AdminCategoryController {
 	
 	public final CategoryService categoryService;
 	private final SecretUrlKeyAdmin secretUrlKeyAdmin;

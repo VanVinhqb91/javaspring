@@ -43,7 +43,7 @@ import java.util.stream.Collectors;
 @Controller
 @RequestMapping("/backend/catalogs/product")
 @RequiredArgsConstructor
-public class ProductController {
+public class AdminProductController {
 	
 	@Value("${upload.path_products}")
 	private String uploadDirProduct;

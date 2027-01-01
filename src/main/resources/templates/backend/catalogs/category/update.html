@@ -130,7 +130,7 @@
                                     <div class="admin-field">
                                         <label>Image</label>
                                         <!-- Input ẩn lưu đường dẫn ảnh thực tế gửi lên Controller -->
-                                        <input type="hidden" id="thumbnailUrlInput" name="urlImage" th:value="${item != null ? item.urlImage : ''}">
+                                        <input type="hidden" id="thumbnailUrlInput" name="urlImage" th:value="*{urlImage}">
                                         <div id="imageDatabase"
                                              class="relative w-40 h-40 border border-slate-300 bg-slate-50 p-1.5 flex items-center justify-center mb-2">
                                             <img th:src="*{urlImage}"
@@ -242,7 +242,7 @@
             </div>
         </div>
     </div>
-    <script type="text/javascript" th:src="@{/js/admin_ckeditor_media.js}"></script>
+    <script type="text/javascript" th:src="@{/js/admin_product_media.js}"></script>
 </body>
 
 </html>

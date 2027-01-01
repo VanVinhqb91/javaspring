@@ -21,7 +21,7 @@ import vpasound.com.core.repository.CategoryRepository;
 @RestController
 @RequestMapping("/api/admin/categories")
 @RequiredArgsConstructor
-public class CategoryAttributeApiController {
+public class AdminCategoryAttributeApiController {
 
     private final CategoryAttributeRepository attributeRepository;
     private final CategoryRepository categoryRepository;

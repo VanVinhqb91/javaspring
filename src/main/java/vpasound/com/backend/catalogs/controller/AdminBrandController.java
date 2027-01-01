@@ -19,7 +19,7 @@ import vpasound.com.core.entity.BrandEntity;
 @Controller
 @RequestMapping("/backend/catalogs/brand")
 @RequiredArgsConstructor
-public class BrandController {
+public class AdminBrandController {
 	
 	private final BrandService brandService;
 	private final SecretUrlKeyAdmin secretUrlKeyAdmin;
